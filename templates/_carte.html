@@ -1,27 +1,27 @@
 {% if c.type == "autopsie" %}
-<article class="carte">
+<article class="carte cliquable" data-cause="{{ c.cause }}" data-date="{{ c.date }}" data-severite="{{ c.severite }}" data-duree="{{ c.duree }}" data-temoins="{{ c.temoins | length }}">
   <div class="plaque">
-    <span class="sev sev{{ c.severite }}">SEV-{{ c.severite }}</span>
-    <a class="cause" href="{{ racine }}causes/{{ c.cause }}.html">{{ c.cause }}</a>
+    <span class="sev sev{{ c.severite }}" title="{{ site.severites[c.severite] }}">SEV-{{ c.severite }}</span>
+    <span class="cause">{{ c.cause }}</span>
     <span>⏱ {{ c.duree | duree }}</span>
   </div>
-  <h3><a href="{{ racine }}{{ c.url }}">{{ c.titre }}</a></h3>
+  <h3><a class="lien-carte" href="{{ racine }}{{ c.url }}">{{ c.titre }}</a></h3>
   <p>{{ c.meta.summary }}</p>
   <div class="pied-carte">
-    <span>par {{ auteurs[c.meta.author].nom }} · {{ c.date | date_fr }}</span>
-    <span class="temoins">🙋 {{ c.temoins | length }} témoin{{ 's' if c.temoins | length > 1 }}</span>
+    <span>par {{ auteurs[c.meta.author].nom }} · <time datetime="{{ c.date }}">{{ c.date | date_fr }}</time></span>
+    {% if c.temoins %}<span class="temoins">🙋 {{ c.temoins | length }} témoin{{ 's' if c.temoins | length > 1 }}</span>{% else %}<span class="sans-temoin">pas encore de témoin</span>{% endif %}
   </div>
 </article>
 {% else %}
-<article class="carte enquete">
+<article class="carte cliquable enquete" data-difficulte="{{ c.difficulte }}" data-date="{{ c.date }}">
   <div class="plaque">
-    <span class="difficulte" title="Difficulté {{ c.difficulte }}/3">{{ '🔍' * c.difficulte }}</span>
-    <span class="cause">cause : ???</span>
+    <span class="difficulte" role="img" aria-label="Difficulté {{ c.difficulte }} sur 3">{{ '🔍' * c.difficulte }}</span>
+    <span class="cause" aria-label="Cause à découvrir">cause : ???</span>
   </div>
-  <h3><a href="{{ racine }}{{ c.url }}">{{ c.titre }}</a></h3>
+  <h3><a class="lien-carte" href="{{ racine }}{{ c.url }}">{{ c.titre }}</a></h3>
   <p>{{ c.meta.summary }}</p>
   <div class="pied-carte">
-    <span>par {{ auteurs[c.meta.author].nom }} · {{ c.date | date_fr }}</span>
+    <span>par {{ auteurs[c.meta.author].nom }} · <time datetime="{{ c.date }}">{{ c.date | date_fr }}</time></span>
     <span>{{ c.indices }} indice{{ 's' if c.indices > 1 }} · environ {{ c.indices * 5 }} min</span>
   </div>
 </article>

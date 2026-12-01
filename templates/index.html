@@ -1,33 +1,46 @@
 {% extends "base.html" %}
 {% block titre %}Le musée des pannes de prod{% endblock %}
 {% block contenu %}
-<section class="hero">
-  <p class="surtitre">MUSÉE DES PANNES DE PROD · ENTRÉE LIBRE</p>
-  <h1>Toutes les prods tombent.<br><em>Ici, on raconte comment.</em></h1>
-  <p class="intro">Des autopsies d'incidents réels, anonymes et sans coupable. Des enquêtes à résoudre indice par indice. Et la preuve statistique que c'était encore le DNS.</p>
-  <div class="compteurs">
-    <div><strong>{{ stats.autopsies }}</strong><span>autopsie{{ 's' if stats.autopsies > 1 }}</span></div>
-    <div><strong>{{ stats.heures | nombre }} h</strong><span>d'indisponibilité racontées</span></div>
-    <div><strong>{{ stats.enquetes }}</strong><span>enquête{{ 's' if stats.enquetes > 1 }}</span></div>
-    <div><strong>{{ stats.temoins }}</strong><span>« j'ai vécu ça »</span></div>
+<section class="conteneur hero">
+  <div>
+    <p class="surtitre">MUSÉE DES PANNES DE PROD · ENTRÉE LIBRE</p>
+    <h1>Toutes les prods tombent.<br><em>Ici, on raconte comment.</em></h1>
+    <p class="intro">Des autopsies d'incidents réels, anonymes et sans coupable. Des enquêtes à résoudre indice par indice. Et la preuve statistique que c'était encore le DNS.</p>
+    <dl class="compteurs">
+      <div><dt>autopsie{{ 's' if stats.autopsies > 1 }}</dt><dd>{{ stats.autopsies }}</dd></div>
+      <div><dt>d'indisponibilité racontées</dt><dd>{{ stats.heures | nombre }} h</dd></div>
+      <div><dt>enquête{{ 's' if stats.enquetes > 1 }}</dt><dd>{{ stats.enquetes }}</dd></div>
+      <div><dt>« j'ai vécu ça »</dt><dd>{{ stats.temoins }}</dd></div>
+    </dl>
   </div>
+  <figure class="terminal" aria-label="Journal des dernières entrées au musée">
+    <figcaption><span></span><span></span><span></span> tail -f /var/log/musee.log</figcaption>
+    <ol>
+      {% for c in journal %}
+      <li><a href="{{ racine }}{{ c.url }}"><time datetime="{{ c.date }}">{{ c.date }}</time>
+        {% if c.type == "autopsie" %}<b class="niveau n{{ c.severite }}">SEV-{{ c.severite }}</b> <i>{{ c.cause }}</i>{% else %}<b class="niveau quiz">QUIZ</b> <i>???</i>{% endif %}
+        <span>{{ c.titre }}</span></a></li>
+      {% endfor %}
+      <li class="curseur" aria-hidden="true">_</li>
+    </ol>
+  </figure>
 </section>
 
-<main class="grille">
+<main class="conteneur grille">
   <section>
     {% if vitrine %}
     {% set c = vitrine %}
     <h2>🩻 Dernière panne exposée</h2>
-    <article class="vitrine">
+    <article class="vitrine cliquable">
       <div class="plaque">
         <span class="sev sev{{ c.severite }}">{{ site.severites[c.severite] }}</span>
-        <a class="cause" href="{{ racine }}causes/{{ c.cause }}.html">{{ c.cause }}</a>
+        <span class="cause">{{ c.cause }}</span>
         <span>⏱ {{ c.duree | duree }} d'indisponibilité</span>
       </div>
-      <h3><a href="{{ racine }}{{ c.url }}">{{ c.titre }}</a></h3>
+      <h3><a class="lien-carte" href="{{ racine }}{{ c.url }}">{{ c.titre }}</a></h3>
       <p>{{ c.meta.summary }}</p>
       <div class="pied-carte">
-        <span>par {{ auteurs[c.meta.author].nom }} · {{ c.date | date_fr }}</span>
+        <span>par {{ auteurs[c.meta.author].nom }} · <time datetime="{{ c.date }}">{{ c.date | date_fr }}</time></span>
         <span class="temoins">🙋 {{ c.temoins | length | temoins }}</span>
       </div>
     </article>
@@ -36,7 +49,7 @@
     {% if autopsies %}
     <h2>Autres autopsies</h2>
     {% for c in autopsies %}{% include "_carte.html" %}{% endfor %}
-    <p><a href="{{ racine }}autopsies/index.html">Toutes les autopsies →</a></p>
+    <p><a class="plus" href="{{ racine }}autopsies/index.html">Toutes les autopsies →</a></p>
     {% endif %}
   </section>
 
@@ -44,7 +57,7 @@
     <h2>📊 Baromètre des causes</h2>
     <div class="carte barometre">
       {% for b in barometre %}
-      <a class="barre" href="{{ racine }}causes/{{ b.cle }}.html"><span>{{ b.cle }}</span><i style="--v:{{ b.pourcentage }}%"></i><b>{{ b.nombre }}</b></a>
+      <a class="barre" href="{{ racine }}causes/{{ b.cle }}.html" aria-label="{{ site.causes[b.cle] }} : {{ b.nombre }} autopsie{{ 's' if b.nombre > 1 }}"><span>{{ b.cle }}</span><i style="--v:{{ b.pourcentage }}%"></i><b>{{ b.nombre }}</b></a>
       {% else %}
       <p>Aucune panne exposée pour l'instant.</p>
       {% endfor %}
@@ -53,6 +66,7 @@
         {% if barometre[0].cle == 'dns' %}<strong>c'est (encore) le DNS.</strong>
         {% else %}<strong>{{ site.causes[barometre[0].cle] }}</strong> en tête. Le DNS n'a qu'à bien se tenir.{% endif %}
       </p>
+      <p><a class="plus" href="{{ racine }}barometre.html">Voir le baromètre complet →</a></p>
       {% endif %}
     </div>
 

@@ -1,10 +1,74 @@
 {% extends "base.html" %}
 {% block titre %}{{ titre }}{% endblock %}
 {% block contenu %}
-<main class="lecture">
+<main class="conteneur lecture large">
   <p class="fil"><a href="{{ racine }}index.html">Accueil</a></p>
   <h1>{{ titre }}</h1>
   {% if sous_titre %}<p class="intro">{{ sous_titre }}</p>{% endif %}
+
+  {% if mode and contenus | length > 1 %}
+  {# Filtres et tri : amélioration progressive, la liste complète reste lisible sans JavaScript #}
+  <div class="outils" id="outils" hidden>
+    <div class="filtres" role="group" aria-label="Filtrer">
+      <button type="button" class="filtre" aria-pressed="true" data-valeur="">Tout ({{ contenus | length }})</button>
+      {% for valeur, libelle, nombre in filtres %}
+      <button type="button" class="filtre" aria-pressed="false" data-valeur="{{ valeur }}">{{ libelle }} ({{ nombre }})</button>
+      {% endfor %}
+    </div>
+    <label class="tri">Trier par
+      <select id="tri">
+        <option value="date">les plus récentes</option>
+        {% if mode == "autopsies" %}
+        <option value="severite">la gravité</option>
+        <option value="duree">la durée</option>
+        <option value="temoins">le nombre de témoins</option>
+        {% else %}
+        <option value="difficulte">la difficulté</option>
+        {% endif %}
+      </select>
+    </label>
+  </div>
+  <p class="compte" id="compte" aria-live="polite"></p>
+  {% endif %}
+
+  <div class="liste" id="liste">
   {% for c in contenus %}{% include "_carte.html" %}{% else %}<p class="vide">Rien d'exposé ici pour le moment. <a href="https://github.com/{{ site.repo }}/blob/{{ site.branch }}/CONTRIBUTING.md">Racontez la première panne !</a></p>{% endfor %}
+  </div>
+
+  {% if mode and contenus | length > 1 %}
+  <script>
+  (() => {
+    const champ = "{{ 'cause' if mode == 'autopsies' else 'difficulte' }}";
+    const liste = document.getElementById("liste");
+    const cartes = [...liste.children];
+    const boutons = document.querySelectorAll(".filtre");
+    const tri = document.getElementById("tri");
+    const compte = document.getElementById("compte");
+    let filtre = "";
+    function appliquer() {
+      const cle = tri.value;
+      cartes.sort((a, b) => cle === "date"
+        ? b.dataset.date.localeCompare(a.dataset.date)
+        : cle === "severite" ? a.dataset.severite - b.dataset.severite
+        : b.dataset[cle] - a.dataset[cle]);
+      let n = 0;
+      for (const c of cartes) {
+        c.hidden = filtre !== "" && c.dataset[champ] !== filtre;
+        if (!c.hidden) n++;
+        liste.appendChild(c);
+      }
+      compte.textContent = n + (n > 1 ? " résultats" : " résultat");
+    }
+    boutons.forEach(b => b.addEventListener("click", () => {
+      boutons.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      filtre = b.dataset.valeur;
+      appliquer();
+    }));
+    tri.addEventListener("change", appliquer);
+    document.getElementById("outils").hidden = false;
+    appliquer();
+  })();
+  </script>
+  {% endif %}
 </main>
 {% endblock %}

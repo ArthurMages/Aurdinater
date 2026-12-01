@@ -1,20 +1,21 @@
 {% extends "base.html" %}
 {% block titre %}Baromètre des causes{% endblock %}
 {% block contenu %}
-<main class="lecture">
+<main class="conteneur lecture">
   <p class="fil"><a href="{{ racine }}index.html">Accueil</a></p>
   <h1>📊 Baromètre des causes</h1>
   <p class="intro">Le classement des causes racines de toutes les autopsies exposées, recalculé par la CI à chaque publication. Aucune donnée n'est collectée sur les visiteurs : tout vient des fichiers du dépôt.</p>
   {% if barometre %}
   <div class="carte barometre grand">
     {% for b in barometre %}
-    <a class="barre" href="{{ racine }}causes/{{ b.cle }}.html"><span>{{ site.causes[b.cle] }}</span><i style="--v:{{ b.pourcentage }}%"></i><b>{{ b.nombre }}</b></a>
+    <a class="barre" href="{{ racine }}causes/{{ b.cle }}.html" aria-label="{{ site.causes[b.cle] }} : {{ b.nombre }} autopsie{{ 's' if b.nombre > 1 }}"><span>{{ site.causes[b.cle] }}</span><i style="--v:{{ b.pourcentage }}%"></i><b>{{ b.nombre }}</b></a>
     {% endfor %}
   </div>
   <table class="tableau">
-    <thead><tr><th>Cause</th><th>Autopsies</th><th>Indisponibilité cumulée</th></tr></thead>
+    <caption>Détail par cause racine</caption>
+    <thead><tr><th scope="col">Cause</th><th scope="col">Autopsies</th><th scope="col">Part</th><th scope="col">Indisponibilité cumulée</th></tr></thead>
     <tbody>
-    {% for b in barometre %}<tr><td><a href="{{ racine }}causes/{{ b.cle }}.html">{{ site.causes[b.cle] }}</a></td><td>{{ b.nombre }}</td><td>{{ b.minutes | duree }}</td></tr>{% endfor %}
+    {% for b in barometre %}<tr><td><a href="{{ racine }}causes/{{ b.cle }}.html">{{ site.causes[b.cle] }}</a></td><td>{{ b.nombre }}</td><td>{{ b.part }} %</td><td>{{ b.minutes | duree }}</td></tr>{% endfor %}
     </tbody>
   </table>
   {% else %}

@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% block titre %}{{ c.titre }}{% endblock %}
 {% block description %}{{ c.meta.summary }}{% endblock %}
+{% block og_type %}article{% endblock %}
 {% block contenu %}
-<main class="lecture">
+<main class="conteneur lecture">
   <p class="fil"><a href="{{ racine }}autopsies/index.html">Autopsies</a> / <a href="{{ racine }}causes/{{ c.cause }}.html">{{ site.causes[c.cause] }}</a></p>
   <div class="plaque">
     <span class="sev sev{{ c.severite }}">{{ site.severites[c.severite] }}</span>
@@ -11,7 +12,7 @@
   </div>
   <h1>{{ c.titre }}</h1>
   <p class="intro">{{ c.meta.summary }}</p>
-  <p class="meta">par <a href="{{ racine }}{{ auteur.url }}">{{ auteur.nom }}</a> · {{ c.date | date_fr }} · {{ c | lecture }} min de lecture
+  <p class="meta">par <a href="{{ racine }}{{ auteur.url }}">{{ auteur.nom }}</a> · <time datetime="{{ c.date }}">{{ c.date | date_fr }}</time> · {{ c | lecture }} min de lecture
     {% for t in c.tags %}<span class="tag">#{{ t }}</span>{% endfor %}</p>
 
   {% for e in c.enquetes %}
@@ -20,8 +21,8 @@
 
   <article class="texte">{{ html }}</article>
 
-  <section class="carte temoignages">
-    <h2>🙋 {{ c.temoins | length | temoins }}</h2>
+  <section class="carte temoignages" aria-labelledby="titre-temoins">
+    <h2 id="titre-temoins">🙋 {{ c.temoins | length | temoins }}</h2>
     {% if c.temoins %}
     <p>{% for t in c.temoins %}<a href="https://github.com/{{ t }}">@{{ t }}</a>{{ ', ' if not loop.last }}{% endfor %}</p>
     {% else %}
@@ -30,6 +31,14 @@
     <p><a class="bouton" href="https://github.com/{{ site.repo }}/edit/{{ site.branch }}/{{ source }}">🙋 J'ai vécu ça</a>
       <small>Ajoutez votre identifiant GitHub à la liste <code>temoins</code> : une pull request d'une ligne.</small></p>
   </section>
+
+  {% if similaires %}
+  <section class="similaires" aria-labelledby="titre-similaires">
+    <h2 id="titre-similaires">Dans la même salle</h2>
+    {% for c in similaires %}{% include "_carte.html" %}{% endfor %}
+  </section>
+  {% endif %}
+
   <p class="edition"><a href="https://github.com/{{ site.repo }}/edit/{{ site.branch }}/{{ source }}">✎ Proposer une modification de cette autopsie</a></p>
 </main>
 {% endblock %}

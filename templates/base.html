@@ -3,24 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block titre %}{{ site.title }}{% endblock %} · {{ site.title }}</title>
-  <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
-  <link rel="stylesheet" href="{{ racine }}static/style.css">
+  {% set titre_page %}{% block titre %}{{ site.title }}{% endblock %}{% endset %}
+  {% set url_page = site.url ~ ("" if page_courante == "index.html" else page_courante) %}
+  {% set description_page %}{% block description %}{{ site.description }}{% endblock %}{% endset %}
+  <title>{{ titre_page }} · {{ site.title }}</title>
+  <meta name="description" content="{{ description_page | trim }}">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="canonical" href="{{ url_page }}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="{{ titre_page }}">
+  <meta property="og:description" content="{{ description_page | trim }}">
+  <meta property="og:url" content="{{ url_page }}">
+  <link rel="icon" href="{{ racine }}static/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Nouvelles pannes exposées" href="{{ racine }}feed.xml">
+  <link rel="stylesheet" href="{{ racine }}static/style.css?v={{ version_css }}">
 </head>
 <body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
   <header class="entete">
-    <a class="logo" href="{{ racine }}index.html"><span class="voyant"></span>aurdinater</a>
-    <nav>
-      <a href="{{ racine }}autopsies/index.html">Autopsies</a>
-      <a href="{{ racine }}enquetes/index.html">Enquêtes</a>
-      <a href="{{ racine }}barometre.html">Baromètre</a>
-      <a class="cta" href="https://github.com/{{ site.repo }}/blob/{{ site.branch }}/CONTRIBUTING.md">Raconter une panne</a>
-    </nav>
+    <div class="conteneur entete-interne">
+      <a class="logo" href="{{ racine }}index.html" aria-label="Aurdinater, accueil"><span class="voyant" aria-hidden="true"></span>aurdinater</a>
+      <nav aria-label="Navigation principale">
+        {% for chemin, libelle in [("autopsies/index.html", "Autopsies"), ("enquetes/index.html", "Enquêtes"), ("barometre.html", "Baromètre")] %}
+        <a href="{{ racine }}{{ chemin }}"{% if page_courante == chemin %} aria-current="page"{% endif %}>{{ libelle }}</a>
+        {% endfor %}
+        <a class="cta" href="https://github.com/{{ site.repo }}/blob/{{ site.branch }}/CONTRIBUTING.md">Raconter<span class="long"> une panne</span></a>
+      </nav>
+    </div>
   </header>
+  <div id="contenu" tabindex="-1">
   {% block contenu %}{% endblock %}
+  </div>
   <footer>
-    <span>Contenus CC BY-SA 4.0 · Code MIT · Musée reconstruit par GitHub Actions le {{ genere_le | date_fr }} · aucun back-office</span>
-    <a href="https://github.com/{{ site.repo }}">Raconter une panne sur GitHub →</a>
+    <div class="conteneur pied">
+      <p>Contenus CC BY-SA 4.0 · Code MIT · Musée reconstruit par GitHub Actions le {{ genere_le | date_fr }} · aucun back-office, aucun traceur</p>
+      <nav aria-label="Liens de pied de page">
+        <a href="{{ racine }}auteurs/index.html">Les guides</a>
+        <a href="{{ racine }}feed.xml">Flux Atom</a>
+        <a href="https://github.com/{{ site.repo }}">Code source</a>
+        <a href="https://github.com/{{ site.repo }}/issues/new?template=exposer-panne.yml">Exposer une panne sans Git</a>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>
