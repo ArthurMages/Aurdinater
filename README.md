@@ -154,6 +154,59 @@ Les contributeurs disposent aussi de la commande `/aide`, qui répond avec le ra
 - Les contenus sont publiés sous licence **CC BY-SA 4.0** ; en ouvrant une PR, l'auteur accepte cette licence.
 - Le détail figure dans [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
+## Modération des contributions
+
+En cas d'afflux de contributions, la relecture humaine devient le goulot d'étranglement. L'objectif est que le modérateur ne reçoive **que des contributions déjà conformes**, triées et annotées. Les options ci-dessous sont classées par **priorité décroissante** (rapport valeur / effort).
+
+| # | Option | Valeur | Faisabilité |
+|---|---|---|---|
+| 1 | Validation du format et des métadonnées | ★★★ | Élevée |
+| 2 | Détection de secrets et de données sensibles | ★★★ | Élevée |
+| 3 | Contrôle du périmètre de la pull request | ★★★ | Élevée |
+| 4 | Test de génération du site | ★★★ | Élevée |
+| 5 | Protection de branche et relecture obligatoire | ★★★ | Élevée |
+| 6 | Filtrage du contenu indésirable (mots interdits, liens promotionnels) | ★★☆ | Élevée |
+| 7 | Étiquetage automatique | ★★☆ | Élevée |
+| 8 | Rapport de validation et score de qualité | ★★☆ | Moyenne |
+| 9 | Détection de doublons | ★★☆ | Moyenne |
+| 10 | Commandes GitOps de modération | ★★☆ | Moyenne |
+| 11 | Vérification des liens morts | ★★☆ | Moyenne |
+| 12 | Anti-spam et limitation par contributeur | ★☆☆ | Moyenne |
+| 13 | Correction orthographique et grammaticale | ★☆☆ | Moyenne |
+| 14 | Vote communautaire | ★☆☆ | Moyenne |
+| 15 | Analyse et scoring par IA | ★★☆ | Faible |
+| 16 | Détection de plagiat | ★☆☆ | Faible |
+
+### 1. Validation du format et des métadonnées
+
+- **Description** : vérifier que chaque fichier ajouté respecte les conventions : emplacement, nom en `kebab-case`, front matter YAML valide, champs obligatoires présents, catégorie autorisée, date valide, tags limités à 5, auteur existant dans `content/auteurs/`, longueur minimale et maximale.
+- **Valeur** : élimine la majorité des allers-retours de relecture (« il manque le résumé », « mauvaise catégorie »). Le contributeur est corrigé en quelques secondes par la CI au lieu d'attendre un humain.
+- **Faisabilité** : élevée. Script Python (`PyYAML`) exécuté par un workflow GitHub Actions sur `pull_request`, ou validation par schéma JSON (`check-jsonschema`). Le statut du job bloque la fusion.
+
+### 2. Détection de secrets et de données sensibles
+
+- **Description** : rechercher dans les contenus des jetons d'API, clés privées, mots de passe, adresses IP privées (RFC 1918), adresses e-mail personnelles ou noms d'hôtes internes, très fréquents dans des retours d'expérience infra.
+- **Valeur** : protège les contributeurs et leurs employeurs d'une fuite publique et irréversible (l'historique Git est public). Gain de temps : le modérateur n'a pas à relire chaque bloc de code ligne par ligne.
+- **Faisabilité** : élevée. Expressions régulières (motifs AWS, GitHub, Slack, `BEGIN PRIVATE KEY`, IP privées) dans le script de validation ; en complément, l'action `gitleaks/gitleaks-action` et le *secret scanning* natif de GitHub (gratuit pour les dépôts publics).
+
+### 3. Contrôle du périmètre de la pull request
+
+- **Description** : vérifier qu'une PR de contenu ne modifie **que** des fichiers de `content/` (pas les workflows, scripts ou gabarits), qu'elle ne contient qu'un seul contenu et que les images respectent le format et la taille maximale.
+- **Valeur** : sécurité (un contributeur malveillant ne peut pas modifier la CI pour exfiltrer des secrets) et relecture plus simple.
+- **Faisabilité** : élevée. Liste des fichiers modifiés via `git diff --name-only origin/main...HEAD` dans le workflow ; `CODEOWNERS` pour imposer la relecture des mainteneurs sur `.github/` et `scripts/`.
+
+### 4. Test de génération du site
+
+- **Description** : générer entièrement le site sur chaque PR, sans le publier, pour s'assurer que la contribution ne casse pas la génération (Markdown invalide, caractères exotiques, conflit de slug).
+- **Valeur** : garantit que `main` est toujours publiable ; aucune fusion ne peut casser le site en production.
+- **Faisabilité** : élevée. Le même script de génération que celui du déploiement, exécuté dans le job de validation ; le résultat peut être conservé comme *artifact* pour prévisualisation.
+
+### 5. Protection de branche et relecture obligatoire
+
+- **Description** : interdire la poussée directe sur `main`, exiger une PR, des vérifications CI réussies et au moins une approbation d'un modérateur.
+- **Valeur** : garantit que les options 1 à 4 ne peuvent pas être contournées. Socle de toute la modération.
+- **Faisabilité** : élevée. Règles de protection de branche (ou *rulesets*) GitHub, configurables par l'interface ou l'API REST, combinées au fichier `CODEOWNERS`.
+
 ## Crédits
 
 Projet réalisé dans le cadre du module *TRDE512 – Intégration continue* (EPSI, 2026-2027) par :
