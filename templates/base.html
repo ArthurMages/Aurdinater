@@ -8,8 +8,9 @@
   {% set description_page %}{% block description %}{{ site.description }}{% endblock %}{% endset %}
   <title>{{ titre_page }} · {{ site.title }}</title>
   <meta name="description" content="{{ description_page | trim }}">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0d1117">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17191c" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="{{ url_page }}">
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
   <meta property="og:site_name" content="{{ site.title }}">
@@ -25,7 +26,7 @@
   <a class="evitement" href="#contenu">Aller au contenu</a>
   <header class="entete">
     <div class="conteneur entete-interne">
-      <a class="logo" href="{{ racine }}index.html" aria-label="Aurdinater, accueil"><span class="voyant" aria-hidden="true"></span>aurdinater</a>
+      <a class="logo" href="{{ racine }}index.html" aria-label="Aurdinater, accueil">Aurdinater</a>
       <nav aria-label="Navigation principale">
         {% for chemin, libelle in [("autopsies/index.html", "Autopsies"), ("enquetes/index.html", "Enquêtes"), ("barometre.html", "Baromètre")] %}
         <a href="{{ racine }}{{ chemin }}"{% if page_courante == chemin %} aria-current="page"{% endif %}>{{ libelle }}</a>
