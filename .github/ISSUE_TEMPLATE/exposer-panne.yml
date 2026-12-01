@@ -1,0 +1,92 @@
+name: Exposer une panne
+description: Proposez une autopsie ou une enquête au musée, sans passer par Git.
+title: "[Proposition] "
+labels: ["proposition"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci ! Un conservateur relira votre proposition avec vous dans les commentaires
+        (anonymisation, structure), puis la convertira en pull request avec `/convertir`.
+        Vous serez crédité comme auteur du commit.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - autopsie
+        - enquete
+    validations:
+      required: true
+  - type: input
+    id: titre
+    attributes:
+      label: Titre
+      placeholder: "Le TTL de 86 400 secondes qui a transformé une migration en journée blanche"
+    validations:
+      required: true
+  - type: dropdown
+    id: cause
+    attributes:
+      label: Cause racine
+      options:
+        - dns
+        - certificat
+        - stockage
+        - configuration
+        - deploiement
+        - dependance
+        - capacite
+        - reseau
+        - materiel
+        - securite
+    validations:
+      required: true
+  - type: dropdown
+    id: niveau
+    attributes:
+      label: Gravité (autopsie) ou difficulté (enquête)
+      description: "Autopsie : 1 = SEV-1 critique … 4 = SEV-4 mineure. Enquête : 1 à 3 loupes."
+      options:
+        - "1"
+        - "2"
+        - "3"
+        - "4"
+    validations:
+      required: true
+  - type: input
+    id: duree
+    attributes:
+      label: Durée d'indisponibilité en minutes (autopsie uniquement)
+      placeholder: "52"
+  - type: input
+    id: tags
+    attributes:
+      label: Tags (séparés par des virgules, 5 maximum)
+      placeholder: "dns, migration, ttl"
+  - type: textarea
+    id: resume
+    attributes:
+      label: Résumé
+      description: Une ou deux phrases affichées dans le musée.
+    validations:
+      required: true
+  - type: textarea
+    id: contenu
+    attributes:
+      label: Récit (Markdown)
+      description: "Autopsie : Contexte, Chronologie, Impact, Cause racine, Ce qui nous a sauvés, Actions. Enquête : Le dossier, Indice 1…n, Solution."
+      render: markdown
+    validations:
+      required: true
+  - type: checkboxes
+    id: engagements
+    attributes:
+      label: Engagements
+      options:
+        - label: Le récit est blameless et ne cite aucune personne, aucun client ni aucune entreprise.
+          required: true
+        - label: Il ne contient aucune donnée sensible (secret, IP interne, nom d'hôte réel).
+          required: true
+        - label: J'accepte sa publication sous licence CC BY-SA 4.0.
+          required: true
