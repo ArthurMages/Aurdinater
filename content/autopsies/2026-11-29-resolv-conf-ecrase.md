@@ -8,7 +8,7 @@ severite: 3
 duree: 35
 tags: [dns, linux, systemd-resolved, netplan]
 summary: "Une correction manuelle de /etc/resolv.conf a tenu des mois, jusqu'au redémarrage qui l'a silencieusement effacée."
-temoins: []
+temoins: [ArthurMages]
 ---
 
 ## Contexte
