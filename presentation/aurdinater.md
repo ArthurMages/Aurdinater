@@ -130,7 +130,7 @@ main ──► deploy.yml ──► tests · validation · build.py → public/ 
 ```
 
 - Générateur **Python maison** (Markdown + Jinja2) : lit exactement notre structure et partage son code avec la validation
-- **76 tests** `pytest`, dépendances figées, cache pip
+- **80 tests** `pytest`, dépendances figées, cache pip
 - Déploiement ≈ 1 min après chaque fusion
 
 <!-- Orateur : Arthur -->
