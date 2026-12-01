@@ -34,14 +34,22 @@ jobs:
             const fs = require("fs");
             const lire = f => fs.existsSync(`resultat/${f}`) ? fs.readFileSync(`resultat/${f}`, "utf8").trim() : "";
 
+            const { owner, repo } = context.repo;
+            const run = context.payload.workflow_run;
+
             const numero = Number(lire("numero"));
             if (!Number.isInteger(numero) || numero <= 0) throw new Error("Numéro de PR invalide");
-            const statut = lire("statut") === "ok" ? "ok" : "echec";
+            // L'artefact est produit par le workflow de la PR, que l'auteur d'un fork peut modifier :
+            // on vérifie que ce numéro désigne bien la PR ouverte dont le commit a été validé.
+            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: numero });
+            if (pr.state !== "open" || pr.head.sha !== run.head_sha) {
+              throw new Error(`L'artefact désigne la PR #${numero}, qui ne correspond pas au commit validé ${run.head_sha}`);
+            }
+            const statut = run.conclusion === "success" && lire("statut") === "ok" ? "ok" : "echec";
             const AUTORISES = ["autopsie", "enquete", "temoignage", "site"];
             const labels = lire("labels").split("\n").filter(l => AUTORISES.includes(l));
             const MARQUEUR = "<!-- rapport-aurdinater -->";
             const corps = `${MARQUEUR}\n${lire("rapport.md").slice(0, 60000)}`;
-            const { owner, repo } = context.repo;
 
             // Un seul commentaire de rapport par PR, mis à jour à chaque push
             const commentaires = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: numero });
