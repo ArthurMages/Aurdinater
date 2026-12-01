@@ -31,6 +31,20 @@ Chaque contenu est classé par **catégorie** (`linux`, `cloud`, `kubernetes`, `
 - Étudiants et juniors à la recherche de cas concrets ;
 - Équipes cherchant une procédure éprouvée face à un incident.
 
+## Maquette
+
+Une maquette haute fidélité de la page d'accueil est disponible dans [`maquette/index.html`](maquette/index.html) (ouvrable directement dans un navigateur).
+
+![Maquette de la page d'accueil d'Aurdinater](maquette/accueil.png)
+
+Éléments clés de la maquette :
+
+- **En-tête** avec accès direct au bouton *Contribuer* ;
+- **Recherche** et **filtres par catégorie** ;
+- **Fil des dernières publications** distinguant articles et fiches réflexes ;
+- **Encart de contribution** rappelant le processus Git en 4 étapes ;
+- **Pied de page** indiquant les licences et la génération par CI.
+
 ## Crédits
 
 Projet réalisé dans le cadre du module *TRDE512 – Intégration continue* (EPSI, 2026-2027) par :
