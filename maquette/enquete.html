@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aurdinater – Maquette : page d'enquête</title>
+  <link rel="stylesheet" href="maquette.css">
+</head>
+<body>
+  <header class="entete">
+    <a class="logo" href="index.html"><span class="voyant"></span>aurdinater</a>
+    <nav>
+      <a href="#">Autopsies</a>
+      <a href="#">Enquêtes</a>
+      <a href="#">Baromètre</a>
+      <a href="#" class="cta">Raconter une panne</a>
+    </nav>
+  </header>
+
+  <main class="lecture">
+    <p class="fil">Enquêtes / difficulté 🔍🔍🔍</p>
+    <h1>Le cluster qui redémarrait à 3 h 17</h1>
+    <p class="intro">Chaque nuit, à 3 h 17 précises, les pods d'un cluster Kubernetes redémarrent en cascade. Aucun déploiement, aucune alerte de charge. À vous de trouver pourquoi.</p>
+
+    <section class="dossier">
+      <h2>📁 Le dossier</h2>
+      <p>Cluster de 12 nœuds, 340 pods. Les redémarrages touchent tous les nœuds, toujours entre 3 h 17 et 3 h 19. Les journaux applicatifs ne montrent rien d'anormal avant l'arrêt.</p>
+    </section>
+
+    <details class="indice" open>
+      <summary>Indice n°1 · Les événements Kubernetes</summary>
+      <pre><code>$ kubectl get events --sort-by=.lastTimestamp | grep 03:17
+03:17:02  Warning  Evicted   pod/api-7f9c  The node was low on resource: ephemeral-storage
+03:17:04  Warning  Evicted   pod/web-2b1d  The node was low on resource: ephemeral-storage</code></pre>
+    </details>
+    <details class="indice">
+      <summary>Indice n°2 · L'espace disque des nœuds</summary>
+    </details>
+    <details class="indice">
+      <summary>Indice n°3 · La crontab du système</summary>
+    </details>
+    <details class="indice">
+      <summary>Indice n°4 · Le journal d'un nœud</summary>
+    </details>
+
+    <div class="hypothese">
+      <strong>Votre hypothèse ?</strong> Notez-la avant d'ouvrir la solution. Pas de triche, la prod vous regarde.
+    </div>
+
+    <details class="solution">
+      <summary>🔓 Révéler la solution</summary>
+    </details>
+
+    <div class="pied-carte">
+      <span>Enquête proposée par Léa M. · tirée de l'autopsie « Évictions nocturnes en série »</span>
+      <span>✎ Proposer un indice supplémentaire</span>
+    </div>
+  </main>
+</body>
+</html>

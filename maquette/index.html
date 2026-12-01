@@ -3,119 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aurdinater – Maquette page d'accueil</title>
-  <style>
-    :root {
-      --bg: #0f1419; --panel: #161d26; --border: #263241; --text: #d9e1ea;
-      --muted: #8a99ab; --accent: #3fb68b; --accent2: #f0a43a;
-      font-family: "Segoe UI", system-ui, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    a { color: inherit; text-decoration: none; }
-    header { display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; border-bottom: 1px solid var(--border); }
-    .logo { font-family: Consolas, monospace; font-size: 22px; font-weight: 700; }
-    .logo span { color: var(--accent); }
-    nav a { margin-left: 28px; color: var(--muted); font-size: 15px; }
-    nav a.cta { color: var(--bg); background: var(--accent); padding: 8px 16px; border-radius: 6px; font-weight: 600; }
-    .hero { padding: 64px 48px 40px; max-width: 1100px; }
-    .hero h1 { font-size: 40px; margin: 0 0 12px; line-height: 1.15; }
-    .hero p { color: var(--muted); font-size: 18px; max-width: 640px; }
-    .prompt { font-family: Consolas, monospace; color: var(--accent); font-size: 15px; margin-bottom: 14px; }
-    .search { margin-top: 24px; display: flex; max-width: 560px; }
-    .search input { flex: 1; padding: 12px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 6px 0 0 6px; color: var(--text); font-size: 15px; }
-    .search button { padding: 0 20px; background: var(--accent2); border: 0; border-radius: 0 6px 6px 0; font-weight: 600; }
-    .cats { padding: 0 48px; display: flex; gap: 10px; flex-wrap: wrap; }
-    .cat { font-family: Consolas, monospace; font-size: 13px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); }
-    .cat.active { border-color: var(--accent); color: var(--accent); }
-    main { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; padding: 32px 48px 48px; }
-    h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 14px; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; margin-bottom: 16px; }
-    .card .meta { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-    .card h3 { margin: 0 0 8px; font-size: 20px; }
-    .card p { margin: 0; color: var(--muted); line-height: 1.5; }
-    .tag { display: inline-block; font-family: Consolas, monospace; font-size: 12px; color: var(--accent); margin: 10px 8px 0 0; }
-    .badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #1f3a2f; color: var(--accent); margin-right: 6px; }
-    .badge.fiche { background: #3a2e1a; color: var(--accent2); }
-    .side .card h3 { font-size: 16px; }
-    .side ol { margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.8; }
-    .contrib { border-color: var(--accent); }
-    .contrib code { font-family: Consolas, monospace; font-size: 13px; color: var(--accent2); }
-    footer { border-top: 1px solid var(--border); padding: 20px 48px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; }
-  </style>
+  <title>Aurdinater – Maquette : accueil du musée des pannes</title>
+  <link rel="stylesheet" href="maquette.css">
 </head>
 <body>
-  <header>
-    <div class="logo">aurdinater<span>_</span></div>
+  <header class="entete">
+    <a class="logo" href="#"><span class="voyant"></span>aurdinater</a>
     <nav>
-      <a href="#">Articles</a>
-      <a href="#">Fiches réflexes</a>
-      <a href="#">Auteurs</a>
-      <a href="#" class="cta">Contribuer</a>
+      <a href="#">Autopsies</a>
+      <a href="#">Enquêtes</a>
+      <a href="#">Baromètre</a>
+      <a href="#" class="cta">Raconter une panne</a>
     </nav>
   </header>
 
   <section class="hero">
-    <div class="prompt">$ cat /var/log/retours-experience</div>
-    <h1>Le carnet de bord communautaire<br>des pros de l'infra et du DevOps</h1>
-    <p>Retours d'expérience, tutoriels et procédures d'urgence écrits par des praticiens, relus par des pairs, publiés par intégration continue.</p>
-    <div class="search"><input placeholder="Rechercher : kubernetes, ansible, incident…"><button>Chercher</button></div>
+    <p class="surtitre">MUSÉE DES PANNES DE PROD · ENTRÉE LIBRE</p>
+    <h1>Toutes les prods tombent.<br><em>Ici, on raconte comment.</em></h1>
+    <p class="intro">Des autopsies d'incidents réels, anonymes et sans coupable. Des enquêtes à résoudre indice par indice. Et la preuve statistique que c'était encore le DNS.</p>
+    <div class="compteurs">
+      <div><strong>128</strong><span>autopsies</span></div>
+      <div><strong>1 342 h</strong><span>d'indisponibilité racontées</span></div>
+      <div><strong>37</strong><span>enquêtes</span></div>
+      <div><strong>2 904</strong><span>« j'ai vécu ça »</span></div>
+    </div>
   </section>
 
-  <div class="cats">
-    <span class="cat active">tout</span><span class="cat">linux</span><span class="cat">cloud</span>
-    <span class="cat">kubernetes</span><span class="cat">reseau</span><span class="cat">securite</span>
-    <span class="cat">observabilite</span><span class="cat">automatisation</span>
-  </div>
-
-  <main>
+  <main class="grille">
     <section>
-      <h2>Dernières publications</h2>
-      <article class="card">
-        <div class="meta"><span class="badge">Article</span> par Jeanne D. · 28 novembre 2026 · 8 min</div>
-        <h3>Migrer 200 VM de VMware vers Proxmox sans interruption</h3>
-        <p>Inventaire, conversion des disques, bascule réseau progressive : notre méthode et les pièges rencontrés.</p>
-        <span class="tag">#proxmox</span><span class="tag">#virtualisation</span><span class="tag">#migration</span>
+      <h2>🩻 Panne de la semaine</h2>
+      <article class="vitrine">
+        <div class="plaque">
+          <span class="sev sev1">SEV-1</span>
+          <span class="cause">certificat</span>
+          <span>⏱ 4 h 12 d'indisponibilité</span>
+        </div>
+        <h3>Le 31 décembre à 23 h 58, le certificat racine a expiré</h3>
+        <p>Une PKI interne oubliée, 340 microservices en mTLS et un réveillon passé en salle de crise. Chronologie minute par minute et ce que nous avons automatisé depuis.</p>
+        <ol class="frise">
+          <li><b>23:58</b> premières erreurs <code>x509: certificate has expired</code></li>
+          <li><b>00:07</b> astreinte réveillée, suspicion réseau</li>
+          <li><b>01:30</b> cause identifiée : CA intermédiaire</li>
+          <li><b>04:10</b> retour à la normale</li>
+        </ol>
+        <div class="pied-carte">
+          <span>par Karim B. · 2 janvier 2027</span>
+          <span class="temoins">🙋 47 témoins ont vécu ça</span>
+        </div>
       </article>
-      <article class="card">
-        <div class="meta"><span class="badge fiche">Fiche réflexe</span> par Karim B. · 25 novembre 2026 · 3 min</div>
-        <h3>Disque plein sur un nœud Kubernetes : que faire ?</h3>
-        <p>Les 6 commandes à lancer dans l'ordre pour libérer de l'espace sans casser les pods en cours.</p>
-        <span class="tag">#kubernetes</span><span class="tag">#incident</span>
+
+      <h2>Dernières autopsies</h2>
+      <article class="carte">
+        <div class="plaque"><span class="sev sev2">SEV-2</span><span class="cause">dns</span><span>⏱ 52 min</span></div>
+        <h3>Le TTL de 86 400 secondes qui a transformé une migration en journée blanche</h3>
+        <span class="temoins">🙋 31 témoins</span>
       </article>
-      <article class="card">
-        <div class="meta"><span class="badge">Article</span> par Léa M. · 20 novembre 2026 · 12 min</div>
-        <h3>Observabilité : passer de Nagios à Prometheus + Grafana</h3>
-        <p>Pourquoi nous avons changé, comment nous avons migré nos 1 500 checks et ce que nous regrettons.</p>
-        <span class="tag">#prometheus</span><span class="tag">#grafana</span>
+      <article class="carte">
+        <div class="plaque"><span class="sev sev3">SEV-3</span><span class="cause">stockage</span><span>⏱ 18 min</span></div>
+        <h3>Inodes épuisés : le disque était « vide » à 40 %</h3>
+        <span class="temoins">🙋 12 témoins</span>
       </article>
     </section>
 
-    <aside class="side">
-      <h2>Contribuer</h2>
-      <div class="card contrib">
-        <h3>Partagez votre expérience</h3>
-        <ol>
-          <li>Forkez le dépôt</li>
-          <li>Ajoutez <code>content/articles/mon-article.md</code></li>
-          <li>Ouvrez une pull request</li>
-          <li>La CI valide, un pair relit, c'est publié !</li>
-        </ol>
+    <aside>
+      <h2>📊 Baromètre des causes</h2>
+      <div class="carte barometre">
+        <div class="barre"><span>dns</span><i style="--v:92%"></i><b>34</b></div>
+        <div class="barre"><span>configuration</span><i style="--v:70%"></i><b>26</b></div>
+        <div class="barre"><span>certificat</span><i style="--v:51%"></i><b>19</b></div>
+        <div class="barre"><span>déploiement</span><i style="--v:43%"></i><b>16</b></div>
+        <div class="barre"><span>stockage</span><i style="--v:30%"></i><b>11</b></div>
+        <p class="verdict">Verdict : <strong>c'est (encore) le DNS.</strong></p>
       </div>
-      <h2>Top contributeurs</h2>
-      <div class="card">
-        <ol>
-          <li>Jeanne D. — 12 publications</li>
-          <li>Karim B. — 9 publications</li>
-          <li>Léa M. — 7 publications</li>
-        </ol>
+
+      <h2>🕵️ Enquêtes ouvertes</h2>
+      <div class="carte enquete">
+        <span class="difficulte">🔍🔍🔍</span>
+        <h3>Le cluster qui redémarrait à 3 h 17</h3>
+        <p>4 indices · environ 20 min</p>
+      </div>
+      <div class="carte enquete">
+        <span class="difficulte">🔍</span>
+        <h3>« Mais ça marche sur ma machine »</h3>
+        <p>3 indices · environ 10 min</p>
+      </div>
+
+      <div class="carte contribuer">
+        <h3>Vous aussi, vous avez cassé la prod ?</h3>
+        <p>Forkez, ajoutez <code>content/autopsies/votre-panne.md</code>, ouvrez une PR. La CI vérifie l'anonymat, un pair relit, le musée s'agrandit.</p>
       </div>
     </aside>
   </main>
 
   <footer>
-    <span>Contenus CC BY-SA 4.0 · Code MIT · Généré par GitHub Actions</span>
-    <span>Contribuer sur GitHub →</span>
+    <span>Contenus CC BY-SA 4.0 · Code MIT · Musée reconstruit par GitHub Actions à chaque fusion · aucun back-office</span>
+    <span>Raconter une panne sur GitHub →</span>
   </footer>
 </body>
 </html>
