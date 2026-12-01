@@ -154,6 +154,41 @@ Les contributeurs disposent aussi de la commande `/aide`, qui répond avec le ra
 - Les contenus sont publiés sous licence **CC BY-SA 4.0** ; en ouvrant une PR, l'auteur accepte cette licence.
 - Le détail figure dans [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
+## Génération du site
+
+Le site est produit par un **générateur Python maison** (`scripts/build.py`) basé sur [Python-Markdown](https://python-markdown.github.io/) et [Jinja2](https://jinja.palletsprojects.com/). Ce choix plutôt qu'un générateur existant (Hugo, Jekyll) permet de lire exactement la structure de contenus décrite plus haut et de partager le code de lecture avec le script de validation des contributions.
+
+```text
+content/*.md ──► scripts/contenus.py ──► scripts/build.py ──► public/
+ (Markdown +       (lecture du front       (Markdown → HTML,     (site statique
+  front matter)     matter, auteurs)        gabarits Jinja2)      prêt à publier)
+```
+
+| Élément | Rôle |
+|---|---|
+| `site.yml` | Titre, URL, dépôt et liste des catégories autorisées |
+| `scripts/contenus.py` | Lecture des contenus et des auteurs (partagé avec la validation) |
+| `scripts/build.py` | Génération des pages d'accueil, de contenu, de catégorie et d'auteur |
+| `templates/` | Gabarits HTML Jinja2 (repris de la maquette) |
+| `static/` | Feuille de style |
+| `tests/` | Tests unitaires `pytest` |
+
+### Générer et tester en local
+
+Prérequis : Python 3.10 ou plus.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows : .venv\Scripts\activate
+pip install -r requirements-dev.txt
+
+python -m pytest                   # tests unitaires
+python scripts/build.py            # génère le site dans public/
+python -m http.server -d public    # aperçu sur http://localhost:8000
+```
+
+Les liens du site sont relatifs : il fonctionne aussi bien en local qu'à la racine d'un domaine ou dans le sous-dossier `/Aurdinater/` de GitHub Pages.
+
 ## Modération des contributions
 
 En cas d'afflux de contributions, la relecture humaine devient le goulot d'étranglement. L'objectif est que le modérateur ne reçoive **que des contributions déjà conformes**, triées et annotées. Les options ci-dessous sont classées par **priorité décroissante** (rapport valeur / effort).
