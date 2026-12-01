@@ -250,7 +250,7 @@ Les pages de cause ne listent que les autopsies : y afficher les enquêtes rév�
 ```mermaid
 flowchart LR
     A[Push / fusion sur main] --> B[Workflow deploy.yml]
-    B --> C[Tests pytest]
+    B --> C[Tests pytest + validate.py]
     C --> D[scripts/build.py → public/]
     D --> E[Branche gh-pages]
     E --> F[GitHub Pages]
@@ -259,7 +259,7 @@ flowchart LR
 Le workflow [`deploy.yml`](.github/workflows/deploy.yml) s'exécute à chaque modification de `main` (et manuellement) :
 
 1. **Prépare l'environnement** : Python 3.12 et dépendances figées (`requirements-dev.txt`), avec cache pip ;
-2. **Teste** le générateur (`pytest`) : un générateur cassé ne publie rien ;
+2. **Teste** le générateur (`pytest`) et **valide** l'ensemble des contenus (`validate.py`) : un générateur cassé ou un contenu non conforme ne publie rien ;
 3. **Génère** le site dans le répertoire `public/` ;
 4. **Publie** ce répertoire sur la branche dédiée **`gh-pages`** (historique écrasé à chaque publication pour garder le dépôt léger).
 
@@ -374,7 +374,7 @@ Les pré-traitements ont été intégrés **par ordre de priorité**. Ils sont e
 
 ### 9. Étiquetage automatique
 
-- **Description** : ajouter automatiquement des labels sur la PR selon le type (`autopsie`, `enquete`, `temoignage`), la catégorie, la taille ou le statut de validation.
+- **Description** : ajouter automatiquement des labels sur la PR selon le type (`autopsie`, `enquete`, `temoignage`), la cause racine, la taille ou le statut de validation.
 - **Valeur** : permet aux modérateurs spécialisés (ex. : expert réseau pour les pannes DNS) de filtrer les PR qui les concernent et de prioriser.
 - **Faisabilité** : élevée. Action officielle `actions/labeler` (labels selon les chemins) et appel à l'API GitHub depuis le workflow pour les labels de statut.
 
@@ -441,6 +441,10 @@ Pour faciliter la délégation des tâches de contribution et de modération à 
 | [`contribuer-contenu`](skills/contribuer-contenu/skill.md) | Recueillir, rendre blameless, anonymiser et soumettre une autopsie ; témoigner « J'ai vécu ça » | modèles d'autopsie, d'enquête et de fiche auteur |
 | [`transformer-en-enquete`](skills/transformer-en-enquete/skill.md) | Transformer une autopsie publiée en enquête jouable (processus 3) | règles de jouabilité et de difficulté |
 | [`moderer-contribution`](skills/moderer-contribution/skill.md) | Trier, évaluer et répondre à une contribution avec les commandes GitOps | grille d'évaluation, modèles de réponse |
+
+## Présentation orale
+
+Le support de la présentation du 17/12 est dans [`presentation/`](presentation/) (format Marp, exportable en PDF).
 
 ## Crédits
 
