@@ -30,3 +30,10 @@ Chaque contenu est classé par **catégorie** (`linux`, `cloud`, `kubernetes`, `
 - Professionnels de l'infra / DevOps / SRE souhaitant partager leur expérience ;
 - Étudiants et juniors à la recherche de cas concrets ;
 - Équipes cherchant une procédure éprouvée face à un incident.
+
+## Crédits
+
+Projet réalisé dans le cadre du module *TRDE512 – Intégration continue* (EPSI, 2026-2027) par :
+
+- **Arthur M.**
+- **Simon G.**
