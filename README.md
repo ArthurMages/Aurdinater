@@ -207,6 +207,72 @@ En cas d'afflux de contributions, la relecture humaine devient le goulot d'étra
 - **Valeur** : garantit que les options 1 à 4 ne peuvent pas être contournées. Socle de toute la modération.
 - **Faisabilité** : élevée. Règles de protection de branche (ou *rulesets*) GitHub, configurables par l'interface ou l'API REST, combinées au fichier `CODEOWNERS`.
 
+### 6. Filtrage du contenu indésirable
+
+- **Description** : rejeter ou signaler les contenus contenant des termes injurieux ou discriminants, des liens raccourcis (`bit.ly`…), un nombre anormal de liens externes ou des liens d'affiliation.
+- **Valeur** : bloque automatiquement le spam et la publicité déguisée, première cause de pollution des sites ouverts aux contributions.
+- **Faisabilité** : élevée. Liste de motifs maintenue dans le dépôt (`scripts/mots_interdits.txt`), comptage des liens dans le Markdown.
+
+### 7. Étiquetage automatique
+
+- **Description** : ajouter automatiquement des labels sur la PR selon le type (`article`, `fiche`), la catégorie, la taille ou le statut de validation.
+- **Valeur** : permet aux modérateurs spécialisés (ex. : expert Kubernetes) de filtrer les PR qui les concernent et de prioriser.
+- **Faisabilité** : élevée. Action officielle `actions/labeler` (labels selon les chemins) et appel à l'API GitHub depuis le workflow pour les labels de statut.
+
+### 8. Rapport de validation et score de qualité
+
+- **Description** : publier en commentaire de la PR un rapport lisible (erreurs, avertissements) et un **score indicatif** basé sur des critères objectifs : longueur, structure en sections, présence de blocs de code, résumé, tags.
+- **Valeur** : le modérateur voit d'un coup d'œil l'état de la contribution et peut traiter en priorité les meilleures ; le contributeur sait quoi corriger.
+- **Faisabilité** : moyenne. Le script de validation produit un rapport Markdown (`$GITHUB_STEP_SUMMARY`). Le poster en commentaire depuis une PR issue d'un fork nécessite un workflow `workflow_run` séparé pour des raisons de sécurité des jetons.
+
+### 9. Détection de doublons
+
+- **Description** : comparer le titre et le contenu d'une contribution aux contenus existants pour détecter les doublons ou les quasi-copies.
+- **Valeur** : évite au modérateur de devoir connaître tout le catalogue par cœur ; limite les contenus redondants.
+- **Faisabilité** : moyenne. Slugs identiques (trivial) ; similarité des titres (`difflib`) et du texte (indice de Jaccard sur des *n-grammes*) en Python, sans dépendance externe.
+
+### 10. Commandes GitOps de modération
+
+- **Description** : piloter le cycle de relecture par des commentaires (`/approuver`, `/corriger`, `/publier`…), réservés aux modérateurs (voir *Commandes GitOps*).
+- **Valeur** : actions standardisées, traçables dans l'historique de la PR, utilisables depuis un mobile ; messages de refus homogènes grâce aux modèles de réponse.
+- **Faisabilité** : moyenne. Workflow déclenché par `issue_comment`, vérification de l'auteur dans `.github/MODERATEURS`, actions via `actions/github-script`.
+
+### 11. Vérification des liens morts
+
+- **Description** : vérifier que les liens externes cités dans la contribution répondent.
+- **Valeur** : qualité perçue du site ; évite de publier des références déjà cassées.
+- **Faisabilité** : moyenne. Action `lycheeverse/lychee-action`. Inconvénient : dépend du réseau, donc résultats parfois instables (*flaky*) ; à exécuter en avertissement non bloquant ou de manière planifiée (hebdomadaire) sur tout le site.
+
+### 12. Anti-spam et limitation par contributeur
+
+- **Description** : limiter le nombre de PR ouvertes simultanément par un même auteur, marquer les comptes très récents ou les premières contributions pour une relecture renforcée.
+- **Valeur** : protège contre les vagues de spam automatisé.
+- **Faisabilité** : moyenne. Requête à l'API GitHub (date de création du compte, PR ouvertes par l'auteur) depuis le workflow ; GitHub propose aussi une limitation des interactions pour les comptes récents.
+
+### 13. Correction orthographique et grammaticale
+
+- **Description** : signaler les fautes d'orthographe et de grammaire.
+- **Valeur** : qualité éditoriale, moins de corrections manuelles en relecture.
+- **Faisabilité** : moyenne. API LanguageTool (gratuite avec limites, ou auto-hébergée via Docker) ; nombreux faux positifs sur le vocabulaire technique, nécessite un dictionnaire personnalisé.
+
+### 14. Vote communautaire
+
+- **Description** : laisser la communauté voter (réactions 👍 sur la PR ou sur l'issue de proposition) pour prioriser la relecture.
+- **Valeur** : met en avant les sujets attendus par la communauté.
+- **Faisabilité** : moyenne. Lecture des réactions via l'API et tri des PR par score ; risque de manipulation, utile seulement à forte audience.
+
+### 15. Analyse et scoring par IA
+
+- **Description** : faire évaluer chaque contribution par un modèle de langage : pertinence pour la thématique, exactitude technique, ton, toxicité, détection de contenu généré, suggestions d'amélioration.
+- **Valeur** : très forte à grande échelle (pré-relecture complète) ; s'appuie sur les *skills* de modération du dossier `skills/`.
+- **Faisabilité** : faible à moyenne. Appel d'une API de LLM depuis le workflow : coût par contribution, clé d'API à protéger (inaccessible aux PR de forks), risque d'injection de prompt dans le contenu soumis, résultats non déterministes. À réserver à un avis consultatif, jamais bloquant.
+
+### 16. Détection de plagiat
+
+- **Description** : vérifier que le contenu n'est pas copié depuis un blog ou une documentation existante.
+- **Valeur** : sécurité juridique (droit d'auteur) du site.
+- **Faisabilité** : faible. Nécessite des API de recherche ou de détection payantes (Copyleaks…) ; alternative partielle : recherche manuelle de phrases caractéristiques par le modérateur.
+
 ## Crédits
 
 Projet réalisé dans le cadre du module *TRDE512 – Intégration continue* (EPSI, 2026-2027) par :
