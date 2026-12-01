@@ -87,7 +87,7 @@ def test_images(tmp_path):
 def test_perimetre(tmp_path):
     racine = tmp_path
     contenu = racine / "content"
-    fichiers = [contenu / "articles" / "2026-01-01-a.md", contenu / "fiches" / "b.md",
+    fichiers = [contenu / "autopsies" / "2026-01-01-a.md", contenu / "enquetes" / "b.md",
                 racine / ".github" / "workflows" / "deploy.yml"]
     pbs = sec.controler_perimetre(fichiers, contenu, racine)
     messages = " | ".join(p.message for p in pbs)
@@ -96,5 +96,5 @@ def test_perimetre(tmp_path):
 
 def test_perimetre_contribution_simple(tmp_path):
     contenu = tmp_path / "content"
-    fichiers = [contenu / "fiches" / "b.md", contenu / "auteurs" / "moi.yml", contenu / "images" / "schema.png"]
+    fichiers = [contenu / "enquetes" / "b.md", contenu / "auteurs" / "moi.yml", contenu / "images" / "schema.png"]
     assert sec.controler_perimetre(fichiers, contenu, tmp_path) == []

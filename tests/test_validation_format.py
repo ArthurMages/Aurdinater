@@ -8,8 +8,7 @@ CONFIG = charger_config(RACINE)
 
 
 def problemes(contenu_dir: Path, *fichiers: Path):
-    racine = contenu_dir.parent
-    return controle_format.controler(list(fichiers), contenu_dir, racine, CONFIG)
+    return controle_format.controler(list(fichiers), contenu_dir, contenu_dir.parent, CONFIG)
 
 
 def ecrire(chemin: Path, texte: str) -> Path:
@@ -17,12 +16,18 @@ def ecrire(chemin: Path, texte: str) -> Path:
     return chemin
 
 
-def article(contenu_dir: Path) -> Path:
-    return contenu_dir / "articles" / "2026-12-01-article-de-test.md"
+def autopsie(contenu_dir: Path) -> Path:
+    return contenu_dir / "autopsies" / "2026-12-01-autopsie-de-test.md"
+
+
+def enquete(contenu_dir: Path) -> Path:
+    return contenu_dir / "enquetes" / "enquete-de-test.md"
 
 
 def remplacer(chemin: Path, ancien: str, nouveau: str) -> Path:
-    return ecrire(chemin, chemin.read_text(encoding="utf-8").replace(ancien, nouveau))
+    texte = chemin.read_text(encoding="utf-8")
+    assert ancien in texte, ancien
+    return ecrire(chemin, texte.replace(ancien, nouveau))
 
 
 def messages(pbs):
@@ -30,8 +35,7 @@ def messages(pbs):
 
 
 def test_contenus_valides(contenu_dir):
-    fichiers = sorted(contenu_dir.rglob("*.*"))
-    assert problemes(contenu_dir, *fichiers) == []
+    assert problemes(contenu_dir, *sorted(contenu_dir.rglob("*.*"))) == []
 
 
 def test_contenus_du_depot_valides():
@@ -42,53 +46,96 @@ def test_contenus_du_depot_valides():
 
 
 def test_front_matter_absent(contenu_dir):
-    f = ecrire(contenu_dir / "fiches" / "sans-entete.md", "# Titre\n")
+    f = ecrire(contenu_dir / "enquetes" / "sans-entete.md", "# Titre\n")
     assert "front matter" in messages(problemes(contenu_dir, f))
 
 
-def test_champ_manquant(contenu_dir):
-    f = remplacer(article(contenu_dir), 'summary: "Résumé de l\'article de test."\n', "")
-    assert "summary" in messages(problemes(contenu_dir, f))
+def test_champ_specifique_manquant(contenu_dir):
+    f = remplacer(autopsie(contenu_dir), "duree: 90\n", "")
+    assert "duree" in messages(problemes(contenu_dir, f))
 
 
-def test_categorie_inconnue(contenu_dir):
-    f = remplacer(article(contenu_dir), "category: linux", "category: cuisine")
-    assert "catégorie « cuisine » inconnue" in messages(problemes(contenu_dir, f))
+def test_cause_inconnue(contenu_dir):
+    f = remplacer(autopsie(contenu_dir), "cause: dns", "cause: malchance")
+    assert "cause « malchance » inconnue" in messages(problemes(contenu_dir, f))
+
+
+def test_severite_hors_bornes(contenu_dir):
+    f = remplacer(autopsie(contenu_dir), "severite: 2", "severite: 7")
+    assert "severite doit être un entier entre 1 et 4" in messages(problemes(contenu_dir, f))
+
+
+def test_difficulte_hors_bornes(contenu_dir):
+    f = remplacer(enquete(contenu_dir), "difficulte: 2", "difficulte: 4")
+    assert "difficulte" in messages(problemes(contenu_dir, f))
 
 
 def test_auteur_sans_fiche(contenu_dir):
-    f = remplacer(article(contenu_dir), "author: testeur", "author: inconnu")
+    f = remplacer(autopsie(contenu_dir), "author: testeur", "author: inconnu")
     assert "auteur « inconnu »" in messages(problemes(contenu_dir, f))
 
 
 def test_type_incoherent_avec_dossier(contenu_dir):
-    f = remplacer(article(contenu_dir), "type: article", "type: fiche")
+    f = remplacer(autopsie(contenu_dir), "type: autopsie", "type: enquete")
     assert "incohérent" in messages(problemes(contenu_dir, f))
 
 
-def test_nom_article_sans_date(contenu_dir):
-    f = article(contenu_dir).rename(contenu_dir / "articles" / "article-sans-date.md")
+def test_nom_autopsie_sans_date(contenu_dir):
+    f = autopsie(contenu_dir).rename(contenu_dir / "autopsies" / "autopsie-sans-date.md")
     assert "AAAA-MM-JJ" in messages(problemes(contenu_dir, f))
 
 
-def test_slug_invalide(contenu_dir):
-    f = (contenu_dir / "fiches" / "fiche-de-test.md").rename(contenu_dir / "fiches" / "Ma_Fiche.md")
+def test_slug_invalide_ou_reserve(contenu_dir):
+    f = enquete(contenu_dir).rename(contenu_dir / "enquetes" / "Mon_Enquete.md")
     assert "slug" in messages(problemes(contenu_dir, f))
+    g = f.rename(contenu_dir / "enquetes" / "index.md")
+    assert "réservé" in messages(problemes(contenu_dir, g))
 
 
 def test_date_du_nom_differente(contenu_dir):
-    f = remplacer(article(contenu_dir), "date: 2026-12-01", "date: 2026-11-30")
+    f = remplacer(autopsie(contenu_dir), "date: 2026-12-01", "date: 2026-11-30")
     assert "diffère" in messages(problemes(contenu_dir, f))
 
 
+def test_section_obligatoire_d_autopsie(contenu_dir):
+    f = remplacer(autopsie(contenu_dir), "## Cause racine", "## Explications")
+    assert "Cause racine" in messages(problemes(contenu_dir, f))
+
+
+def test_enquete_sans_solution(contenu_dir):
+    f = remplacer(enquete(contenu_dir), "## Solution", "## Conclusion")
+    assert "Solution" in messages(problemes(contenu_dir, f))
+
+
+def test_enquete_sans_indice(contenu_dir):
+    f = remplacer(enquete(contenu_dir), "## Indice 1", "## Piste 1")
+    f = remplacer(f, "## Indice 2", "## Piste 2")
+    assert "Indice" in messages(problemes(contenu_dir, f))
+
+
+def test_solution_pas_en_dernier(contenu_dir):
+    f = ecrire(enquete(contenu_dir), enquete(contenu_dir).read_text(encoding="utf-8") + "\n## Indice 3 – Trop tard\n\nX\n")
+    assert "dernière" in messages(problemes(contenu_dir, f))
+
+
+def test_source_inexistante(contenu_dir):
+    f = remplacer(enquete(contenu_dir), "source: 2026-12-01-autopsie-de-test", "source: 2020-01-01-fantome")
+    assert "aucune autopsie" in messages(problemes(contenu_dir, f))
+
+
+def test_temoins_invalides(contenu_dir):
+    f = remplacer(autopsie(contenu_dir), "temoins: [temoin-un]", "temoins: [temoin-un, temoin-un, 'pas un login !']")
+    m = messages(problemes(contenu_dir, f))
+    assert "plusieurs fois" in m and "invalide" in m
+
+
 def test_trop_de_tags(contenu_dir):
-    f = remplacer(article(contenu_dir), "tags: [test, linux]", "tags: [a, b, c, d, e, f]")
+    f = remplacer(autopsie(contenu_dir), "tags: [test, dns]", "tags: [a, b, c, d, e, f]")
     assert "maximum 5" in messages(problemes(contenu_dir, f))
 
 
 def test_contenu_trop_court(contenu_dir):
-    f = ecrire(contenu_dir / "fiches" / "fiche-de-test.md",
-               (contenu_dir / "fiches" / "fiche-de-test.md").read_text(encoding="utf-8").split("## Symptôme")[0] + "Trop court.")
+    f = remplacer(autopsie(contenu_dir), "Texte de démonstration " * 140, "Court.")
     assert "mots" in messages(problemes(contenu_dir, f))
 
 
