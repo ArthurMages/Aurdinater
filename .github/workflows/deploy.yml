@@ -1,0 +1,54 @@
+name: Génération et publication du site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # nécessaire pour pousser le site généré sur la branche gh-pages
+
+concurrency:
+  group: deploiement-pages
+  cancel-in-progress: true
+
+jobs:
+  generer-et-publier:
+    name: Générer et publier
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer les sources
+        uses: actions/checkout@v4
+
+      - name: Préparer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Installer les dépendances
+        run: pip install -r requirements-dev.txt
+
+      - name: Exécuter les tests
+        run: python -m pytest -q
+
+      - name: Générer le site dans public/
+        run: python scripts/build.py --sortie public
+
+      - name: Publier public/ sur la branche gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./public
+          force_orphan: true
+          commit_message: "deploy: publication du site"
+
+      - name: Résumé
+        run: |
+          echo "### Site publié :rocket:" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Contenus : $(find content/articles content/fiches -name '*.md' | wc -l)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Pages HTML : $(find public -name '*.html' | wc -l)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- URL : https://arthurmages.github.io/Aurdinater/" >> "$GITHUB_STEP_SUMMARY"
