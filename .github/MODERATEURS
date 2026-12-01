@@ -1,0 +1,5 @@
+# Comptes GitHub autorisés à utiliser les commandes GitOps de modération
+# (/relire, /approuver, /corriger, /publier, /refuser, /convertir).
+# Un identifiant par ligne ; les lignes commençant par # sont ignorées.
+ArthurMages
+Simon-grd
