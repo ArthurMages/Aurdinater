@@ -87,7 +87,11 @@ module.exports = async ({ github, context, core }) => {
       }
       const { data: checks } = await github.rest.checks.listForRef({ owner, repo, ref: pr.head.sha });
       const validation = checks.check_runs.filter(r => r.name === "Valider et générer un aperçu");
-      if (!validation.length || validation.some(r => r.conclusion !== "success")) {
+      // Une PR issue de /convertir n'a pas de check (ouverte par GITHUB_TOKEN) : on se fie alors au label ci-ok
+      const valide = validation.length
+        ? validation.every(r => r.conclusion === "success")
+        : pr.labels.some(l => l.name === "ci-ok");
+      if (!valide) {
         return repondre("❌ Publication impossible : la validation automatique n'est pas (encore) au vert.");
       }
       await github.rest.pulls.merge({
