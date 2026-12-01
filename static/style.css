@@ -22,6 +22,7 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--lien); outline-offset: 2px; }
 code, pre { font-family: var(--mono); }
 code { font-size: .875em; background: var(--surface); padding: 1px 4px; overflow-wrap: anywhere; }
+pre code { background: none; padding: 0; }
 [hidden] { display: none !important; }
 #contenu:focus { outline: none; }
 
