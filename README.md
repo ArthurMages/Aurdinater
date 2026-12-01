@@ -390,7 +390,8 @@ Pour faciliter la délégation des tâches de contribution et de modération à 
 
 | Skill | Rôle | Documents joints |
 |---|---|---|
-| [`contribuer-contenu`](skills/contribuer-contenu/skill.md) | Rédiger, anonymiser et soumettre un article ou une fiche réflexe | modèles d'article, de fiche et de fiche auteur |
+| [`contribuer-contenu`](skills/contribuer-contenu/skill.md) | Recueillir, rendre blameless, anonymiser et soumettre une autopsie ; témoigner « J'ai vécu ça » | modèles d'autopsie, d'enquête et de fiche auteur |
+| [`transformer-en-enquete`](skills/transformer-en-enquete/skill.md) | Transformer une autopsie publiée en enquête jouable (processus 3) | règles de jouabilité et de difficulté |
 | [`moderer-contribution`](skills/moderer-contribution/skill.md) | Trier, évaluer et répondre à une contribution avec les commandes GitOps | grille d'évaluation, modèles de réponse |
 
 ## Crédits
