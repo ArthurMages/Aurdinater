@@ -1,0 +1,5 @@
+# À enregistrer dans content/auteurs/<login-github>.yml
+name: Prénom N.            # prénom et initiale du nom
+github: votre-login-github # doit correspondre au nom du fichier
+bio: "Une phrase sur votre métier et votre expérience."
+# site: https://exemple.fr  # facultatif
