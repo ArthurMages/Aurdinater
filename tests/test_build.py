@@ -134,7 +134,7 @@ def test_filtres_par_cause_et_difficulte(contenu_dir):
     a = autopsie(contenu_dir)
     e = lire_contenu(contenu_dir / "enquetes" / "enquete-de-test.md")
     assert build.filtres_liste([a, a], "autopsies", {"dns": "DNS"}) == [("dns", "DNS", 2)]
-    assert build.filtres_liste([e], "enquetes", {}) == [("2", "🔍🔍", 1)]
+    assert build.filtres_liste([e], "enquetes", {}) == [("2", "Difficulté 2", 1)]
 
 
 def test_les_pages_de_cause_ne_divulguent_pas_les_enquetes(contenu_dir, tmp_path):

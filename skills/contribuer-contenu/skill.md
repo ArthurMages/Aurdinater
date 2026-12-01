@@ -43,7 +43,7 @@ Liste chaque modification à l'utilisateur pour qu'il la valide.
 
 ## 4. Témoigner : « J'ai vécu ça »
 
-1. Sur la page de l'autopsie, cliquer sur **🙋 J'ai vécu ça** (éditeur web GitHub).
+1. Sur la page de l'autopsie, cliquer sur **J'ai vécu ça** (éditeur web GitHub).
 2. Ajouter **son propre** identifiant GitHub à la liste `temoins` du front matter, sans rien modifier d'autre :
    ```yaml
    temoins: [kbernard, son-login]

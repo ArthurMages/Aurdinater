@@ -66,7 +66,7 @@ Public : SRE, DevOps, admins, juniors qui veulent s'entraîner au diagnostic.
 | # | Processus | Pour qui ? |
 |---|---|---|
 | 1 | **Fork + pull request** : autopsie ou enquête | Contributeurs à l'aise avec Git |
-| 2 | **« 🙋 J'ai vécu ça »** : ajouter son login dans `temoins` via l'éditeur GitHub | Tout le monde : *première contribution open source* |
+| 2 | **« J'ai vécu ça »** : ajouter son login dans `temoins` via l'éditeur GitHub | Tout le monde : *première contribution open source* |
 | 3 | **Autopsie → enquête** : champ `source`, l'auteur d'origine est crédité | Formateurs, animateurs de game days |
 | 4 | **Formulaire d'issue** puis `/convertir` par un conservateur | Personnes qui ne pratiquent pas Git |
 
@@ -108,7 +108,7 @@ Public : SRE, DevOps, admins, juniors qui veulent s'entraîner au diagnostic.
 
 ## Exemple : un témoignage vérifié automatiquement
 
-1. Le visiteur clique **🙋 J'ai vécu ça** → éditeur GitHub → PR d'une ligne
+1. Le visiteur clique **J'ai vécu ça** → éditeur GitHub → PR d'une ligne
 2. `controle_temoins.py` compare avec `main` :
    - un **seul** identifiant ajouté ?
    - est-ce **celui de l'auteur de la PR** ?

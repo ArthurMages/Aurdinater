@@ -45,6 +45,7 @@ La maquette haute fidélité est dans le dossier [`maquette/`](maquette/) : deux
 ![Maquette de la page d'accueil d'Aurdinater](maquette/accueil.png)
 
 - **Compteurs** (autopsies, heures d'indisponibilité, enquêtes, témoins) ;
+- **Dernières entrées**, autopsies et enquêtes mêlées ;
 - **Panne de la semaine** mise en vitrine, avec sa frise chronologique ;
 - **Baromètre des causes** et son verdict ;
 - **Enquêtes ouvertes** classées par difficulté ;
@@ -154,7 +155,7 @@ flowchart LR
 
 La micro-contribution du musée, pensée comme une **première contribution open source** :
 
-1. Sur une autopsie du site, cliquer sur **« 🙋 J'ai vécu ça »** : le lien ouvre l'éditeur web de GitHub sur le fichier source.
+1. Sur une autopsie du site, cliquer sur **« J'ai vécu ça »** : le lien ouvre l'éditeur web de GitHub sur le fichier source.
 2. Ajouter son identifiant GitHub dans la liste `temoins` du front matter.
 3. Valider : GitHub crée seul le fork, la branche et la pull request.
 4. La CI vérifie que la PR ne modifie que ce champ et que le témoin ajouté est bien l'auteur de la PR ; un conservateur fusionne. Le compteur de témoins et le total du site sont recalculés à la génération suivante.
@@ -239,7 +240,7 @@ Sans back-office, tout ce qui semble « dynamique » est calculé par `build.py`
 - le **baromètre** : nombre d'autopsies et minutes d'indisponibilité cumulées par cause racine ;
 - les **liens croisés** entre une enquête et son autopsie `source` ;
 - la transformation des sections `## Indice …` et `## Solution` en blocs `<details>` dépliables, qui fonctionnent sans JavaScript ;
-- les liens **« 🙋 J'ai vécu ça »** et **« Proposer une modification »** vers l'éditeur web de GitHub.
+- les liens **« J'ai vécu ça »** et **« Proposer une modification »** vers l'éditeur web de GitHub.
 
 Les pages de cause ne listent que les autopsies : y afficher les enquêtes révélerait leur solution.
 
@@ -249,11 +250,12 @@ Les pages de cause ne listent que les autopsies : y afficher les enquêtes rév�
 
 | Domaine | Choix |
 |---|---|
-| **Navigation** | Cartes entièrement cliquables, page courante signalée (`aria-current`), « Dans la même salle » en bas de chaque autopsie, liens croisés autopsie ↔ enquête |
+| **Navigation** | Entrées de liste entièrement cliquables, page courante signalée (`aria-current`), « Dans la même salle » en bas de chaque autopsie, liens croisés autopsie ↔ enquête |
 | **Salles** | Filtres par cause (autopsies) ou difficulté (enquêtes) et tri par date, gravité, durée ou témoins ; quelques lignes de JavaScript en amélioration progressive : sans JS, la liste complète reste affichée |
 | **Enquêtes** | Indices et solution en `<details>` natifs ; champ « Votre hypothèse » local, jamais envoyé ni enregistré |
-| **Mobile** | Mise en page fluide, en-tête compact et défilable, compteurs en 2 × 2, tableaux et blocs de code défilants |
-| **Accessibilité** | Lien d'évitement, focus clavier visible, contrastes ≥ 4,5:1 (WCAG AA) vérifiés, `lang="fr"`, tableaux avec légende et en-têtes, libellés ARIA sur les icônes, `prefers-reduced-motion` respecté |
+| **Mobile** | Mise en page fluide, en-tête et compteurs qui passent à la ligne, tableaux et blocs de code défilants |
+| **Accessibilité** | Lien d'évitement, focus clavier visible, contrastes ≥ 4,5:1 (WCAG AA) vérifiés, `lang="fr"`, tableaux avec légende et en-têtes, gravité et difficulté écrites en toutes lettres, `prefers-reduced-motion` respecté |
+| **Apparence** | Interface sobre sans emojis : listes séparées par des filets, thèmes clair et sombre selon le réglage du système, polices du système, couleur d'alerte réservée à la gravité et au baromètre |
 | **Performance** | Aucune police web, aucune image sur les pages, aucune bibliothèque : une feuille de style de quelques Ko, versionnée par empreinte (`style.css?v=…`) pour être rechargée dès qu'elle change |
 | **Référencement et partage** | Titres et descriptions par page, URL canonique, balises Open Graph, favicon SVG, `sitemap.xml`, `robots.txt` et flux **Atom** (`feed.xml`) des nouvelles pannes, qui ne révèle jamais la cause d'une enquête |
 | **Vie privée** | Aucun traceur, aucun cookie, aucune mesure d'audience : cohérent avec l'absence de back-office |
