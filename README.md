@@ -315,7 +315,7 @@ Les pré-traitements ont été intégrés **par ordre de priorité**. Ils sont e
 | 2 | Secrets et données sensibles | ✅ Intégré | `controle_securite.py` : clés privées, jetons AWS/GitHub/Slack/Google, JWT, mots de passe, IP RFC 1918 (bloquant), e-mails (avertissement) |
 | 3 | Périmètre de la PR | ✅ Intégré | `--perimetre` pour les non-conservateurs ; liste des conservateurs lue sur `main`, jamais dans la PR |
 | 4 | Test de génération | ✅ Intégré | `build.py` exécuté sur chaque PR, aperçu du site conservé en artefact 7 jours |
-| 5 | Protection de branche | ✅ Intégré | `main` : pull request obligatoire, force-push et suppression interdits, `CODEOWNERS` |
+| 5 | Protection de branche | ✅ Intégré | `main` : pull request et résolution des conversations obligatoires, force-push et suppression interdits ; `CODEOWNERS` désigne les relecteurs. L'approbation et la CI verte sont exigées par `/publier` plutôt que par un check obligatoire, que les PR ouvertes par `/convertir` ne peuvent pas porter |
 | 6 | Témoignages « J'ai vécu ça » | ✅ Intégré | `controle_temoins.py` : comparaison avec `main`, un seul identifiant, celui de l'auteur de la PR ; label `temoignage` |
 | 7 | Filtrage du contenu indésirable | ✅ Intégré | `mots_interdits.txt`, liens raccourcis (bloquant), affiliation et excès de liens (avertissement), images (format, poids, SVG) |
 | 8 | Récits accusateurs | ✅ Intégré | `controle_blameless.py` + `expressions_accusatrices.txt`, mentions `@login` (avertissement, hors blocs de code) |
