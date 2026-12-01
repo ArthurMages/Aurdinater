@@ -2,6 +2,10 @@
 
 > Le carnet de bord communautaire des professionnels francophones de l'**infrastructure**, du **DevOps** et du **SRE**.
 
+[![Génération et publication du site](https://github.com/ArthurMages/Aurdinater/actions/workflows/deploy.yml/badge.svg)](https://github.com/ArthurMages/Aurdinater/actions/workflows/deploy.yml)
+
+🌐 **Site en ligne : <https://arthurmages.github.io/Aurdinater/>**
+
 ## Concept
 
 **Aurdinater** est un site web **statique** et **communautaire** destiné aux administrateurs systèmes, ingénieurs DevOps, SRE et architectes cloud francophones.
@@ -188,6 +192,26 @@ python -m http.server -d public    # aperçu sur http://localhost:8000
 ```
 
 Les liens du site sont relatifs : il fonctionne aussi bien en local qu'à la racine d'un domaine ou dans le sous-dossier `/Aurdinater/` de GitHub Pages.
+
+## Publication continue
+
+```mermaid
+flowchart LR
+    A[Push / fusion sur main] --> B[Workflow deploy.yml]
+    B --> C[Tests pytest]
+    C --> D[scripts/build.py → public/]
+    D --> E[Branche gh-pages]
+    E --> F[GitHub Pages]
+```
+
+Le workflow [`deploy.yml`](.github/workflows/deploy.yml) s'exécute à chaque modification de `main` (et manuellement) :
+
+1. **Prépare l'environnement** : Python 3.12 et dépendances figées (`requirements-dev.txt`), avec cache pip ;
+2. **Teste** le générateur (`pytest`) : un générateur cassé ne publie rien ;
+3. **Génère** le site dans le répertoire `public/` ;
+4. **Publie** ce répertoire sur la branche dédiée **`gh-pages`** (historique écrasé à chaque publication pour garder le dépôt léger).
+
+**GitHub Pages** est configuré (*Settings → Pages*) pour servir la racine de la branche `gh-pages`. Le site est en ligne à l'adresse <https://arthurmages.github.io/Aurdinater/> environ une minute après chaque fusion.
 
 ## Modération des contributions
 
