@@ -273,6 +273,14 @@ En cas d'afflux de contributions, la relecture humaine devient le goulot d'étra
 - **Valeur** : sécurité juridique (droit d'auteur) du site.
 - **Faisabilité** : faible. Nécessite des API de recherche ou de détection payantes (Copyleaks…) ; alternative partielle : recherche manuelle de phrases caractéristiques par le modérateur.
 
+## Skills pour agents IA
+
+Pour faciliter la délégation des tâches de contribution et de modération à des assistants IA (Claude Code, Copilot, Cursor…), le dépôt maintient des **skills** dans le dossier [`skills/`](skills/). Chaque skill est un dossier en `kebab-case` contenant un `skill.md` (procédure à suivre) et les documents nécessaires à sa mise en œuvre.
+
+| Skill | Rôle | Documents joints |
+|---|---|---|
+| [`contribuer-contenu`](skills/contribuer-contenu/skill.md) | Rédiger, anonymiser et soumettre un article ou une fiche réflexe | modèles d'article, de fiche et de fiche auteur |
+
 ## Crédits
 
 Projet réalisé dans le cadre du module *TRDE512 – Intégration continue* (EPSI, 2026-2027) par :
