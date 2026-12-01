@@ -208,9 +208,9 @@ content/*.md ──► scripts/contenus.py ──► scripts/build.py ──► 
 
 | Élément | Rôle |
 |---|---|
-| `site.yml` | Titre, URL, dépôt et liste des catégories autorisées |
-| `scripts/contenus.py` | Lecture des contenus et des auteurs (partagé avec la validation) |
-| `scripts/build.py` | Génération des pages d'accueil, de contenu, de catégorie et d'auteur |
+| `site.yml` | Titre, URL, dépôt, causes racines et niveaux de gravité autorisés |
+| `scripts/contenus.py` | Lecture des autopsies, enquêtes et auteurs (partagé avec la validation) |
+| `scripts/build.py` | Génération de l'accueil, des salles, des pages d'autopsie et d'enquête, du baromètre et des pages de cause et d'auteur |
 | `templates/` | Gabarits HTML Jinja2 (repris de la maquette) |
 | `static/` | Feuille de style |
 | `tests/` | Tests unitaires `pytest` |
@@ -230,6 +230,20 @@ python -m http.server -d public    # aperçu sur http://localhost:8000
 ```
 
 Les liens du site sont relatifs : il fonctionne aussi bien en local qu'à la racine d'un domaine ou dans le sous-dossier `/Aurdinater/` de GitHub Pages.
+
+### Ce qui est calculé à la génération
+
+Sans back-office, tout ce qui semble « dynamique » est calculé par `build.py` à chaque publication :
+
+- les **compteurs** de l'accueil (autopsies, heures d'indisponibilité, enquêtes, témoins) ;
+- le **baromètre** : nombre d'autopsies et minutes d'indisponibilité cumulées par cause racine ;
+- les **liens croisés** entre une enquête et son autopsie `source` ;
+- la transformation des sections `## Indice …` et `## Solution` en blocs `<details>` dépliables, qui fonctionnent sans JavaScript ;
+- les liens **« 🙋 J'ai vécu ça »** et **« Proposer une modification »** vers l'éditeur web de GitHub.
+
+Les pages de cause ne listent que les autopsies : y afficher les enquêtes révélerait leur solution.
+
+> Les contenus initiaux du dépôt sont des **exemples rédigés par l'équipe** à partir de pannes classiques, pour illustrer les formats.
 
 ## Publication continue
 
