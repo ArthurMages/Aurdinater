@@ -1,6 +1,6 @@
 # Aurdinater
 
-> Le carnet de bord communautaire des professionnels francophones de l'**infrastructure**, du **DevOps** et du **SRE**.
+> **Le musée des pannes de prod.** Autopsies d'incidents racontées par celles et ceux qui les ont vécus, enquêtes à résoudre indice par indice, et le baromètre officiel du « c'est encore le DNS ».
 
 [![Génération et publication du site](https://github.com/ArthurMages/Aurdinater/actions/workflows/deploy.yml/badge.svg)](https://github.com/ArthurMages/Aurdinater/actions/workflows/deploy.yml)
 
@@ -8,32 +8,33 @@
 
 ## Concept
 
-**Aurdinater** est un site web **statique** et **communautaire** destiné aux administrateurs systèmes, ingénieurs DevOps, SRE et architectes cloud francophones.
+Chaque équipe d'exploitation a son histoire de panne mémorable : le certificat expiré un 31 décembre, le `rm -rf` dans le mauvais terminal, la migration DNS qui devait durer cinq minutes. Ces histoires sont précieuses, car on apprend bien plus d'une panne que d'un tutoriel. Pourtant, elles restent enfouies dans des post-mortems internes que personne ne relit.
 
-Le constat de départ : les retours d'expérience terrain (un incident de production, une migration Kubernetes ratée puis réussie, un script Ansible qui sauve des heures…) restent souvent enfermés dans des wikis d'entreprise ou des fils Slack. Aurdinater veut leur offrir un espace public, relu par des pairs et versionné.
+**Aurdinater** est un site **statique** et **communautaire** francophone destiné aux SRE, ingénieurs DevOps, administrateurs systèmes et développeurs qui font tourner de la production. Il en fait un **musée public des pannes**, alimenté exclusivement par contributions Git.
 
-### Ce que l'on trouve sur le site
+### Les trois salles du musée
 
-| Type de contenu | Description | Exemple |
+| Salle | Ce que l'on y trouve | Contribution |
 |---|---|---|
-| **Articles** | Retours d'expérience et tutoriels approfondis | « Migrer 200 VM vers Proxmox sans interruption » |
-| **Fiches réflexes** | Procédures courtes et actionnables (runbooks) | « Disque plein sur un nœud Kubernetes : que faire ? » |
-| **Profils contributeurs** | Page de présentation de chaque auteur et de ses contributions | `/auteurs/jdupont.html` |
+| 🩻 **Autopsies** | Récits d'incidents réels, anonymisés et *blameless* : chronologie, impact, cause racine, ce qui a sauvé la mise, actions correctives. Chaque autopsie porte une **gravité** (SEV-1 à SEV-4), une **durée d'indisponibilité** et une **cause racine**. | Un fichier Markdown par autopsie |
+| 🕵️ **Enquêtes** | Des pannes transformées en **jeu d'enquête** : le lecteur reçoit les symptômes, dévoile les indices un par un (logs, métriques, commandes) et tente de trouver la cause avant d'ouvrir la solution. Idéal pour former les juniors ou animer une session d'astreinte. | Un fichier Markdown avec des sections `Indice` et `Solution` |
+| 📊 **Baromètre des causes** | Le classement, recalculé à chaque publication, des causes racines les plus fréquentes (DNS, certificat, configuration, déploiement…), avec le cumul des heures d'indisponibilité. | Calculé automatiquement par la CI |
 
-Chaque contenu est classé par **catégorie** (`linux`, `cloud`, `kubernetes`, `reseau`, `securite`, `observabilite`, `automatisation`) et par **tags** libres.
+Et une micro-contribution propre au site : **« J'ai vécu ça »**. Chaque autopsie affiche la liste de ses **témoins**, ces lecteurs qui ont subi la même panne chez eux. Pour s'y ajouter, il suffit d'une pull request d'une ligne qui ajoute son identifiant GitHub dans le champ `temoins` de l'autopsie. C'est la porte d'entrée idéale pour une toute première contribution open source.
 
 ### Principes
 
-- **100 % statique** : pas de base de données ni de back-end. Le site est un ensemble de fichiers HTML générés à partir de fichiers Markdown versionnés dans ce dépôt.
-- **Contributions asynchrones par Git** : chaque article est une *pull request*. Le site est régénéré et publié automatiquement par intégration continue à chaque fusion, à l'image de [Brown Bag Lunch](https://www.brownbaglunch.fr/).
-- **Relecture par les pairs** : aucune contribution n'est publiée sans validation automatique puis humaine.
-- **Ouvert et gratuit** : contenus sous licence CC BY-SA 4.0, code sous licence MIT.
+- **100 % statique** : aucune base de données ni back-end. Le site, les indices interactifs (`<details>` HTML natif) et le baromètre sont générés à partir des fichiers Markdown du dépôt.
+- **Contributions asynchrones par Git** : toute contribution est une *pull request* ; le site est régénéré et publié par intégration continue à chaque fusion.
+- **Blameless et anonyme** : on raconte des systèmes qui tombent, pas des personnes qui échouent. Ni noms de collègues ou de clients, ni secrets, ni adresses internes : la CI y veille.
+- **Relecture par les pairs** : validation automatique, puis humaine, avant toute publication.
+- **Ouvert** : contenus sous licence CC BY-SA 4.0, code sous licence MIT.
 
 ### Public visé
 
-- Professionnels de l'infra / DevOps / SRE souhaitant partager leur expérience ;
-- Étudiants et juniors à la recherche de cas concrets ;
-- Équipes cherchant une procédure éprouvée face à un incident.
+- **Praticiens** qui veulent partager une panne marquante et ce qu'elle leur a appris ;
+- **Juniors et étudiants** qui veulent s'entraîner au diagnostic sans casser la production ;
+- **Équipes** qui cherchent des scénarios d'entraînement pour leurs astreintes (*game days*).
 
 ## Maquette
 
