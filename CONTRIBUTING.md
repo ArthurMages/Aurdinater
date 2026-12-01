@@ -8,7 +8,7 @@ Merci de vouloir exposer une panne ! Ce guide résume les règles à connaître 
 |---|---|
 | Raconter une panne que j'ai vécue | une **autopsie** dans `content/autopsies/` (fork + PR) |
 | Créer un jeu d'entraînement | une **enquête** dans `content/enquetes/`, éventuellement tirée d'une autopsie (`source`) |
-| Dire « moi aussi » | bouton **🙋 J'ai vécu ça** sur l'autopsie : j'ajoute mon login dans `temoins` |
+| Dire « moi aussi » | bouton **J'ai vécu ça** sur l'autopsie : j'ajoute mon login dans `temoins` |
 | Proposer sans Git | le formulaire [« Exposer une panne »](../../issues/new?template=exposer-panne.yml) |
 
 ## Format attendu

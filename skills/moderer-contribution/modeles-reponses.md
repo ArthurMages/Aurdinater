@@ -72,7 +72,7 @@ Merci @<auteur> ! Pour que les visiteurs en tirent le maximum, pourriez-vous :
 ```markdown
 /refuser cette panne est déjà exposée : <lien>
 
-Bonjour @<auteur>, merci ! Une autopsie très proche existe déjà : <lien>. Vous pouvez y ajouter votre nom avec le bouton « 🙋 J'ai vécu ça », ou la compléter par une PR si votre expérience apporte un éclairage différent.
+Bonjour @<auteur>, merci ! Une autopsie très proche existe déjà : <lien>. Vous pouvez y ajouter votre nom avec le bouton « J'ai vécu ça », ou la compléter par une PR si votre expérience apporte un éclairage différent.
 ```
 
 ## Refus : hors sujet ou promotion
