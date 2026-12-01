@@ -1,0 +1,57 @@
+name: Rapport de validation sur la PR
+
+# Déclenché à la fin de « Validation des contributions ». S'exécute dans le contexte
+# du dépôt (droits d'écriture) mais n'exécute AUCUN code de la PR : il lit seulement
+# l'artefact produit, dont le contenu est traité comme non fiable.
+on:
+  workflow_run:
+    workflows: ["Validation des contributions"]
+    types: [completed]
+
+permissions:
+  actions: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  commenter:
+    name: Commenter et étiqueter la PR
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.event == 'pull_request'
+    steps:
+      - name: Récupérer le résultat de la validation
+        uses: actions/download-artifact@v4
+        with:
+          name: resultat-validation
+          path: resultat
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publier le rapport et les labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const lire = f => fs.existsSync(`resultat/${f}`) ? fs.readFileSync(`resultat/${f}`, "utf8").trim() : "";
+
+            const numero = Number(lire("numero"));
+            if (!Number.isInteger(numero) || numero <= 0) throw new Error("Numéro de PR invalide");
+            const statut = lire("statut") === "ok" ? "ok" : "echec";
+            const AUTORISES = ["article", "fiche", "site"];
+            const labels = lire("labels").split("\n").filter(l => AUTORISES.includes(l));
+            const MARQUEUR = "<!-- rapport-aurdinater -->";
+            const corps = `${MARQUEUR}\n${lire("rapport").slice(0, 60000)}`;
+            const { owner, repo } = context.repo;
+
+            // Un seul commentaire de rapport par PR, mis à jour à chaque push
+            const commentaires = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: numero });
+            const existant = commentaires.find(c => c.user.type === "Bot" && c.body.includes(MARQUEUR));
+            if (existant) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existant.id, body: corps });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number: numero, body: corps });
+            }
+
+            const opposé = statut === "ok" ? "ci-echec" : "ci-ok";
+            await github.rest.issues.removeLabel({ owner, repo, issue_number: numero, name: opposé }).catch(() => {});
+            await github.rest.issues.addLabels({ owner, repo, issue_number: numero, labels: [`ci-${statut}`, ...labels] });

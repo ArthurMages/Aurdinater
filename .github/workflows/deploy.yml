@@ -33,6 +33,9 @@ jobs:
       - name: Exécuter les tests
         run: python -m pytest -q
 
+      - name: Valider l'ensemble des contenus
+        run: python scripts/validate.py
+
       - name: Générer le site dans public/
         run: python scripts/build.py --sortie public
 
