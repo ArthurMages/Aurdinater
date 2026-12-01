@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>« Mais ça marche chez nous ! » · Aurdinater</title>
+  <meta name="description" content="La migration est terminée, tous les tests de l&#39;équipe passent, mais le support croule sous les appels. Qui a raison ?">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17191c" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://arthurmages.github.io/Aurdinater/enquetes/ca-marche-chez-nous.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aurdinater">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="« Mais ça marche chez nous ! »">
+  <meta property="og:description" content="La migration est terminée, tous les tests de l&#39;équipe passent, mais le support croule sous les appels. Qui a raison ?">
+  <meta property="og:url" content="https://arthurmages.github.io/Aurdinater/enquetes/ca-marche-chez-nous.html">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Nouvelles pannes exposées" href="../feed.xml">
+  <link rel="stylesheet" href="../static/style.css?v=ad4a93a43f">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <a class="logo" href="../index.html" aria-label="Aurdinater, accueil">Aurdinater</a>
+      <nav aria-label="Navigation principale">
+        <a href="../autopsies/index.html">Autopsies</a>
+        <a href="../enquetes/index.html">Enquêtes</a>
+        <a href="../barometre.html">Baromètre</a>
+        <a class="cta" href="https://github.com/ArthurMages/Aurdinater/blob/main/CONTRIBUTING.md">Raconter<span class="long"> une panne</span></a>
+      </nav>
+    </div>
+  </header>
+  <div id="contenu" tabindex="-1">
+<main class="conteneur lecture">
+  <p class="fil"><a href="../enquetes/index.html">Enquêtes</a> / difficulté 1 sur 3</p>
+  <h1>« Mais ça marche chez nous ! »</h1>
+  <p class="intro">La migration est terminée, tous les tests de l&#39;équipe passent, mais le support croule sous les appels. Qui a raison ?</p>
+  <p class="meta">Enquête proposée par <a href="../auteurs/ArthurMages.html">Arthur M.</a> · <time datetime="2026-11-30">30 novembre 2026</time> · 3 indices</p>
+
+  <article class="texte enquete-texte"><section class="dossier"><h2>Le dossier</h2><p>Une application vient d'être migrée vers un nouvel hébergeur. L'ancien serveur a été éteint une heure après la bascule. Depuis l'open space, tout fonctionne : l'équipe ouvre l'application sans problème. Mais le support reçoit des dizaines d'appels de clients qui obtiennent « Impossible de se connecter ».</p></section>
+<details class="indice"><summary>Indice 1 – Depuis le poste de l&#39;équipe</summary><pre><code class="language-text">$ dig +short app.example.org
+203.0.113.40
+</code></pre></details>
+<details class="indice"><summary>Indice 2 – Depuis un résolveur public</summary><pre><code class="language-text">$ dig +noall +answer app.example.org @198.51.100.53
+app.example.org.  71832  IN  A  198.51.100.20
+</code></pre></details>
+<details class="indice"><summary>Indice 3 – L&#39;enregistrement avant la migration</summary><pre><code class="language-text">app.example.org.  86400  IN  A  198.51.100.20
+</code></pre></details>
+<div class="hypothese"><label for="hypothese"><strong>Votre hypothèse ?</strong> Formulez-la avant d'ouvrir la solution. Pas de triche, la prod vous regarde.</label><textarea id="hypothese" rows="2" placeholder="Je pense que la cause est…"></textarea><small>Rien n'est envoyé ni enregistré : cette note reste dans votre navigateur le temps de la page.</small></div>
+<details class="solution"><summary>Révéler la solution</summary><p>Les clients interrogent des résolveurs qui ont mis en cache l'<strong>ancienne</strong> adresse avant la bascule. Le TTL de l'enregistrement était de 86 400 secondes : ce cache peut durer jusqu'à 24 heures (71 832 secondes restantes dans l'indice 2). Le poste de l'équipe, lui, interroge un résolveur sans cache et obtient la nouvelle adresse.</p>
+<p>Il fallait abaisser le TTL bien avant la migration et ne pas éteindre l'ancien serveur avant l'expiration des caches.</p></details></article>
+
+  <details class="apres-solution">
+    <summary>Lire l'autopsie d'origine (contient la solution)</summary>
+    <p><a href="../autopsies/ttl-dns-migration.html">Le TTL de 86 400 secondes qui a transformé une migration en journée blanche</a>, racontée par Simon G..</p>
+  </details>
+  <p class="edition"><a href="https://github.com/ArthurMages/Aurdinater/edit/main/content/enquetes/ca-marche-chez-nous.md">Proposer un indice ou une correction</a></p>
+</main>
+  </div>
+  <footer>
+    <div class="conteneur pied">
+      <p>Contenus CC BY-SA 4.0 · Code MIT · Musée reconstruit par GitHub Actions le 1 décembre 2026 · aucun back-office, aucun traceur</p>
+      <nav aria-label="Liens de pied de page">
+        <a href="../auteurs/index.html">Les guides</a>
+        <a href="../feed.xml">Flux Atom</a>
+        <a href="https://github.com/ArthurMages/Aurdinater">Code source</a>
+        <a href="https://github.com/ArthurMages/Aurdinater/issues/new?template=exposer-panne.yml">Exposer une panne sans Git</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

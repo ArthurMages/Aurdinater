@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le musée des pannes de prod · Aurdinater</title>
+  <meta name="description" content="Le musée communautaire des pannes de prod : autopsies d&#39;incidents réels, anonymes et sans coupable, enquêtes à résoudre indice par indice et baromètre des causes racines.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17191c" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://arthurmages.github.io/Aurdinater/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aurdinater">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Le musée des pannes de prod">
+  <meta property="og:description" content="Le musée communautaire des pannes de prod : autopsies d&#39;incidents réels, anonymes et sans coupable, enquêtes à résoudre indice par indice et baromètre des causes racines.">
+  <meta property="og:url" content="https://arthurmages.github.io/Aurdinater/">
+  <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Nouvelles pannes exposées" href="feed.xml">
+  <link rel="stylesheet" href="static/style.css?v=ad4a93a43f">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <a class="logo" href="index.html" aria-label="Aurdinater, accueil">Aurdinater</a>
+      <nav aria-label="Navigation principale">
+        <a href="autopsies/index.html">Autopsies</a>
+        <a href="enquetes/index.html">Enquêtes</a>
+        <a href="barometre.html">Baromètre</a>
+        <a class="cta" href="https://github.com/ArthurMages/Aurdinater/blob/main/CONTRIBUTING.md">Raconter<span class="long"> une panne</span></a>
+      </nav>
+    </div>
+  </header>
+  <div id="contenu" tabindex="-1">
+<section class="conteneur hero">
+  <div>
+    <h1>Toutes les prods tombent. Ici, on raconte comment.</h1>
+    <p class="intro">Des autopsies d'incidents réels, anonymes et sans coupable. Des enquêtes à résoudre indice par indice. Et la preuve statistique que c'était encore le DNS.</p>
+    <dl class="compteurs">
+      <div><dt>autopsies</dt><dd>4</dd></div>
+      <div><dt>d'indisponibilité racontées</dt><dd>6 h</dd></div>
+      <div><dt>enquêtes</dt><dd>3</dd></div>
+      <div><dt>« j'ai vécu ça »</dt><dd>3</dd></div>
+    </dl>
+  </div>
+  <nav class="journal" aria-labelledby="titre-journal">
+    <h2 id="titre-journal">Dernières entrées</h2>
+    <ol>
+      <li>
+<span class="niveau">Enquête</span>        <a href="enquetes/le-serveur-qui-ne-trouvait-plus-personne.html">Le serveur qui ne trouvait plus personne</a>
+      </li>
+      <li>
+<span class="niveau">Enquête</span>        <a href="enquetes/ca-marche-chez-nous.html">« Mais ça marche chez nous ! »</a>
+      </li>
+      <li>
+<span class="niveau n3">SEV-3</span>        <a href="autopsies/resolv-conf-ecrase.html">Le resolv.conf réécrit au redémarrage, ou comment perdre le DNS interne</a>
+      </li>
+      <li>
+<span class="niveau n3">SEV-3</span>        <a href="autopsies/inodes-epuises.html">Inodes épuisés : le disque était « vide » à 40 %</a>
+      </li>
+      <li>
+<span class="niveau">Enquête</span>        <a href="enquetes/cluster-redemarre-3h17.html">Le cluster qui redémarrait à 3 h 17</a>
+      </li>
+      <li>
+<span class="niveau n2">SEV-2</span>        <a href="autopsies/ttl-dns-migration.html">Le TTL de 86 400 secondes qui a transformé une migration en journée blanche</a>
+      </li>
+    </ol>
+  </nav>
+</section>
+
+<main class="conteneur grille">
+  <section>
+    <h2>Dernière panne exposée</h2>
+    <article class="vitrine cliquable">
+      <div class="plaque">
+        <span class="sev sev3">SEV-3 · modérée</span>
+        <span class="cause">dns</span>
+        <span>35 min d'indisponibilité</span>
+      </div>
+      <h3><a class="lien-carte" href="autopsies/resolv-conf-ecrase.html">Le resolv.conf réécrit au redémarrage, ou comment perdre le DNS interne</a></h3>
+      <p>Une correction manuelle de /etc/resolv.conf a tenu des mois, jusqu&#39;au redémarrage qui l&#39;a silencieusement effacée.</p>
+      <div class="pied-carte">
+        <span>par Simon G. · <time datetime="2026-11-29">29 novembre 2026</time></span>
+        <span class="temoins">1 témoin a vécu ça</span>
+      </div>
+    </article>
+
+    <h2>Autres autopsies</h2>
+<article class="carte cliquable" data-cause="stockage" data-date="2026-11-27" data-severite="3" data-duree="18" data-temoins="0">
+  <div class="plaque">
+    <span class="sev sev3" title="SEV-3 · modérée">SEV-3</span>
+    <span class="cause">stockage</span>
+    <span>18 min d'indisponibilité</span>
+  </div>
+  <h3><a class="lien-carte" href="autopsies/inodes-epuises.html">Inodes épuisés : le disque était « vide » à 40 %</a></h3>
+  <p>« No space left on device » alors que df affiche 60 % d&#39;espace libre : des millions de fichiers de session minuscules avaient consommé tous les inodes.</p>
+  <div class="pied-carte">
+    <span>par Arthur M. · <time datetime="2026-11-27">27 novembre 2026</time></span>
+<span>pas encore de témoin</span>  </div>
+</article>
+<article class="carte cliquable" data-cause="dns" data-date="2026-11-24" data-severite="2" data-duree="52" data-temoins="1">
+  <div class="plaque">
+    <span class="sev sev2" title="SEV-2 · majeure">SEV-2</span>
+    <span class="cause">dns</span>
+    <span>52 min d'indisponibilité</span>
+  </div>
+  <h3><a class="lien-carte" href="autopsies/ttl-dns-migration.html">Le TTL de 86 400 secondes qui a transformé une migration en journée blanche</a></h3>
+  <p>Une migration d&#39;hébergement préparée au millimètre, sauf un détail : le TTL des enregistrements DNS, resté à 24 heures.</p>
+  <div class="pied-carte">
+    <span>par Simon G. · <time datetime="2026-11-24">24 novembre 2026</time></span>
+<span class="temoins">1 témoin</span>  </div>
+</article>
+<article class="carte cliquable" data-cause="certificat" data-date="2026-11-20" data-severite="1" data-duree="252" data-temoins="1">
+  <div class="plaque">
+    <span class="sev sev1" title="SEV-1 · critique">SEV-1</span>
+    <span class="cause">certificat</span>
+    <span>4 h 12 d'indisponibilité</span>
+  </div>
+  <h3><a class="lien-carte" href="autopsies/certificat-racine-expire.html">Le 31 décembre à 23 h 58, le certificat de la CA interne a expiré</a></h3>
+  <p>Une autorité de certification interne oubliée, des dizaines de microservices en mTLS et un réveillon passé en salle de crise.</p>
+  <div class="pied-carte">
+    <span>par Arthur M. · <time datetime="2026-11-20">20 novembre 2026</time></span>
+<span class="temoins">1 témoin</span>  </div>
+</article>
+    <p><a class="plus" href="autopsies/index.html">Toutes les autopsies</a></p>
+  </section>
+
+  <aside>
+    <h2>Baromètre des causes</h2>
+    <div class="carte barometre">
+      <a class="barre" href="causes/dns.html" aria-label="DNS : 2 autopsies"><span>dns</span><i style="--v:100%"></i><b>2</b></a>
+      <a class="barre" href="causes/certificat.html" aria-label="Certificat : 1 autopsie"><span>certificat</span><i style="--v:50%"></i><b>1</b></a>
+      <a class="barre" href="causes/stockage.html" aria-label="Disque et stockage : 1 autopsie"><span>stockage</span><i style="--v:50%"></i><b>1</b></a>
+      <p class="verdict">Verdict :
+<strong>c'est (encore) le DNS.</strong>
+      </p>
+      <p><a class="plus" href="barometre.html">Voir le baromètre complet</a></p>
+    </div>
+
+    <h2>Enquêtes ouvertes</h2>
+<article class="carte cliquable enquete" data-difficulte="2" data-date="2026-12-01">
+  <div class="plaque">
+    <span class="difficulte">Difficulté 2/3</span>
+    <span>cause à découvrir</span>
+  </div>
+  <h3><a class="lien-carte" href="enquetes/le-serveur-qui-ne-trouvait-plus-personne.html">Le serveur qui ne trouvait plus personne</a></h3>
+  <p>Après un redémarrage, un serveur résout les noms publics mais plus aucun nom interne. Le réseau répond, le serveur DNS aussi. Que s&#39;est-il passé ?</p>
+  <div class="pied-carte">
+    <span>par Arthur M. · <time datetime="2026-12-01">1 décembre 2026</time></span>
+    <span>3 indices · environ 15 min</span>
+  </div>
+</article>
+<article class="carte cliquable enquete" data-difficulte="1" data-date="2026-11-30">
+  <div class="plaque">
+    <span class="difficulte">Difficulté 1/3</span>
+    <span>cause à découvrir</span>
+  </div>
+  <h3><a class="lien-carte" href="enquetes/ca-marche-chez-nous.html">« Mais ça marche chez nous ! »</a></h3>
+  <p>La migration est terminée, tous les tests de l&#39;équipe passent, mais le support croule sous les appels. Qui a raison ?</p>
+  <div class="pied-carte">
+    <span>par Arthur M. · <time datetime="2026-11-30">30 novembre 2026</time></span>
+    <span>3 indices · environ 15 min</span>
+  </div>
+</article>
+<article class="carte cliquable enquete" data-difficulte="3" data-date="2026-11-26">
+  <div class="plaque">
+    <span class="difficulte">Difficulté 3/3</span>
+    <span>cause à découvrir</span>
+  </div>
+  <h3><a class="lien-carte" href="enquetes/cluster-redemarre-3h17.html">Le cluster qui redémarrait à 3 h 17</a></h3>
+  <p>Chaque nuit, à 3 h 17 précises, les pods d&#39;un cluster Kubernetes redémarrent en cascade. Aucun déploiement, aucune alerte de charge. Pourquoi ?</p>
+  <div class="pied-carte">
+    <span>par Simon G. · <time datetime="2026-11-26">26 novembre 2026</time></span>
+    <span>4 indices · environ 20 min</span>
+  </div>
+</article>
+
+    <div class="carte contribuer">
+      <h3>Vous aussi, vous avez cassé la prod ?</h3>
+      <p>Forkez, ajoutez <code>content/autopsies/votre-panne.md</code>, ouvrez une PR. La CI vérifie l'anonymat, un pair relit, le musée s'agrandit.</p>
+      <p>Pas à l'aise avec Git ? <a href="https://github.com/ArthurMages/Aurdinater/issues/new?template=exposer-panne.yml">Déposez votre panne via le formulaire</a>.</p>
+    </div>
+  </aside>
+</main>
+  </div>
+  <footer>
+    <div class="conteneur pied">
+      <p>Contenus CC BY-SA 4.0 · Code MIT · Musée reconstruit par GitHub Actions le 1 décembre 2026 · aucun back-office, aucun traceur</p>
+      <nav aria-label="Liens de pied de page">
+        <a href="auteurs/index.html">Les guides</a>
+        <a href="feed.xml">Flux Atom</a>
+        <a href="https://github.com/ArthurMages/Aurdinater">Code source</a>
+        <a href="https://github.com/ArthurMages/Aurdinater/issues/new?template=exposer-panne.yml">Exposer une panne sans Git</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

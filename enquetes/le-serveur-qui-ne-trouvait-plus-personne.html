@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le serveur qui ne trouvait plus personne · Aurdinater</title>
+  <meta name="description" content="Après un redémarrage, un serveur résout les noms publics mais plus aucun nom interne. Le réseau répond, le serveur DNS aussi. Que s&#39;est-il passé ?">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17191c" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://arthurmages.github.io/Aurdinater/enquetes/le-serveur-qui-ne-trouvait-plus-personne.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aurdinater">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Le serveur qui ne trouvait plus personne">
+  <meta property="og:description" content="Après un redémarrage, un serveur résout les noms publics mais plus aucun nom interne. Le réseau répond, le serveur DNS aussi. Que s&#39;est-il passé ?">
+  <meta property="og:url" content="https://arthurmages.github.io/Aurdinater/enquetes/le-serveur-qui-ne-trouvait-plus-personne.html">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Nouvelles pannes exposées" href="../feed.xml">
+  <link rel="stylesheet" href="../static/style.css?v=ad4a93a43f">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <a class="logo" href="../index.html" aria-label="Aurdinater, accueil">Aurdinater</a>
+      <nav aria-label="Navigation principale">
+        <a href="../autopsies/index.html">Autopsies</a>
+        <a href="../enquetes/index.html">Enquêtes</a>
+        <a href="../barometre.html">Baromètre</a>
+        <a class="cta" href="https://github.com/ArthurMages/Aurdinater/blob/main/CONTRIBUTING.md">Raconter<span class="long"> une panne</span></a>
+      </nav>
+    </div>
+  </header>
+  <div id="contenu" tabindex="-1">
+<main class="conteneur lecture">
+  <p class="fil"><a href="../enquetes/index.html">Enquêtes</a> / difficulté 2 sur 3</p>
+  <h1>Le serveur qui ne trouvait plus personne</h1>
+  <p class="intro">Après un redémarrage, un serveur résout les noms publics mais plus aucun nom interne. Le réseau répond, le serveur DNS aussi. Que s&#39;est-il passé ?</p>
+  <p class="meta">Enquête proposée par <a href="../auteurs/ArthurMages.html">Arthur M.</a> · <time datetime="2026-12-01">1 décembre 2026</time> · 3 indices</p>
+
+  <article class="texte enquete-texte"><section class="dossier"><h2>Le dossier</h2><p>Un redémarrage planifié a eu lieu à 6 h pour appliquer des mises à jour du noyau. Depuis, les sauvegardes échouent avec <code>Temporary failure in name resolution</code> quand elles contactent les serveurs internes. Les noms publics, eux, se résolvent normalement, et le serveur DNS interne répond aux autres machines du réseau.</p></section>
+<details class="indice"><summary>Indice 1 – La résolution d&#39;un nom interne</summary><pre><code class="language-text">$ getent hosts sauvegarde.interne.example.org
+$ echo $?
+2
+$ dig +short sauvegarde.interne.example.org @192.0.2.53
+192.0.2.80
+</code></pre></details>
+<details class="indice"><summary>Indice 2 – Le fichier de configuration du résolveur</summary><pre><code class="language-text">$ cat /etc/resolv.conf
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .
+</code></pre></details>
+<details class="indice"><summary>Indice 3 – La nature de ce fichier</summary><pre><code class="language-text">$ ls -l /etc/resolv.conf
+lrwxrwxrwx 1 root root 39 /etc/resolv.conf -&gt; ../run/systemd/resolve/stub-resolv.conf
+$ resolvectl dns
+Global:
+Link 2 (eth0): 198.51.100.1
+</code></pre></details>
+<div class="hypothese"><label for="hypothese"><strong>Votre hypothèse ?</strong> Formulez-la avant d'ouvrir la solution. Pas de triche, la prod vous regarde.</label><textarea id="hypothese" rows="2" placeholder="Je pense que la cause est…"></textarea><small>Rien n'est envoyé ni enregistré : cette note reste dans votre navigateur le temps de la page.</small></div>
+<details class="solution"><summary>Révéler la solution</summary><p>Le serveur DNS interne <code>192.0.2.53</code> répond bien (indice 1), mais la machine ne l'interroge plus. Avant le redémarrage, il avait été ajouté <strong>à la main</strong> dans <code>/etc/resolv.conf</code>. Or ce fichier est un lien vers un fichier <strong>généré</strong> par <code>systemd-resolved</code> (indice 3). Au redémarrage, il a été régénéré à partir de la vraie configuration réseau, qui ne connaît que le résolveur public <code>198.51.100.1</code> (indice 3). La modification manuelle a donc disparu.</p>
+<p>La correction consiste à déclarer le serveur DNS interne dans la configuration réseau (Netplan, NetworkManager) plutôt que dans le fichier généré. La leçon : ne jamais modifier à la main un fichier généré par un service.</p></details></article>
+
+  <details class="apres-solution">
+    <summary>Lire l'autopsie d'origine (contient la solution)</summary>
+    <p><a href="../autopsies/resolv-conf-ecrase.html">Le resolv.conf réécrit au redémarrage, ou comment perdre le DNS interne</a>, racontée par Simon G..</p>
+  </details>
+  <p class="edition"><a href="https://github.com/ArthurMages/Aurdinater/edit/main/content/enquetes/le-serveur-qui-ne-trouvait-plus-personne.md">Proposer un indice ou une correction</a></p>
+</main>
+  </div>
+  <footer>
+    <div class="conteneur pied">
+      <p>Contenus CC BY-SA 4.0 · Code MIT · Musée reconstruit par GitHub Actions le 1 décembre 2026 · aucun back-office, aucun traceur</p>
+      <nav aria-label="Liens de pied de page">
+        <a href="../auteurs/index.html">Les guides</a>
+        <a href="../feed.xml">Flux Atom</a>
+        <a href="https://github.com/ArthurMages/Aurdinater">Code source</a>
+        <a href="https://github.com/ArthurMages/Aurdinater/issues/new?template=exposer-panne.yml">Exposer une panne sans Git</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

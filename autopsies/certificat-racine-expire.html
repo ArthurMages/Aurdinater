@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le 31 décembre à 23 h 58, le certificat de la CA interne a expiré · Aurdinater</title>
+  <meta name="description" content="Une autorité de certification interne oubliée, des dizaines de microservices en mTLS et un réveillon passé en salle de crise.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17191c" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://arthurmages.github.io/Aurdinater/autopsies/certificat-racine-expire.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aurdinater">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Le 31 décembre à 23 h 58, le certificat de la CA interne a expiré">
+  <meta property="og:description" content="Une autorité de certification interne oubliée, des dizaines de microservices en mTLS et un réveillon passé en salle de crise.">
+  <meta property="og:url" content="https://arthurmages.github.io/Aurdinater/autopsies/certificat-racine-expire.html">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Nouvelles pannes exposées" href="../feed.xml">
+  <link rel="stylesheet" href="../static/style.css?v=ad4a93a43f">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <a class="logo" href="../index.html" aria-label="Aurdinater, accueil">Aurdinater</a>
+      <nav aria-label="Navigation principale">
+        <a href="../autopsies/index.html">Autopsies</a>
+        <a href="../enquetes/index.html">Enquêtes</a>
+        <a href="../barometre.html">Baromètre</a>
+        <a class="cta" href="https://github.com/ArthurMages/Aurdinater/blob/main/CONTRIBUTING.md">Raconter<span class="long"> une panne</span></a>
+      </nav>
+    </div>
+  </header>
+  <div id="contenu" tabindex="-1">
+<main class="conteneur lecture">
+  <p class="fil"><a href="../autopsies/index.html">Autopsies</a> / <a href="../causes/certificat.html">Certificat</a></p>
+  <div class="plaque">
+    <span class="sev sev1">SEV-1 · critique</span>
+    <a class="cause" href="../causes/certificat.html">certificat</a>
+    <span>4 h 12 d'indisponibilité</span>
+  </div>
+  <h1>Le 31 décembre à 23 h 58, le certificat de la CA interne a expiré</h1>
+  <p class="intro">Une autorité de certification interne oubliée, des dizaines de microservices en mTLS et un réveillon passé en salle de crise.</p>
+  <p class="meta">par <a href="../auteurs/ArthurMages.html">Arthur M.</a> · <time datetime="2026-11-20">20 novembre 2026</time> · 2 min de lecture
+<span class="tag">#pki</span><span class="tag">#mtls</span><span class="tag">#kubernetes</span><span class="tag">#astreinte</span></p>
+
+
+  <article class="texte"><h2 id="contexte">Contexte</h2>
+<p>Une plateforme d'une quarantaine de microservices sur Kubernetes. Les échanges entre services sont chiffrés et authentifiés en <strong>mTLS</strong> grâce à des certificats émis par une autorité de certification (CA) intermédiaire interne. Les certificats des services sont renouvelés automatiquement toutes les 24 heures. La CA intermédiaire, elle, avait été créée à la main trois ans plus tôt, pour trois ans.</p>
+<h2 id="chronologie">Chronologie</h2>
+<ul>
+<li><strong>23:58</strong> – premières erreurs <code>x509: certificate has expired or is not yet valid</code> dans les journaux de la passerelle d'API.</li>
+<li><strong>00:03</strong> – l'alerte « taux d'erreurs 5xx » se déclenche ; l'astreinte est appelée.</li>
+<li><strong>00:07</strong> – première hypothèse : une panne réseau entre les nœuds, car toutes les communications internes échouent en même temps.</li>
+<li><strong>00:40</strong> – le réseau est mis hors de cause ; le message d'erreur est enfin lu en entier.</li>
+<li><strong>01:30</strong> – cause identifiée : ce sont les certificats des services qui sont valides, mais la <strong>CA intermédiaire</strong> qui les signe a expiré.</li>
+<li><strong>02:45</strong> – une nouvelle CA intermédiaire est générée et distribuée.</li>
+<li><strong>04:10</strong> – tous les services ont redémarré avec des certificats signés par la nouvelle CA ; retour à la normale.</li>
+</ul>
+<h2 id="impact">Impact</h2>
+<p>Indisponibilité totale du service pendant 4 h 12, en pleine nuit du Nouvel An. Aucune perte de données.</p>
+<h2 id="cause-racine">Cause racine</h2>
+<p>La rotation automatique couvrait les certificats « feuilles » mais pas la CA intermédiaire. Sa date d'expiration n'était inscrite nulle part, sauf dans le certificat lui-même. Aucune supervision ne surveillait les dates d'expiration de la chaîne complète.</p>
+<pre><code class="language-bash">openssl x509 -in ca-intermediaire.crt -noout -enddate
+notAfter=Dec 31 22:58:00 2026 GMT
+</code></pre>
+<h2 id="ce-qui-nous-a-sauves">Ce qui nous a sauvés</h2>
+<p>Un script de génération de CA, versionné dans un dépôt Git, était encore fonctionnel. Sans lui, il aurait fallu reconstituer la procédure de mémoire.</p>
+<h2 id="actions-correctives">Actions correctives</h2>
+<ol>
+<li>Supervision de l'expiration de <strong>tous</strong> les certificats de la chaîne, alerte à 30 jours.</li>
+<li>Rotation automatique de la CA intermédiaire chaque année, testée en préproduction.</li>
+<li>Ajout d'un test de « jour J » dans le plan de reprise : simuler l'expiration en avançant l'horloge d'un environnement de test.</li>
+</ol></article>
+
+  <section class="carte temoignages" aria-labelledby="titre-temoins">
+    <h2 id="titre-temoins">1 témoin a vécu ça</h2>
+    <p><a href="https://github.com/Simon-grd">@Simon-grd</a></p>
+    <p><a class="bouton" href="https://github.com/ArthurMages/Aurdinater/edit/main/content/autopsies/2026-11-20-certificat-racine-expire.md">J'ai vécu ça</a>
+      <small>Ajoutez votre identifiant GitHub à la liste <code>temoins</code> : une pull request d'une ligne.</small></p>
+  </section>
+
+  <section class="similaires" aria-labelledby="titre-similaires">
+    <h2 id="titre-similaires">Dans la même salle</h2>
+<article class="carte cliquable" data-cause="dns" data-date="2026-11-29" data-severite="3" data-duree="35" data-temoins="1">
+  <div class="plaque">
+    <span class="sev sev3" title="SEV-3 · modérée">SEV-3</span>
+    <span class="cause">dns</span>
+    <span>35 min d'indisponibilité</span>
+  </div>
+  <h3><a class="lien-carte" href="../autopsies/resolv-conf-ecrase.html">Le resolv.conf réécrit au redémarrage, ou comment perdre le DNS interne</a></h3>
+  <p>Une correction manuelle de /etc/resolv.conf a tenu des mois, jusqu&#39;au redémarrage qui l&#39;a silencieusement effacée.</p>
+  <div class="pied-carte">
+    <span>par Simon G. · <time datetime="2026-11-29">29 novembre 2026</time></span>
+<span class="temoins">1 témoin</span>  </div>
+</article>
+<article class="carte cliquable" data-cause="stockage" data-date="2026-11-27" data-severite="3" data-duree="18" data-temoins="0">
+  <div class="plaque">
+    <span class="sev sev3" title="SEV-3 · modérée">SEV-3</span>
+    <span class="cause">stockage</span>
+    <span>18 min d'indisponibilité</span>
+  </div>
+  <h3><a class="lien-carte" href="../autopsies/inodes-epuises.html">Inodes épuisés : le disque était « vide » à 40 %</a></h3>
+  <p>« No space left on device » alors que df affiche 60 % d&#39;espace libre : des millions de fichiers de session minuscules avaient consommé tous les inodes.</p>
+  <div class="pied-carte">
+    <span>par Arthur M. · <time datetime="2026-11-27">27 novembre 2026</time></span>
+<span>pas encore de témoin</span>  </div>
+</article>
+<article class="carte cliquable" data-cause="dns" data-date="2026-11-24" data-severite="2" data-duree="52" data-temoins="1">
+  <div class="plaque">
+    <span class="sev sev2" title="SEV-2 · majeure">SEV-2</span>
+    <span class="cause">dns</span>
+    <span>52 min d'indisponibilité</span>
+  </div>
+  <h3><a class="lien-carte" href="../autopsies/ttl-dns-migration.html">Le TTL de 86 400 secondes qui a transformé une migration en journée blanche</a></h3>
+  <p>Une migration d&#39;hébergement préparée au millimètre, sauf un détail : le TTL des enregistrements DNS, resté à 24 heures.</p>
+  <div class="pied-carte">
+    <span>par Simon G. · <time datetime="2026-11-24">24 novembre 2026</time></span>
+<span class="temoins">1 témoin</span>  </div>
+</article>
+  </section>
+
+  <p class="edition"><a href="https://github.com/ArthurMages/Aurdinater/edit/main/content/autopsies/2026-11-20-certificat-racine-expire.md">Proposer une modification de cette autopsie</a></p>
+</main>
+  </div>
+  <footer>
+    <div class="conteneur pied">
+      <p>Contenus CC BY-SA 4.0 · Code MIT · Musée reconstruit par GitHub Actions le 1 décembre 2026 · aucun back-office, aucun traceur</p>
+      <nav aria-label="Liens de pied de page">
+        <a href="../auteurs/index.html">Les guides</a>
+        <a href="../feed.xml">Flux Atom</a>
+        <a href="https://github.com/ArthurMages/Aurdinater">Code source</a>
+        <a href="https://github.com/ArthurMages/Aurdinater/issues/new?template=exposer-panne.yml">Exposer une panne sans Git</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

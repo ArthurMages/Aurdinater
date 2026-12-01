@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autopsies · Aurdinater</title>
+  <meta name="description" content="Le musée communautaire des pannes de prod : autopsies d&#39;incidents réels, anonymes et sans coupable, enquêtes à résoudre indice par indice et baromètre des causes racines.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17191c" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://arthurmages.github.io/Aurdinater/autopsies/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aurdinater">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Autopsies">
+  <meta property="og:description" content="Le musée communautaire des pannes de prod : autopsies d&#39;incidents réels, anonymes et sans coupable, enquêtes à résoudre indice par indice et baromètre des causes racines.">
+  <meta property="og:url" content="https://arthurmages.github.io/Aurdinater/autopsies/index.html">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Nouvelles pannes exposées" href="../feed.xml">
+  <link rel="stylesheet" href="../static/style.css?v=ad4a93a43f">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <a class="logo" href="../index.html" aria-label="Aurdinater, accueil">Aurdinater</a>
+      <nav aria-label="Navigation principale">
+        <a href="../autopsies/index.html" aria-current="page">Autopsies</a>
+        <a href="../enquetes/index.html">Enquêtes</a>
+        <a href="../barometre.html">Baromètre</a>
+        <a class="cta" href="https://github.com/ArthurMages/Aurdinater/blob/main/CONTRIBUTING.md">Raconter<span class="long"> une panne</span></a>
+      </nav>
+    </div>
+  </header>
+  <div id="contenu" tabindex="-1">
+<main class="conteneur lecture large">
+  <p class="fil"><a href="../index.html">Accueil</a></p>
+  <h1>Autopsies</h1>
+<p class="intro">Des pannes réelles, racontées sans coupable.</p>
+  <div class="outils" id="outils" hidden>
+    <div class="filtres" role="group" aria-label="Filtrer">
+      <button type="button" class="filtre" aria-pressed="true" data-valeur="">Tout (4)</button>
+      <button type="button" class="filtre" aria-pressed="false" data-valeur="dns">DNS (2)</button>
+      <button type="button" class="filtre" aria-pressed="false" data-valeur="certificat">Certificat (1)</button>
+      <button type="button" class="filtre" aria-pressed="false" data-valeur="stockage">Disque et stockage (1)</button>
+    </div>
+    <label class="tri">Trier par
+      <select id="tri">
+        <option value="date">les plus récentes</option>
+        <option value="severite">la gravité</option>
+        <option value="duree">la durée</option>
+        <option value="temoins">le nombre de témoins</option>
+      </select>
+    </label>
+  </div>
+  <p class="compte" id="compte" aria-live="polite"></p>
+
+  <div class="liste" id="liste">
+<article class="carte cliquable" data-cause="dns" data-date="2026-11-29" data-severite="3" data-duree="35" data-temoins="1">
+  <div class="plaque">
+    <span class="sev sev3" title="SEV-3 · modérée">SEV-3</span>
+    <span class="cause">dns</span>
+    <span>35 min d'indisponibilité</span>
+  </div>
+  <h3><a class="lien-carte" href="../autopsies/resolv-conf-ecrase.html">Le resolv.conf réécrit au redémarrage, ou comment perdre le DNS interne</a></h3>
+  <p>Une correction manuelle de /etc/resolv.conf a tenu des mois, jusqu&#39;au redémarrage qui l&#39;a silencieusement effacée.</p>
+  <div class="pied-carte">
+    <span>par Simon G. · <time datetime="2026-11-29">29 novembre 2026</time></span>
+<span class="temoins">1 témoin</span>  </div>
+</article>
+<article class="carte cliquable" data-cause="stockage" data-date="2026-11-27" data-severite="3" data-duree="18" data-temoins="0">
+  <div class="plaque">
+    <span class="sev sev3" title="SEV-3 · modérée">SEV-3</span>
+    <span class="cause">stockage</span>
+    <span>18 min d'indisponibilité</span>
+  </div>
+  <h3><a class="lien-carte" href="../autopsies/inodes-epuises.html">Inodes épuisés : le disque était « vide » à 40 %</a></h3>
+  <p>« No space left on device » alors que df affiche 60 % d&#39;espace libre : des millions de fichiers de session minuscules avaient consommé tous les inodes.</p>
+  <div class="pied-carte">
+    <span>par Arthur M. · <time datetime="2026-11-27">27 novembre 2026</time></span>
+<span>pas encore de témoin</span>  </div>
+</article>
+<article class="carte cliquable" data-cause="dns" data-date="2026-11-24" data-severite="2" data-duree="52" data-temoins="1">
+  <div class="plaque">
+    <span class="sev sev2" title="SEV-2 · majeure">SEV-2</span>
+    <span class="cause">dns</span>
+    <span>52 min d'indisponibilité</span>
+  </div>
+  <h3><a class="lien-carte" href="../autopsies/ttl-dns-migration.html">Le TTL de 86 400 secondes qui a transformé une migration en journée blanche</a></h3>
+  <p>Une migration d&#39;hébergement préparée au millimètre, sauf un détail : le TTL des enregistrements DNS, resté à 24 heures.</p>
+  <div class="pied-carte">
+    <span>par Simon G. · <time datetime="2026-11-24">24 novembre 2026</time></span>
+<span class="temoins">1 témoin</span>  </div>
+</article>
+<article class="carte cliquable" data-cause="certificat" data-date="2026-11-20" data-severite="1" data-duree="252" data-temoins="1">
+  <div class="plaque">
+    <span class="sev sev1" title="SEV-1 · critique">SEV-1</span>
+    <span class="cause">certificat</span>
+    <span>4 h 12 d'indisponibilité</span>
+  </div>
+  <h3><a class="lien-carte" href="../autopsies/certificat-racine-expire.html">Le 31 décembre à 23 h 58, le certificat de la CA interne a expiré</a></h3>
+  <p>Une autorité de certification interne oubliée, des dizaines de microservices en mTLS et un réveillon passé en salle de crise.</p>
+  <div class="pied-carte">
+    <span>par Arthur M. · <time datetime="2026-11-20">20 novembre 2026</time></span>
+<span class="temoins">1 témoin</span>  </div>
+</article>
+  </div>
+
+  <script>
+  (() => {
+    const champ = "cause";
+    const liste = document.getElementById("liste");
+    const cartes = [...liste.children];
+    const boutons = document.querySelectorAll(".filtre");
+    const tri = document.getElementById("tri");
+    const compte = document.getElementById("compte");
+    let filtre = "";
+    function appliquer() {
+      const cle = tri.value;
+      cartes.sort((a, b) => cle === "date"
+        ? b.dataset.date.localeCompare(a.dataset.date)
+        : cle === "severite" ? a.dataset.severite - b.dataset.severite
+        : b.dataset[cle] - a.dataset[cle]);
+      let n = 0;
+      for (const c of cartes) {
+        c.hidden = filtre !== "" && c.dataset[champ] !== filtre;
+        if (!c.hidden) n++;
+        liste.appendChild(c);
+      }
+      compte.textContent = n + (n > 1 ? " résultats" : " résultat");
+    }
+    boutons.forEach(b => b.addEventListener("click", () => {
+      boutons.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      filtre = b.dataset.valeur;
+      appliquer();
+    }));
+    tri.addEventListener("change", appliquer);
+    document.getElementById("outils").hidden = false;
+    appliquer();
+  })();
+  </script>
+</main>
+  </div>
+  <footer>
+    <div class="conteneur pied">
+      <p>Contenus CC BY-SA 4.0 · Code MIT · Musée reconstruit par GitHub Actions le 1 décembre 2026 · aucun back-office, aucun traceur</p>
+      <nav aria-label="Liens de pied de page">
+        <a href="../auteurs/index.html">Les guides</a>
+        <a href="../feed.xml">Flux Atom</a>
+        <a href="https://github.com/ArthurMages/Aurdinater">Code source</a>
+        <a href="https://github.com/ArthurMages/Aurdinater/issues/new?template=exposer-panne.yml">Exposer une panne sans Git</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

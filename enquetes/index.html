@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enquêtes · Aurdinater</title>
+  <meta name="description" content="Le musée communautaire des pannes de prod : autopsies d&#39;incidents réels, anonymes et sans coupable, enquêtes à résoudre indice par indice et baromètre des causes racines.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17191c" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://arthurmages.github.io/Aurdinater/enquetes/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aurdinater">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Enquêtes">
+  <meta property="og:description" content="Le musée communautaire des pannes de prod : autopsies d&#39;incidents réels, anonymes et sans coupable, enquêtes à résoudre indice par indice et baromètre des causes racines.">
+  <meta property="og:url" content="https://arthurmages.github.io/Aurdinater/enquetes/index.html">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Nouvelles pannes exposées" href="../feed.xml">
+  <link rel="stylesheet" href="../static/style.css?v=ad4a93a43f">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <a class="logo" href="../index.html" aria-label="Aurdinater, accueil">Aurdinater</a>
+      <nav aria-label="Navigation principale">
+        <a href="../autopsies/index.html">Autopsies</a>
+        <a href="../enquetes/index.html" aria-current="page">Enquêtes</a>
+        <a href="../barometre.html">Baromètre</a>
+        <a class="cta" href="https://github.com/ArthurMages/Aurdinater/blob/main/CONTRIBUTING.md">Raconter<span class="long"> une panne</span></a>
+      </nav>
+    </div>
+  </header>
+  <div id="contenu" tabindex="-1">
+<main class="conteneur lecture large">
+  <p class="fil"><a href="../index.html">Accueil</a></p>
+  <h1>Enquêtes</h1>
+<p class="intro">Trouvez la cause avant d&#39;ouvrir la solution.</p>
+  <div class="outils" id="outils" hidden>
+    <div class="filtres" role="group" aria-label="Filtrer">
+      <button type="button" class="filtre" aria-pressed="true" data-valeur="">Tout (3)</button>
+      <button type="button" class="filtre" aria-pressed="false" data-valeur="1">Difficulté 1 (1)</button>
+      <button type="button" class="filtre" aria-pressed="false" data-valeur="2">Difficulté 2 (1)</button>
+      <button type="button" class="filtre" aria-pressed="false" data-valeur="3">Difficulté 3 (1)</button>
+    </div>
+    <label class="tri">Trier par
+      <select id="tri">
+        <option value="date">les plus récentes</option>
+        <option value="difficulte">la difficulté</option>
+      </select>
+    </label>
+  </div>
+  <p class="compte" id="compte" aria-live="polite"></p>
+
+  <div class="liste" id="liste">
+<article class="carte cliquable enquete" data-difficulte="2" data-date="2026-12-01">
+  <div class="plaque">
+    <span class="difficulte">Difficulté 2/3</span>
+    <span>cause à découvrir</span>
+  </div>
+  <h3><a class="lien-carte" href="../enquetes/le-serveur-qui-ne-trouvait-plus-personne.html">Le serveur qui ne trouvait plus personne</a></h3>
+  <p>Après un redémarrage, un serveur résout les noms publics mais plus aucun nom interne. Le réseau répond, le serveur DNS aussi. Que s&#39;est-il passé ?</p>
+  <div class="pied-carte">
+    <span>par Arthur M. · <time datetime="2026-12-01">1 décembre 2026</time></span>
+    <span>3 indices · environ 15 min</span>
+  </div>
+</article>
+<article class="carte cliquable enquete" data-difficulte="1" data-date="2026-11-30">
+  <div class="plaque">
+    <span class="difficulte">Difficulté 1/3</span>
+    <span>cause à découvrir</span>
+  </div>
+  <h3><a class="lien-carte" href="../enquetes/ca-marche-chez-nous.html">« Mais ça marche chez nous ! »</a></h3>
+  <p>La migration est terminée, tous les tests de l&#39;équipe passent, mais le support croule sous les appels. Qui a raison ?</p>
+  <div class="pied-carte">
+    <span>par Arthur M. · <time datetime="2026-11-30">30 novembre 2026</time></span>
+    <span>3 indices · environ 15 min</span>
+  </div>
+</article>
+<article class="carte cliquable enquete" data-difficulte="3" data-date="2026-11-26">
+  <div class="plaque">
+    <span class="difficulte">Difficulté 3/3</span>
+    <span>cause à découvrir</span>
+  </div>
+  <h3><a class="lien-carte" href="../enquetes/cluster-redemarre-3h17.html">Le cluster qui redémarrait à 3 h 17</a></h3>
+  <p>Chaque nuit, à 3 h 17 précises, les pods d&#39;un cluster Kubernetes redémarrent en cascade. Aucun déploiement, aucune alerte de charge. Pourquoi ?</p>
+  <div class="pied-carte">
+    <span>par Simon G. · <time datetime="2026-11-26">26 novembre 2026</time></span>
+    <span>4 indices · environ 20 min</span>
+  </div>
+</article>
+  </div>
+
+  <script>
+  (() => {
+    const champ = "difficulte";
+    const liste = document.getElementById("liste");
+    const cartes = [...liste.children];
+    const boutons = document.querySelectorAll(".filtre");
+    const tri = document.getElementById("tri");
+    const compte = document.getElementById("compte");
+    let filtre = "";
+    function appliquer() {
+      const cle = tri.value;
+      cartes.sort((a, b) => cle === "date"
+        ? b.dataset.date.localeCompare(a.dataset.date)
+        : cle === "severite" ? a.dataset.severite - b.dataset.severite
+        : b.dataset[cle] - a.dataset[cle]);
+      let n = 0;
+      for (const c of cartes) {
+        c.hidden = filtre !== "" && c.dataset[champ] !== filtre;
+        if (!c.hidden) n++;
+        liste.appendChild(c);
+      }
+      compte.textContent = n + (n > 1 ? " résultats" : " résultat");
+    }
+    boutons.forEach(b => b.addEventListener("click", () => {
+      boutons.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      filtre = b.dataset.valeur;
+      appliquer();
+    }));
+    tri.addEventListener("change", appliquer);
+    document.getElementById("outils").hidden = false;
+    appliquer();
+  })();
+  </script>
+</main>
+  </div>
+  <footer>
+    <div class="conteneur pied">
+      <p>Contenus CC BY-SA 4.0 · Code MIT · Musée reconstruit par GitHub Actions le 1 décembre 2026 · aucun back-office, aucun traceur</p>
+      <nav aria-label="Liens de pied de page">
+        <a href="../auteurs/index.html">Les guides</a>
+        <a href="../feed.xml">Flux Atom</a>
+        <a href="https://github.com/ArthurMages/Aurdinater">Code source</a>
+        <a href="https://github.com/ArthurMages/Aurdinater/issues/new?template=exposer-panne.yml">Exposer une panne sans Git</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

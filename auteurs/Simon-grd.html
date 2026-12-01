@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simon G. · Aurdinater</title>
+  <meta name="description" content="Le musée communautaire des pannes de prod : autopsies d&#39;incidents réels, anonymes et sans coupable, enquêtes à résoudre indice par indice et baromètre des causes racines.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17191c" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://arthurmages.github.io/Aurdinater/auteurs/Simon-grd.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aurdinater">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Simon G.">
+  <meta property="og:description" content="Le musée communautaire des pannes de prod : autopsies d&#39;incidents réels, anonymes et sans coupable, enquêtes à résoudre indice par indice et baromètre des causes racines.">
+  <meta property="og:url" content="https://arthurmages.github.io/Aurdinater/auteurs/Simon-grd.html">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Nouvelles pannes exposées" href="../feed.xml">
+  <link rel="stylesheet" href="../static/style.css?v=ad4a93a43f">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <a class="logo" href="../index.html" aria-label="Aurdinater, accueil">Aurdinater</a>
+      <nav aria-label="Navigation principale">
+        <a href="../autopsies/index.html">Autopsies</a>
+        <a href="../enquetes/index.html">Enquêtes</a>
+        <a href="../barometre.html">Baromètre</a>
+        <a class="cta" href="https://github.com/ArthurMages/Aurdinater/blob/main/CONTRIBUTING.md">Raconter<span class="long"> une panne</span></a>
+      </nav>
+    </div>
+  </header>
+  <div id="contenu" tabindex="-1">
+<main class="conteneur lecture large">
+  <p class="fil"><a href="../index.html">Accueil</a></p>
+  <h1>Simon G.</h1>
+<p class="intro">Étudiant en ingénierie DevOps à l&#39;EPSI, adepte de Kubernetes et de l&#39;intégration continue.</p>
+
+  <div class="liste" id="liste">
+<article class="carte cliquable" data-cause="dns" data-date="2026-11-29" data-severite="3" data-duree="35" data-temoins="1">
+  <div class="plaque">
+    <span class="sev sev3" title="SEV-3 · modérée">SEV-3</span>
+    <span class="cause">dns</span>
+    <span>35 min d'indisponibilité</span>
+  </div>
+  <h3><a class="lien-carte" href="../autopsies/resolv-conf-ecrase.html">Le resolv.conf réécrit au redémarrage, ou comment perdre le DNS interne</a></h3>
+  <p>Une correction manuelle de /etc/resolv.conf a tenu des mois, jusqu&#39;au redémarrage qui l&#39;a silencieusement effacée.</p>
+  <div class="pied-carte">
+    <span>par Simon G. · <time datetime="2026-11-29">29 novembre 2026</time></span>
+<span class="temoins">1 témoin</span>  </div>
+</article>
+<article class="carte cliquable enquete" data-difficulte="3" data-date="2026-11-26">
+  <div class="plaque">
+    <span class="difficulte">Difficulté 3/3</span>
+    <span>cause à découvrir</span>
+  </div>
+  <h3><a class="lien-carte" href="../enquetes/cluster-redemarre-3h17.html">Le cluster qui redémarrait à 3 h 17</a></h3>
+  <p>Chaque nuit, à 3 h 17 précises, les pods d&#39;un cluster Kubernetes redémarrent en cascade. Aucun déploiement, aucune alerte de charge. Pourquoi ?</p>
+  <div class="pied-carte">
+    <span>par Simon G. · <time datetime="2026-11-26">26 novembre 2026</time></span>
+    <span>4 indices · environ 20 min</span>
+  </div>
+</article>
+<article class="carte cliquable" data-cause="dns" data-date="2026-11-24" data-severite="2" data-duree="52" data-temoins="1">
+  <div class="plaque">
+    <span class="sev sev2" title="SEV-2 · majeure">SEV-2</span>
+    <span class="cause">dns</span>
+    <span>52 min d'indisponibilité</span>
+  </div>
+  <h3><a class="lien-carte" href="../autopsies/ttl-dns-migration.html">Le TTL de 86 400 secondes qui a transformé une migration en journée blanche</a></h3>
+  <p>Une migration d&#39;hébergement préparée au millimètre, sauf un détail : le TTL des enregistrements DNS, resté à 24 heures.</p>
+  <div class="pied-carte">
+    <span>par Simon G. · <time datetime="2026-11-24">24 novembre 2026</time></span>
+<span class="temoins">1 témoin</span>  </div>
+</article>
+  </div>
+
+</main>
+  </div>
+  <footer>
+    <div class="conteneur pied">
+      <p>Contenus CC BY-SA 4.0 · Code MIT · Musée reconstruit par GitHub Actions le 1 décembre 2026 · aucun back-office, aucun traceur</p>
+      <nav aria-label="Liens de pied de page">
+        <a href="../auteurs/index.html">Les guides</a>
+        <a href="../feed.xml">Flux Atom</a>
+        <a href="https://github.com/ArthurMages/Aurdinater">Code source</a>
+        <a href="https://github.com/ArthurMages/Aurdinater/issues/new?template=exposer-panne.yml">Exposer une panne sans Git</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

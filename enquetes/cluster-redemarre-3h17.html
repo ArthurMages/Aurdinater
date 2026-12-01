@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le cluster qui redémarrait à 3 h 17 · Aurdinater</title>
+  <meta name="description" content="Chaque nuit, à 3 h 17 précises, les pods d&#39;un cluster Kubernetes redémarrent en cascade. Aucun déploiement, aucune alerte de charge. Pourquoi ?">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17191c" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://arthurmages.github.io/Aurdinater/enquetes/cluster-redemarre-3h17.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aurdinater">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Le cluster qui redémarrait à 3 h 17">
+  <meta property="og:description" content="Chaque nuit, à 3 h 17 précises, les pods d&#39;un cluster Kubernetes redémarrent en cascade. Aucun déploiement, aucune alerte de charge. Pourquoi ?">
+  <meta property="og:url" content="https://arthurmages.github.io/Aurdinater/enquetes/cluster-redemarre-3h17.html">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Nouvelles pannes exposées" href="../feed.xml">
+  <link rel="stylesheet" href="../static/style.css?v=ad4a93a43f">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <a class="logo" href="../index.html" aria-label="Aurdinater, accueil">Aurdinater</a>
+      <nav aria-label="Navigation principale">
+        <a href="../autopsies/index.html">Autopsies</a>
+        <a href="../enquetes/index.html">Enquêtes</a>
+        <a href="../barometre.html">Baromètre</a>
+        <a class="cta" href="https://github.com/ArthurMages/Aurdinater/blob/main/CONTRIBUTING.md">Raconter<span class="long"> une panne</span></a>
+      </nav>
+    </div>
+  </header>
+  <div id="contenu" tabindex="-1">
+<main class="conteneur lecture">
+  <p class="fil"><a href="../enquetes/index.html">Enquêtes</a> / difficulté 3 sur 3</p>
+  <h1>Le cluster qui redémarrait à 3 h 17</h1>
+  <p class="intro">Chaque nuit, à 3 h 17 précises, les pods d&#39;un cluster Kubernetes redémarrent en cascade. Aucun déploiement, aucune alerte de charge. Pourquoi ?</p>
+  <p class="meta">Enquête proposée par <a href="../auteurs/Simon-grd.html">Simon G.</a> · <time datetime="2026-11-26">26 novembre 2026</time> · 4 indices</p>
+
+  <article class="texte enquete-texte"><section class="dossier"><h2>Le dossier</h2><p>Cluster Kubernetes de 12 nœuds, environ 300 pods. Depuis une semaine, les pods de tous les nœuds redémarrent chaque nuit entre 3 h 17 et 3 h 19. Aucun déploiement n'a lieu la nuit, la charge est minimale et les journaux applicatifs ne montrent rien d'anormal avant les arrêts.</p></section>
+<details class="indice"><summary>Indice 1 – Les événements Kubernetes</summary><pre><code class="language-text">$ kubectl get events -A --sort-by=.lastTimestamp | grep 03:17
+03:17:02  Warning  Evicted  pod/api-7f9c  The node was low on resource: ephemeral-storage
+03:17:04  Warning  Evicted  pod/web-2b1d  The node was low on resource: ephemeral-storage
+</code></pre></details>
+<details class="indice"><summary>Indice 2 – L&#39;espace disque d&#39;un nœud</summary><pre><code class="language-text">$ df -h /var        # à 15 h
+/dev/sda3   80G   41G   39G  52% /var
+$ df -h /var        # relevé de la supervision à 3 h 17
+/dev/sda3   80G   77G  3.0G  97% /var
+</code></pre></details>
+<details class="indice"><summary>Indice 3 – Les tâches planifiées du nœud</summary><pre><code class="language-text">$ cat /etc/cron.d/*
+17 3 * * *  root  /usr/local/bin/sauvegarde-etat.sh
+</code></pre></details>
+<details class="indice"><summary>Indice 4 – Le script lancé</summary><pre><code class="language-text">$ head -5 /usr/local/bin/sauvegarde-etat.sh
+#!/bin/sh
+tar czf /var/tmp/etat-$(date +%F).tar.gz /var/lib/kubelet /var/log
+</code></pre></details>
+<div class="hypothese"><label for="hypothese"><strong>Votre hypothèse ?</strong> Formulez-la avant d'ouvrir la solution. Pas de triche, la prod vous regarde.</label><textarea id="hypothese" rows="2" placeholder="Je pense que la cause est…"></textarea><small>Rien n'est envoyé ni enregistré : cette note reste dans votre navigateur le temps de la page.</small></div>
+<details class="solution"><summary>Révéler la solution</summary><p>Une tâche planifiée ajoutée la semaine précédente archive chaque nuit, à 3 h 17, l'état du kubelet et les journaux <strong>dans <code>/var/tmp</code>, sur la même partition que les données éphémères des pods</strong>. Pendant la compression, l'archive grossit jusqu'à remplir la partition à plus de 95 %. Le kubelet franchit alors son seuil d'éviction <code>ephemeral-storage</code> et expulse les pods, qui redémarrent ailleurs… où le même script tourne au même moment.</p>
+<p>La correction : écrire l'archive sur un stockage distant ou une autre partition, et supprimer les archives anciennes. La leçon : toute tâche qui écrit sur un nœud Kubernetes partage le disque avec les pods.</p></details></article>
+
+  <p class="edition"><a href="https://github.com/ArthurMages/Aurdinater/edit/main/content/enquetes/cluster-redemarre-3h17.md">Proposer un indice ou une correction</a></p>
+</main>
+  </div>
+  <footer>
+    <div class="conteneur pied">
+      <p>Contenus CC BY-SA 4.0 · Code MIT · Musée reconstruit par GitHub Actions le 1 décembre 2026 · aucun back-office, aucun traceur</p>
+      <nav aria-label="Liens de pied de page">
+        <a href="../auteurs/index.html">Les guides</a>
+        <a href="../feed.xml">Flux Atom</a>
+        <a href="https://github.com/ArthurMages/Aurdinater">Code source</a>
+        <a href="https://github.com/ArthurMages/Aurdinater/issues/new?template=exposer-panne.yml">Exposer une panne sans Git</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

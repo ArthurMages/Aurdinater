@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le TTL de 86 400 secondes qui a transformé une migration en journée blanche · Aurdinater</title>
+  <meta name="description" content="Une migration d&#39;hébergement préparée au millimètre, sauf un détail : le TTL des enregistrements DNS, resté à 24 heures.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17191c" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://arthurmages.github.io/Aurdinater/autopsies/ttl-dns-migration.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aurdinater">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Le TTL de 86 400 secondes qui a transformé une migration en journée blanche">
+  <meta property="og:description" content="Une migration d&#39;hébergement préparée au millimètre, sauf un détail : le TTL des enregistrements DNS, resté à 24 heures.">
+  <meta property="og:url" content="https://arthurmages.github.io/Aurdinater/autopsies/ttl-dns-migration.html">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Nouvelles pannes exposées" href="../feed.xml">
+  <link rel="stylesheet" href="../static/style.css?v=ad4a93a43f">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <a class="logo" href="../index.html" aria-label="Aurdinater, accueil">Aurdinater</a>
+      <nav aria-label="Navigation principale">
+        <a href="../autopsies/index.html">Autopsies</a>
+        <a href="../enquetes/index.html">Enquêtes</a>
+        <a href="../barometre.html">Baromètre</a>
+        <a class="cta" href="https://github.com/ArthurMages/Aurdinater/blob/main/CONTRIBUTING.md">Raconter<span class="long"> une panne</span></a>
+      </nav>
+    </div>
+  </header>
+  <div id="contenu" tabindex="-1">
+<main class="conteneur lecture">
+  <p class="fil"><a href="../autopsies/index.html">Autopsies</a> / <a href="../causes/dns.html">DNS</a></p>
+  <div class="plaque">
+    <span class="sev sev2">SEV-2 · majeure</span>
+    <a class="cause" href="../causes/dns.html">dns</a>
+    <span>52 min d'indisponibilité</span>
+  </div>
+  <h1>Le TTL de 86 400 secondes qui a transformé une migration en journée blanche</h1>
+  <p class="intro">Une migration d&#39;hébergement préparée au millimètre, sauf un détail : le TTL des enregistrements DNS, resté à 24 heures.</p>
+  <p class="meta">par <a href="../auteurs/Simon-grd.html">Simon G.</a> · <time datetime="2026-11-24">24 novembre 2026</time> · 2 min de lecture
+<span class="tag">#dns</span><span class="tag">#migration</span><span class="tag">#ttl</span><span class="tag">#cache</span></p>
+
+  <p class="carte encart-enquete">Cette panne existe aussi en enquête : <a href="../enquetes/ca-marche-chez-nous.html">« Mais ça marche chez nous ! »</a>. Testez-vous avant de lire la suite !</p>
+
+  <article class="texte"><h2 id="contexte">Contexte</h2>
+<p>Une application web migrée d'un hébergeur vers un autre. Le plan prévoyait de copier les données, de basculer l'enregistrement DNS <code>A</code> vers la nouvelle adresse, puis d'éteindre l'ancien serveur une heure après. Tout avait été répété en préproduction, où les enregistrements DNS avaient un TTL de 300 secondes.</p>
+<h2 id="chronologie">Chronologie</h2>
+<ul>
+<li><strong>09:00</strong> – bascule de l'enregistrement <code>A</code> de <code>app.example.org</code> vers <code>203.0.113.40</code>.</li>
+<li><strong>09:05</strong> – les tests depuis le poste de l'équipe montrent le nouveau serveur : la migration semble réussie.</li>
+<li><strong>10:00</strong> – extinction de l'ancien serveur, comme prévu.</li>
+<li><strong>10:04</strong> – le support signale que de nombreux clients obtiennent une erreur de connexion.</li>
+<li><strong>10:20</strong> – <code>dig</code> depuis plusieurs résolveurs publics renvoie encore l'<strong>ancienne</strong> adresse, avec un TTL restant de plusieurs heures.</li>
+<li><strong>10:35</strong> – décision de rallumer l'ancien serveur en mode proxy vers le nouveau.</li>
+<li><strong>10:56</strong> – service rétabli pour tous les clients.</li>
+</ul>
+<h2 id="impact">Impact</h2>
+<p>Environ un tiers des utilisateurs sans accès pendant 52 minutes. Aucune perte de données, mais l'ancien serveur a dû rester allumé une journée de plus.</p>
+<h2 id="cause-racine">Cause racine</h2>
+<p>En production, l'enregistrement avait un TTL de <strong>86 400 secondes</strong> (24 heures), contre 300 en préproduction. Les résolveurs qui avaient interrogé le nom juste avant la bascule ont gardé l'ancienne adresse en cache jusqu'à 24 heures. Le poste de l'équipe utilisait un résolveur dont le cache venait d'être vidé, ce qui a donné une fausse impression de succès.</p>
+<pre><code class="language-bash">dig +noall +answer app.example.org @192.0.2.53
+app.example.org.  71832  IN  A  198.51.100.20
+</code></pre>
+<h2 id="ce-qui-nous-a-sauves">Ce qui nous a sauvés</h2>
+<p>L'ancien serveur avait été éteint, pas supprimé. Le rallumer en proxy a pris quinze minutes.</p>
+<h2 id="actions-correctives">Actions correctives</h2>
+<ol>
+<li>Ajouter à la procédure de migration : abaisser le TTL à 300 secondes au moins 48 heures avant la bascule.</li>
+<li>Vérifier la propagation depuis plusieurs résolveurs publics, pas seulement depuis le réseau de l'équipe.</li>
+<li>Ne jamais éteindre l'ancienne cible avant l'expiration de l'ancien TTL.</li>
+</ol></article>
+
+  <section class="carte temoignages" aria-labelledby="titre-temoins">
+    <h2 id="titre-temoins">1 témoin a vécu ça</h2>
+    <p><a href="https://github.com/ArthurMages">@ArthurMages</a></p>
+    <p><a class="bouton" href="https://github.com/ArthurMages/Aurdinater/edit/main/content/autopsies/2026-11-24-ttl-dns-migration.md">J'ai vécu ça</a>
+      <small>Ajoutez votre identifiant GitHub à la liste <code>temoins</code> : une pull request d'une ligne.</small></p>
+  </section>
+
+  <section class="similaires" aria-labelledby="titre-similaires">
+    <h2 id="titre-similaires">Dans la même salle</h2>
+<article class="carte cliquable" data-cause="dns" data-date="2026-11-29" data-severite="3" data-duree="35" data-temoins="1">
+  <div class="plaque">
+    <span class="sev sev3" title="SEV-3 · modérée">SEV-3</span>
+    <span class="cause">dns</span>
+    <span>35 min d'indisponibilité</span>
+  </div>
+  <h3><a class="lien-carte" href="../autopsies/resolv-conf-ecrase.html">Le resolv.conf réécrit au redémarrage, ou comment perdre le DNS interne</a></h3>
+  <p>Une correction manuelle de /etc/resolv.conf a tenu des mois, jusqu&#39;au redémarrage qui l&#39;a silencieusement effacée.</p>
+  <div class="pied-carte">
+    <span>par Simon G. · <time datetime="2026-11-29">29 novembre 2026</time></span>
+<span class="temoins">1 témoin</span>  </div>
+</article>
+<article class="carte cliquable" data-cause="stockage" data-date="2026-11-27" data-severite="3" data-duree="18" data-temoins="0">
+  <div class="plaque">
+    <span class="sev sev3" title="SEV-3 · modérée">SEV-3</span>
+    <span class="cause">stockage</span>
+    <span>18 min d'indisponibilité</span>
+  </div>
+  <h3><a class="lien-carte" href="../autopsies/inodes-epuises.html">Inodes épuisés : le disque était « vide » à 40 %</a></h3>
+  <p>« No space left on device » alors que df affiche 60 % d&#39;espace libre : des millions de fichiers de session minuscules avaient consommé tous les inodes.</p>
+  <div class="pied-carte">
+    <span>par Arthur M. · <time datetime="2026-11-27">27 novembre 2026</time></span>
+<span>pas encore de témoin</span>  </div>
+</article>
+<article class="carte cliquable" data-cause="certificat" data-date="2026-11-20" data-severite="1" data-duree="252" data-temoins="1">
+  <div class="plaque">
+    <span class="sev sev1" title="SEV-1 · critique">SEV-1</span>
+    <span class="cause">certificat</span>
+    <span>4 h 12 d'indisponibilité</span>
+  </div>
+  <h3><a class="lien-carte" href="../autopsies/certificat-racine-expire.html">Le 31 décembre à 23 h 58, le certificat de la CA interne a expiré</a></h3>
+  <p>Une autorité de certification interne oubliée, des dizaines de microservices en mTLS et un réveillon passé en salle de crise.</p>
+  <div class="pied-carte">
+    <span>par Arthur M. · <time datetime="2026-11-20">20 novembre 2026</time></span>
+<span class="temoins">1 témoin</span>  </div>
+</article>
+  </section>
+
+  <p class="edition"><a href="https://github.com/ArthurMages/Aurdinater/edit/main/content/autopsies/2026-11-24-ttl-dns-migration.md">Proposer une modification de cette autopsie</a></p>
+</main>
+  </div>
+  <footer>
+    <div class="conteneur pied">
+      <p>Contenus CC BY-SA 4.0 · Code MIT · Musée reconstruit par GitHub Actions le 1 décembre 2026 · aucun back-office, aucun traceur</p>
+      <nav aria-label="Liens de pied de page">
+        <a href="../auteurs/index.html">Les guides</a>
+        <a href="../feed.xml">Flux Atom</a>
+        <a href="https://github.com/ArthurMages/Aurdinater">Code source</a>
+        <a href="https://github.com/ArthurMages/Aurdinater/issues/new?template=exposer-panne.yml">Exposer une panne sans Git</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

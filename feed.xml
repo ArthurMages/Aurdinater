@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="fr">
+  <title>Aurdinater : nouvelles pannes exposées</title>
+  <subtitle>Toutes les prods tombent. Ici, on raconte comment.</subtitle>
+  <link href="https://arthurmages.github.io/Aurdinater/feed.xml" rel="self"/>
+  <link href="https://arthurmages.github.io/Aurdinater/"/>
+  <id>https://arthurmages.github.io/Aurdinater/</id>
+  <updated>2026-12-01T00:00:00Z</updated>
+  <entry>
+    <title>Enquête : Le serveur qui ne trouvait plus personne</title>
+    <link href="https://arthurmages.github.io/Aurdinater/enquetes/le-serveur-qui-ne-trouvait-plus-personne.html"/>
+    <id>https://arthurmages.github.io/Aurdinater/enquetes/le-serveur-qui-ne-trouvait-plus-personne.html</id>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <author><name>Arthur M.</name></author>
+    <summary>Après un redémarrage, un serveur résout les noms publics mais plus aucun nom interne. Le réseau répond, le serveur DNS aussi. Que s'est-il passé ?</summary>
+  </entry>
+  <entry>
+    <title>Enquête : « Mais ça marche chez nous ! »</title>
+    <link href="https://arthurmages.github.io/Aurdinater/enquetes/ca-marche-chez-nous.html"/>
+    <id>https://arthurmages.github.io/Aurdinater/enquetes/ca-marche-chez-nous.html</id>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <author><name>Arthur M.</name></author>
+    <summary>La migration est terminée, tous les tests de l'équipe passent, mais le support croule sous les appels. Qui a raison ?</summary>
+  </entry>
+  <entry>
+    <title>Le resolv.conf réécrit au redémarrage, ou comment perdre le DNS interne</title>
+    <link href="https://arthurmages.github.io/Aurdinater/autopsies/resolv-conf-ecrase.html"/>
+    <id>https://arthurmages.github.io/Aurdinater/autopsies/resolv-conf-ecrase.html</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <author><name>Simon G.</name></author>
+    <summary>[SEV-3 · dns] Une correction manuelle de /etc/resolv.conf a tenu des mois, jusqu'au redémarrage qui l'a silencieusement effacée.</summary>
+  </entry>
+  <entry>
+    <title>Inodes épuisés : le disque était « vide » à 40 %</title>
+    <link href="https://arthurmages.github.io/Aurdinater/autopsies/inodes-epuises.html"/>
+    <id>https://arthurmages.github.io/Aurdinater/autopsies/inodes-epuises.html</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <author><name>Arthur M.</name></author>
+    <summary>[SEV-3 · stockage] « No space left on device » alors que df affiche 60 % d'espace libre : des millions de fichiers de session minuscules avaient consommé tous les inodes.</summary>
+  </entry>
+  <entry>
+    <title>Enquête : Le cluster qui redémarrait à 3 h 17</title>
+    <link href="https://arthurmages.github.io/Aurdinater/enquetes/cluster-redemarre-3h17.html"/>
+    <id>https://arthurmages.github.io/Aurdinater/enquetes/cluster-redemarre-3h17.html</id>
+    <updated>2026-11-26T00:00:00Z</updated>
+    <author><name>Simon G.</name></author>
+    <summary>Chaque nuit, à 3 h 17 précises, les pods d'un cluster Kubernetes redémarrent en cascade. Aucun déploiement, aucune alerte de charge. Pourquoi ?</summary>
+  </entry>
+  <entry>
+    <title>Le TTL de 86 400 secondes qui a transformé une migration en journée blanche</title>
+    <link href="https://arthurmages.github.io/Aurdinater/autopsies/ttl-dns-migration.html"/>
+    <id>https://arthurmages.github.io/Aurdinater/autopsies/ttl-dns-migration.html</id>
+    <updated>2026-11-24T00:00:00Z</updated>
+    <author><name>Simon G.</name></author>
+    <summary>[SEV-2 · dns] Une migration d'hébergement préparée au millimètre, sauf un détail : le TTL des enregistrements DNS, resté à 24 heures.</summary>
+  </entry>
+  <entry>
+    <title>Le 31 décembre à 23 h 58, le certificat de la CA interne a expiré</title>
+    <link href="https://arthurmages.github.io/Aurdinater/autopsies/certificat-racine-expire.html"/>
+    <id>https://arthurmages.github.io/Aurdinater/autopsies/certificat-racine-expire.html</id>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <author><name>Arthur M.</name></author>
+    <summary>[SEV-1 · certificat] Une autorité de certification interne oubliée, des dizaines de microservices en mTLS et un réveillon passé en salle de crise.</summary>
+  </entry>
+</feed>
