@@ -8,85 +8,100 @@
 </head>
 <body>
   <header class="entete">
-    <a class="logo" href="#"><span class="voyant"></span>aurdinater</a>
-    <nav>
-      <a href="#">Autopsies</a>
-      <a href="#">Enquêtes</a>
-      <a href="#">Baromètre</a>
-      <a href="#" class="cta">Raconter une panne</a>
-    </nav>
+    <div class="conteneur entete-interne">
+      <a class="logo" href="index.html">Aurdinater</a>
+      <nav aria-label="Navigation principale">
+        <a href="#">Autopsies</a>
+        <a href="enquete.html">Enquêtes</a>
+        <a href="#">Baromètre</a>
+        <a href="#" class="cta">Raconter<span class="long"> une panne</span></a>
+      </nav>
+    </div>
   </header>
 
-  <section class="hero">
-    <p class="surtitre">MUSÉE DES PANNES DE PROD · ENTRÉE LIBRE</p>
-    <h1>Toutes les prods tombent.<br><em>Ici, on raconte comment.</em></h1>
-    <p class="intro">Des autopsies d'incidents réels, anonymes et sans coupable. Des enquêtes à résoudre indice par indice. Et la preuve statistique que c'était encore le DNS.</p>
-    <div class="compteurs">
-      <div><strong>128</strong><span>autopsies</span></div>
-      <div><strong>1 342 h</strong><span>d'indisponibilité racontées</span></div>
-      <div><strong>37</strong><span>enquêtes</span></div>
-      <div><strong>2 904</strong><span>« j'ai vécu ça »</span></div>
+  <section class="conteneur hero">
+    <div>
+      <h1>Toutes les prods tombent. Ici, on raconte comment.</h1>
+      <p class="intro">Des autopsies d'incidents réels, anonymes et sans coupable. Des enquêtes à résoudre indice par indice. Et la preuve statistique que c'était encore le DNS.</p>
+      <dl class="compteurs">
+        <div><dt>autopsies</dt><dd>128</dd></div>
+        <div><dt>d'indisponibilité racontées</dt><dd>1 342 h</dd></div>
+        <div><dt>enquêtes</dt><dd>37</dd></div>
+        <div><dt>« j'ai vécu ça »</dt><dd>2 904</dd></div>
+      </dl>
     </div>
+    <nav class="journal" aria-labelledby="titre-journal">
+      <h2 id="titre-journal">Dernières entrées</h2>
+      <ol>
+        <li><span class="niveau n1">SEV-1</span><a href="#">Le 31 décembre à 23 h 58, le certificat racine a expiré</a></li>
+        <li><span class="niveau">Enquête</span><a href="enquete.html">Le cluster qui redémarrait à 3 h 17</a></li>
+        <li><span class="niveau n2">SEV-2</span><a href="#">Le TTL de 86 400 secondes qui a transformé une migration en journée blanche</a></li>
+        <li><span class="niveau n3">SEV-3</span><a href="#">Inodes épuisés : le disque était « vide » à 40 %</a></li>
+        <li><span class="niveau">Enquête</span><a href="#">« Mais ça marche sur ma machine »</a></li>
+      </ol>
+    </nav>
   </section>
 
-  <main class="grille">
+  <main class="conteneur grille">
     <section>
-      <h2>🩻 Panne de la semaine</h2>
-      <article class="vitrine">
+      <h2>Panne de la semaine</h2>
+      <article class="vitrine cliquable">
         <div class="plaque">
-          <span class="sev sev1">SEV-1</span>
+          <span class="sev sev1">SEV-1 · critique</span>
           <span class="cause">certificat</span>
-          <span>⏱ 4 h 12 d'indisponibilité</span>
+          <span>4 h 12 d'indisponibilité</span>
         </div>
-        <h3>Le 31 décembre à 23 h 58, le certificat racine a expiré</h3>
+        <h3><a class="lien-carte" href="#">Le 31 décembre à 23 h 58, le certificat racine a expiré</a></h3>
         <p>Une PKI interne oubliée, 340 microservices en mTLS et un réveillon passé en salle de crise. Chronologie minute par minute et ce que nous avons automatisé depuis.</p>
-        <ol class="frise">
-          <li><b>23:58</b> premières erreurs <code>x509: certificate has expired</code></li>
-          <li><b>00:07</b> astreinte réveillée, suspicion réseau</li>
-          <li><b>01:30</b> cause identifiée : CA intermédiaire</li>
-          <li><b>04:10</b> retour à la normale</li>
-        </ol>
+        <div class="texte">
+          <ul id="frise">
+            <li><strong>23:58</strong> premières erreurs <code>x509: certificate has expired</code></li>
+            <li><strong>00:07</strong> astreinte réveillée, suspicion réseau</li>
+            <li><strong>01:30</strong> cause identifiée : CA intermédiaire</li>
+            <li><strong>04:10</strong> retour à la normale</li>
+          </ul>
+        </div>
         <div class="pied-carte">
           <span>par Karim B. · 2 janvier 2027</span>
-          <span class="temoins">🙋 47 témoins ont vécu ça</span>
+          <span class="temoins">47 témoins ont vécu ça</span>
         </div>
       </article>
 
       <h2>Dernières autopsies</h2>
-      <article class="carte">
-        <div class="plaque"><span class="sev sev2">SEV-2</span><span class="cause">dns</span><span>⏱ 52 min</span></div>
-        <h3>Le TTL de 86 400 secondes qui a transformé une migration en journée blanche</h3>
-        <span class="temoins">🙋 31 témoins</span>
+      <article class="carte cliquable">
+        <div class="plaque"><span class="sev sev2">SEV-2</span><span class="cause">dns</span><span>52 min d'indisponibilité</span></div>
+        <h3><a class="lien-carte" href="#">Le TTL de 86 400 secondes qui a transformé une migration en journée blanche</a></h3>
+        <div class="pied-carte"><span>par Jeanne D. · 28 décembre 2026</span><span class="temoins">31 témoins</span></div>
       </article>
-      <article class="carte">
-        <div class="plaque"><span class="sev sev3">SEV-3</span><span class="cause">stockage</span><span>⏱ 18 min</span></div>
-        <h3>Inodes épuisés : le disque était « vide » à 40 %</h3>
-        <span class="temoins">🙋 12 témoins</span>
+      <article class="carte cliquable">
+        <div class="plaque"><span class="sev sev3">SEV-3</span><span class="cause">stockage</span><span>18 min d'indisponibilité</span></div>
+        <h3><a class="lien-carte" href="#">Inodes épuisés : le disque était « vide » à 40 %</a></h3>
+        <div class="pied-carte"><span>par Léa M. · 20 décembre 2026</span><span class="temoins">12 témoins</span></div>
       </article>
     </section>
 
     <aside>
-      <h2>📊 Baromètre des causes</h2>
+      <h2>Baromètre des causes</h2>
       <div class="carte barometre">
-        <div class="barre"><span>dns</span><i style="--v:92%"></i><b>34</b></div>
-        <div class="barre"><span>configuration</span><i style="--v:70%"></i><b>26</b></div>
-        <div class="barre"><span>certificat</span><i style="--v:51%"></i><b>19</b></div>
-        <div class="barre"><span>déploiement</span><i style="--v:43%"></i><b>16</b></div>
-        <div class="barre"><span>stockage</span><i style="--v:30%"></i><b>11</b></div>
+        <a class="barre" href="#"><span>dns</span><i style="--v:92%"></i><b>34</b></a>
+        <a class="barre" href="#"><span>configuration</span><i style="--v:70%"></i><b>26</b></a>
+        <a class="barre" href="#"><span>certificat</span><i style="--v:51%"></i><b>19</b></a>
+        <a class="barre" href="#"><span>déploiement</span><i style="--v:43%"></i><b>16</b></a>
+        <a class="barre" href="#"><span>stockage</span><i style="--v:30%"></i><b>11</b></a>
         <p class="verdict">Verdict : <strong>c'est (encore) le DNS.</strong></p>
       </div>
 
-      <h2>🕵️ Enquêtes ouvertes</h2>
-      <div class="carte enquete">
-        <span class="difficulte">🔍🔍🔍</span>
-        <h3>Le cluster qui redémarrait à 3 h 17</h3>
+      <h2>Enquêtes ouvertes</h2>
+      <article class="carte cliquable">
+        <div class="plaque"><span class="difficulte">Difficulté 3/3</span><span>cause à découvrir</span></div>
+        <h3><a class="lien-carte" href="enquete.html">Le cluster qui redémarrait à 3 h 17</a></h3>
         <p>4 indices · environ 20 min</p>
-      </div>
-      <div class="carte enquete">
-        <span class="difficulte">🔍</span>
-        <h3>« Mais ça marche sur ma machine »</h3>
+      </article>
+      <article class="carte cliquable">
+        <div class="plaque"><span class="difficulte">Difficulté 1/3</span><span>cause à découvrir</span></div>
+        <h3><a class="lien-carte" href="#">« Mais ça marche sur ma machine »</a></h3>
         <p>3 indices · environ 10 min</p>
-      </div>
+      </article>
 
       <div class="carte contribuer">
         <h3>Vous aussi, vous avez cassé la prod ?</h3>
@@ -96,8 +111,10 @@
   </main>
 
   <footer>
-    <span>Contenus CC BY-SA 4.0 · Code MIT · Musée reconstruit par GitHub Actions à chaque fusion · aucun back-office</span>
-    <span>Raconter une panne sur GitHub →</span>
+    <div class="conteneur pied">
+      <p>Contenus CC BY-SA 4.0 · Code MIT · Musée reconstruit par GitHub Actions à chaque fusion · aucun back-office</p>
+      <nav aria-label="Liens de pied de page"><a href="#">Raconter une panne sur GitHub</a></nav>
+    </div>
   </footer>
 </body>
 </html>

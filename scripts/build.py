@@ -83,7 +83,7 @@ def rendre_enquete(corps: str) -> Markup:
                         "Formulez-la avant d'ouvrir la solution. Pas de triche, la prod vous regarde.</label>"
                         '<textarea id="hypothese" rows="2" placeholder="Je pense que la cause est…"></textarea>'
                         "<small>Rien n'est envoyé ni enregistré : cette note reste dans votre navigateur le temps de la page.</small></div>")
-            html.append(f'<details class="solution"><summary>🔓 Révéler la solution</summary>{contenu}</details>')
+            html.append(f'<details class="solution"><summary>Révéler la solution</summary>{contenu}</details>')
         else:
             html.append(f'<section class="dossier"><h2>{escape(titre)}</h2>{contenu}</section>')
     return Markup("\n".join(html))
@@ -151,7 +151,7 @@ def filtres_liste(contenus: list, mode: str, causes: dict) -> list[tuple[str, st
         compte = Counter(c.cause for c in contenus)
         return [(cle, causes.get(cle, cle), n) for cle, n in sorted(compte.items(), key=lambda x: (-x[1], x[0]))]
     compte = Counter(c.difficulte for c in contenus)
-    return [(str(d), "🔍" * d, compte[d]) for d in sorted(compte)]
+    return [(str(d), f"Difficulté {d}", compte[d]) for d in sorted(compte)]
 
 
 def flux_atom(contenus: list, auteurs: dict, config: dict) -> str:
@@ -237,10 +237,10 @@ def construire(contenu_dir: Path, sortie: Path, racine: Path = RACINE) -> dict:
          autopsies=autopsies[1:6], enquetes=enquetes[:4], barometre=classement[:6], journal=contenus[:6])
 
     # Salles du musée, avec filtres et tri côté client (amélioration progressive)
-    page("autopsies/index.html", "liste.html", titre="🩻 Autopsies",
+    page("autopsies/index.html", "liste.html", titre="Autopsies",
          sous_titre="Des pannes réelles, racontées sans coupable.", contenus=autopsies,
          mode="autopsies", filtres=filtres_liste(autopsies, "autopsies", config["causes"]))
-    page("enquetes/index.html", "liste.html", titre="🕵️ Enquêtes",
+    page("enquetes/index.html", "liste.html", titre="Enquêtes",
          sous_titre="Trouvez la cause avant d'ouvrir la solution.", contenus=enquetes,
          mode="enquetes", filtres=filtres_liste(enquetes, "enquetes", config["causes"]))
     page("barometre.html", "barometre.html", barometre=classement)

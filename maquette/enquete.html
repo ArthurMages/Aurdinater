@@ -8,22 +8,24 @@
 </head>
 <body>
   <header class="entete">
-    <a class="logo" href="index.html"><span class="voyant"></span>aurdinater</a>
-    <nav>
-      <a href="#">Autopsies</a>
-      <a href="#">Enquêtes</a>
-      <a href="#">Baromètre</a>
-      <a href="#" class="cta">Raconter une panne</a>
-    </nav>
+    <div class="conteneur entete-interne">
+      <a class="logo" href="index.html">Aurdinater</a>
+      <nav aria-label="Navigation principale">
+        <a href="#">Autopsies</a>
+        <a href="enquete.html" aria-current="page">Enquêtes</a>
+        <a href="#">Baromètre</a>
+        <a href="#" class="cta">Raconter<span class="long"> une panne</span></a>
+      </nav>
+    </div>
   </header>
 
-  <main class="lecture">
-    <p class="fil">Enquêtes / difficulté 🔍🔍🔍</p>
+  <main class="conteneur lecture">
+    <p class="fil">Enquêtes / difficulté 3 sur 3</p>
     <h1>Le cluster qui redémarrait à 3 h 17</h1>
     <p class="intro">Chaque nuit, à 3 h 17 précises, les pods d'un cluster Kubernetes redémarrent en cascade. Aucun déploiement, aucune alerte de charge. À vous de trouver pourquoi.</p>
 
     <section class="dossier">
-      <h2>📁 Le dossier</h2>
+      <h2>Le dossier</h2>
       <p>Cluster de 12 nœuds, 340 pods. Les redémarrages touchent tous les nœuds, toujours entre 3 h 17 et 3 h 19. Les journaux applicatifs ne montrent rien d'anormal avant l'arrêt.</p>
     </section>
 
@@ -44,16 +46,17 @@
     </details>
 
     <div class="hypothese">
-      <strong>Votre hypothèse ?</strong> Notez-la avant d'ouvrir la solution. Pas de triche, la prod vous regarde.
+      <label for="hypothese"><strong>Votre hypothèse ?</strong> Notez-la avant d'ouvrir la solution. Pas de triche, la prod vous regarde.</label>
+      <textarea id="hypothese" rows="2" placeholder="Je pense que la cause est…"></textarea>
     </div>
 
     <details class="solution">
-      <summary>🔓 Révéler la solution</summary>
+      <summary>Révéler la solution</summary>
     </details>
 
     <div class="pied-carte">
       <span>Enquête proposée par Léa M. · tirée de l'autopsie « Évictions nocturnes en série »</span>
-      <span>✎ Proposer un indice supplémentaire</span>
+      <a href="#">Proposer un indice supplémentaire</a>
     </div>
   </main>
 </body>
