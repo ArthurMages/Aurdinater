@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titre %}{{ c.titre }}{% endblock %}
+{% block description %}{{ c.meta.summary }}{% endblock %}
+{% block contenu %}
+<main class="lecture">
+  <p class="fil"><a href="{{ racine }}autopsies/index.html">Autopsies</a> / <a href="{{ racine }}causes/{{ c.cause }}.html">{{ site.causes[c.cause] }}</a></p>
+  <div class="plaque">
+    <span class="sev sev{{ c.severite }}">{{ site.severites[c.severite] }}</span>
+    <a class="cause" href="{{ racine }}causes/{{ c.cause }}.html">{{ c.cause }}</a>
+    <span>⏱ {{ c.duree | duree }} d'indisponibilité</span>
+  </div>
+  <h1>{{ c.titre }}</h1>
+  <p class="intro">{{ c.meta.summary }}</p>
+  <p class="meta">par <a href="{{ racine }}{{ auteur.url }}">{{ auteur.nom }}</a> · {{ c.date | date_fr }} · {{ c | lecture }} min de lecture
+    {% for t in c.tags %}<span class="tag">#{{ t }}</span>{% endfor %}</p>
+
+  {% for e in c.enquetes %}
+  <a class="carte encart-enquete" href="{{ racine }}{{ e.url }}">🕵️ Cette panne existe aussi en enquête : <strong>{{ e.titre }}</strong>. Testez-vous avant de lire la suite !</a>
+  {% endfor %}
+
+  <article class="texte">{{ html }}</article>
+
+  <section class="carte temoignages">
+    <h2>🙋 {{ c.temoins | length | temoins }}</h2>
+    {% if c.temoins %}
+    <p>{% for t in c.temoins %}<a href="https://github.com/{{ t }}">@{{ t }}</a>{{ ', ' if not loop.last }}{% endfor %}</p>
+    {% else %}
+    <p>Vous aussi, vous avez subi cette panne ? Soyez le premier ou la première à le dire.</p>
+    {% endif %}
+    <p><a class="bouton" href="https://github.com/{{ site.repo }}/edit/{{ site.branch }}/{{ source }}">🙋 J'ai vécu ça</a>
+      <small>Ajoutez votre identifiant GitHub à la liste <code>temoins</code> : une pull request d'une ligne.</small></p>
+  </section>
+  <p class="edition"><a href="https://github.com/{{ site.repo }}/edit/{{ site.branch }}/{{ source }}">✎ Proposer une modification de cette autopsie</a></p>
+</main>
+{% endblock %}

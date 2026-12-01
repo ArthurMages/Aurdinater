@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titre %}{{ c.titre }}{% endblock %}
+{% block description %}{{ c.meta.summary }}{% endblock %}
+{% block contenu %}
+<main class="lecture">
+  <p class="fil"><a href="{{ racine }}enquetes/index.html">Enquêtes</a> / difficulté {{ '🔍' * c.difficulte }}</p>
+  <h1>{{ c.titre }}</h1>
+  <p class="intro">{{ c.meta.summary }}</p>
+  <p class="meta">Enquête proposée par <a href="{{ racine }}{{ auteur.url }}">{{ auteur.nom }}</a> · {{ c.date | date_fr }} · {{ c.indices }} indice{{ 's' if c.indices > 1 }}</p>
+
+  <article class="texte enquete-texte">{{ html }}</article>
+
+  {% if c.source_contenu %}
+  <details class="apres-solution">
+    <summary>📖 Lire l'autopsie d'origine (contient la solution)</summary>
+    <p><a href="{{ racine }}{{ c.source_contenu.url }}">{{ c.source_contenu.titre }}</a>, racontée par {{ auteurs[c.source_contenu.meta.author].nom }}.</p>
+  </details>
+  {% endif %}
+  <p class="edition"><a href="https://github.com/{{ site.repo }}/edit/{{ site.branch }}/{{ source }}">✎ Proposer un indice ou une correction</a></p>
+</main>
+{% endblock %}

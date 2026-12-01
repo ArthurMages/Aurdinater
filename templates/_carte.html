@@ -1,11 +1,28 @@
-<article class="carte" data-categorie="{{ c.meta.category }}" data-recherche="{{ (c.titre ~ ' ' ~ c.meta.summary ~ ' ' ~ c.tags | join(' ')) | lower }}">
-  <div class="meta">
-    <span class="badge {{ c.type }}">{{ 'Fiche réflexe' if c.type == 'fiche' else 'Article' }}</span>
-    par <a href="{{ racine }}{{ auteurs[c.meta.author].url }}">{{ auteurs[c.meta.author].nom }}</a>
-    · {{ c.date | date_fr }} · {{ c | lecture }} min
+{% if c.type == "autopsie" %}
+<article class="carte">
+  <div class="plaque">
+    <span class="sev sev{{ c.severite }}">SEV-{{ c.severite }}</span>
+    <a class="cause" href="{{ racine }}causes/{{ c.cause }}.html">{{ c.cause }}</a>
+    <span>⏱ {{ c.duree | duree }}</span>
   </div>
   <h3><a href="{{ racine }}{{ c.url }}">{{ c.titre }}</a></h3>
   <p>{{ c.meta.summary }}</p>
-  <a class="categorie" href="{{ racine }}categories/{{ c.meta.category }}.html">{{ site.categories[c.meta.category] }}</a>
-  {% for t in c.tags %}<span class="tag">#{{ t }}</span>{% endfor %}
+  <div class="pied-carte">
+    <span>par {{ auteurs[c.meta.author].nom }} · {{ c.date | date_fr }}</span>
+    <span class="temoins">🙋 {{ c.temoins | length }} témoin{{ 's' if c.temoins | length > 1 }}</span>
+  </div>
 </article>
+{% else %}
+<article class="carte enquete">
+  <div class="plaque">
+    <span class="difficulte" title="Difficulté {{ c.difficulte }}/3">{{ '🔍' * c.difficulte }}</span>
+    <span class="cause">cause : ???</span>
+  </div>
+  <h3><a href="{{ racine }}{{ c.url }}">{{ c.titre }}</a></h3>
+  <p>{{ c.meta.summary }}</p>
+  <div class="pied-carte">
+    <span>par {{ auteurs[c.meta.author].nom }} · {{ c.date | date_fr }}</span>
+    <span>{{ c.indices }} indice{{ 's' if c.indices > 1 }} · environ {{ c.indices * 5 }} min</span>
+  </div>
+</article>
+{% endif %}

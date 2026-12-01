@@ -2,8 +2,8 @@
 {% block titre %}Page introuvable{% endblock %}
 {% block contenu %}
 <main class="lecture">
-  <div class="prompt">$ cat page.html<br>cat: page.html: No such file or directory</div>
-  <h1>Page introuvable</h1>
-  <p class="chapo">Cette page n'existe pas ou a été déplacée. <a href="{{ racine }}index.html">Retour à l'accueil</a>.</p>
+  <p class="surtitre">ERREUR 404 · SEV-4</p>
+  <h1>Cette page est tombée en panne.</h1>
+  <p class="intro">Chronologie : vous avez cliqué, la page n'existait pas. Cause racine : probablement un lien obsolète. Action corrective : <a href="{{ racine }}index.html">retour à l'accueil du musée</a>.</p>
 </main>
 {% endblock %}

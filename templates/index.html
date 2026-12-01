@@ -1,61 +1,69 @@
 {% extends "base.html" %}
-{% block titre %}Accueil{% endblock %}
+{% block titre %}Le musée des pannes de prod{% endblock %}
 {% block contenu %}
 <section class="hero">
-  <div class="prompt">$ cat /var/log/retours-experience</div>
-  <h1>{{ site.tagline }}</h1>
-  <p>{{ site.description }}</p>
-  <div class="recherche"><input id="recherche" type="search" placeholder="Rechercher : kubernetes, prometheus, incident…" aria-label="Rechercher"></div>
+  <p class="surtitre">MUSÉE DES PANNES DE PROD · ENTRÉE LIBRE</p>
+  <h1>Toutes les prods tombent.<br><em>Ici, on raconte comment.</em></h1>
+  <p class="intro">Des autopsies d'incidents réels, anonymes et sans coupable. Des enquêtes à résoudre indice par indice. Et la preuve statistique que c'était encore le DNS.</p>
+  <div class="compteurs">
+    <div><strong>{{ stats.autopsies }}</strong><span>autopsie{{ 's' if stats.autopsies > 1 }}</span></div>
+    <div><strong>{{ stats.heures | nombre }} h</strong><span>d'indisponibilité racontées</span></div>
+    <div><strong>{{ stats.enquetes }}</strong><span>enquête{{ 's' if stats.enquetes > 1 }}</span></div>
+    <div><strong>{{ stats.temoins }}</strong><span>« j'ai vécu ça »</span></div>
+  </div>
 </section>
-<div class="categories" id="filtres">
-  <button class="cat active" data-filtre="">tout</button>
-  {% for cle in site.categories %}<button class="cat" data-filtre="{{ cle }}">{{ cle }}</button>{% endfor %}
-</div>
+
 <main class="grille">
-  <section id="publications">
-    <h2>Dernières publications <small>({{ contenus | length }})</small></h2>
-    {% for c in contenus %}{% include "_carte.html" %}{% endfor %}
-    <p id="aucun" class="vide" hidden>Aucune publication ne correspond à votre recherche.</p>
+  <section>
+    {% if vitrine %}
+    {% set c = vitrine %}
+    <h2>🩻 Dernière panne exposée</h2>
+    <article class="vitrine">
+      <div class="plaque">
+        <span class="sev sev{{ c.severite }}">{{ site.severites[c.severite] }}</span>
+        <a class="cause" href="{{ racine }}causes/{{ c.cause }}.html">{{ c.cause }}</a>
+        <span>⏱ {{ c.duree | duree }} d'indisponibilité</span>
+      </div>
+      <h3><a href="{{ racine }}{{ c.url }}">{{ c.titre }}</a></h3>
+      <p>{{ c.meta.summary }}</p>
+      <div class="pied-carte">
+        <span>par {{ auteurs[c.meta.author].nom }} · {{ c.date | date_fr }}</span>
+        <span class="temoins">🙋 {{ c.temoins | length | temoins }}</span>
+      </div>
+    </article>
+    {% endif %}
+
+    {% if autopsies %}
+    <h2>Autres autopsies</h2>
+    {% for c in autopsies %}{% include "_carte.html" %}{% endfor %}
+    <p><a href="{{ racine }}autopsies/index.html">Toutes les autopsies →</a></p>
+    {% endif %}
   </section>
+
   <aside>
-    <h2>Contribuer</h2>
-    <div class="carte encart">
-      <h3>Partagez votre expérience</h3>
-      <ol>
-        <li>Forkez le dépôt</li>
-        <li>Ajoutez <code>content/articles/mon-article.md</code></li>
-        <li>Ouvrez une pull request</li>
-        <li>La CI valide, un pair relit, c'est publié !</li>
-      </ol>
-      <p>Pas à l'aise avec Git ? <a href="https://github.com/{{ site.repo }}/issues/new?template=proposer-article.yml">Proposez via le formulaire</a>.</p>
+    <h2>📊 Baromètre des causes</h2>
+    <div class="carte barometre">
+      {% for b in barometre %}
+      <a class="barre" href="{{ racine }}causes/{{ b.cle }}.html"><span>{{ b.cle }}</span><i style="--v:{{ b.pourcentage }}%"></i><b>{{ b.nombre }}</b></a>
+      {% else %}
+      <p>Aucune panne exposée pour l'instant.</p>
+      {% endfor %}
+      {% if barometre %}
+      <p class="verdict">Verdict :
+        {% if barometre[0].cle == 'dns' %}<strong>c'est (encore) le DNS.</strong>
+        {% else %}<strong>{{ site.causes[barometre[0].cle] }}</strong> en tête. Le DNS n'a qu'à bien se tenir.{% endif %}
+      </p>
+      {% endif %}
     </div>
-    <h2>Top contributeurs</h2>
-    <div class="carte">
-      <ol>{% for a in top_auteurs %}<li><a href="{{ racine }}{{ a.url }}">{{ a.nom }}</a> — {{ a.contenus | length }} publication{{ 's' if a.contenus | length > 1 }}</li>{% endfor %}</ol>
+
+    <h2>🕵️ Enquêtes ouvertes</h2>
+    {% for c in enquetes %}{% include "_carte.html" %}{% else %}<p class="vide">Aucune enquête pour l'instant.</p>{% endfor %}
+
+    <div class="carte contribuer">
+      <h3>Vous aussi, vous avez cassé la prod ?</h3>
+      <p>Forkez, ajoutez <code>content/autopsies/votre-panne.md</code>, ouvrez une PR. La CI vérifie l'anonymat, un pair relit, le musée s'agrandit.</p>
+      <p>Pas à l'aise avec Git ? <a href="https://github.com/{{ site.repo }}/issues/new?template=exposer-panne.yml">Déposez votre panne via le formulaire</a>.</p>
     </div>
   </aside>
 </main>
-<script>
-  const champ = document.getElementById("recherche");
-  const boutons = document.querySelectorAll("#filtres .cat");
-  const cartes = document.querySelectorAll("#publications .carte");
-  let categorie = "";
-  function filtrer() {
-    const q = champ.value.trim().toLowerCase();
-    let visibles = 0;
-    cartes.forEach(c => {
-      const ok = (!categorie || c.dataset.categorie === categorie) && (!q || c.dataset.recherche.includes(q));
-      c.hidden = !ok;
-      if (ok) visibles++;
-    });
-    document.getElementById("aucun").hidden = visibles > 0;
-  }
-  champ.addEventListener("input", filtrer);
-  boutons.forEach(b => b.addEventListener("click", () => {
-    boutons.forEach(x => x.classList.remove("active"));
-    b.classList.add("active");
-    categorie = b.dataset.filtre;
-    filtrer();
-  }));
-</script>
 {% endblock %}

@@ -9,17 +9,18 @@
 </head>
 <body>
   <header class="entete">
-    <a class="logo" href="{{ racine }}index.html">aurdinater<span>_</span></a>
+    <a class="logo" href="{{ racine }}index.html"><span class="voyant"></span>aurdinater</a>
     <nav>
-      <a href="{{ racine }}index.html#publications">Publications</a>
-      <a href="{{ racine }}auteurs/index.html">Auteurs</a>
-      <a class="cta" href="https://github.com/{{ site.repo }}/blob/{{ site.branch }}/CONTRIBUTING.md">Contribuer</a>
+      <a href="{{ racine }}autopsies/index.html">Autopsies</a>
+      <a href="{{ racine }}enquetes/index.html">Enquêtes</a>
+      <a href="{{ racine }}barometre.html">Baromètre</a>
+      <a class="cta" href="https://github.com/{{ site.repo }}/blob/{{ site.branch }}/CONTRIBUTING.md">Raconter une panne</a>
     </nav>
   </header>
   {% block contenu %}{% endblock %}
   <footer>
-    <span>Contenus CC BY-SA 4.0 · Code MIT · Généré le {{ genere_le | date_fr }} par GitHub Actions</span>
-    <a href="https://github.com/{{ site.repo }}">Contribuer sur GitHub →</a>
+    <span>Contenus CC BY-SA 4.0 · Code MIT · Musée reconstruit par GitHub Actions le {{ genere_le | date_fr }} · aucun back-office</span>
+    <a href="https://github.com/{{ site.repo }}">Raconter une panne sur GitHub →</a>
   </footer>
 </body>
 </html>
