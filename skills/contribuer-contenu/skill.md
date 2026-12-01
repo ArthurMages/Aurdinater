@@ -28,7 +28,7 @@ Demande-lui quelle situation s'applique si ce n'est pas évident.
    - article : 300 à 5 000 mots ; fiche : 80 à 1 200 mots ;
    - résumé d'une ou deux phrases (300 caractères maximum) ;
    - français, ton factuel, pas de promotion commerciale.
-5. **Anonymise systématiquement** : remplace adresses IP internes par `10.0.0.x` ou `192.0.2.x` (plage de documentation), noms de clients par « un client », supprime tout jeton, mot de passe, clé privée ou nom d'hôte interne. Signale à l'utilisateur chaque élément que tu as modifié.
+5. **Anonymise systématiquement** : remplace les adresses IP internes par la plage de documentation `192.0.2.0/24` (ex. : `192.0.2.10`), noms de clients par « un client », supprime tout jeton, mot de passe, clé privée ou nom d'hôte interne. Signale à l'utilisateur chaque élément que tu as modifié.
 6. Si l'auteur publie pour la première fois, prépare sa fiche [modele-auteur.yml](modele-auteur.yml) dans `content/auteurs/<login-github>.yml`.
 
 ## 3. Processus fork + pull request

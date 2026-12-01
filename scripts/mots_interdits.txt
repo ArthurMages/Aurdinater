@@ -1,0 +1,21 @@
+# Termes interdits dans les contributions (un par ligne, insensible à la casse).
+# Les lignes vides et celles commençant par # sont ignorées.
+# Liste volontairement courte : elle cible le spam et les insultes évidentes,
+# la relecture humaine reste juge du reste.
+
+# Spam et publicité
+casino en ligne
+paris sportifs
+viagra
+code promo
+lien d'affiliation
+gagnez de l'argent
+argent facile
+airdrop
+crypto gratuite
+achetez maintenant
+
+# Insultes
+connard
+connasse
+abruti
