@@ -1,4 +1,4 @@
-"""Lecture des contenus d'Aurdinater (articles, fiches, auteurs).
+"""Lecture des contenus du musée Aurdinater (autopsies, enquêtes, auteurs).
 
 Module partagé par le générateur (build.py) et le validateur (validate.py).
 """
@@ -12,7 +12,8 @@ from pathlib import Path
 import yaml
 
 RACINE = Path(__file__).resolve().parent.parent
-TYPES = {"article": "articles", "fiche": "fiches"}
+TYPES = {"autopsie": "autopsies", "enquete": "enquetes"}
+TYPES_DATES = {"autopsie"}  # types dont le nom de fichier est préfixé par la date
 FRONT_MATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*\n?(.*)\Z", re.DOTALL)
 
 
@@ -25,10 +26,17 @@ class Contenu:
     chemin: Path
     meta: dict
     corps: str
+    # Liens calculés par le générateur entre autopsies et enquêtes
+    source_contenu: "Contenu | None" = None
+    enquetes: list = field(default_factory=list)
+
+    @property
+    def identifiant(self) -> str:
+        """Nom du fichier sans extension : sert de référence (champ `source`)."""
+        return self.chemin.stem
 
     @property
     def slug(self) -> str:
-        # Les articles sont préfixés par leur date (AAAA-MM-JJ-) : on la retire de l'URL.
         return re.sub(r"^\d{4}-\d{2}-\d{2}-", "", self.chemin.stem)
 
     @property
@@ -38,6 +46,10 @@ class Contenu:
     @property
     def titre(self) -> str:
         return str(self.meta.get("title", self.slug))
+
+    @property
+    def cause(self) -> str:
+        return str(self.meta.get("cause", ""))
 
     @property
     def date(self) -> dt.date:
@@ -53,12 +65,34 @@ class Contenu:
         return [str(t) for t in (self.meta.get("tags") or [])]
 
     @property
+    def temoins(self) -> list[str]:
+        return [str(t) for t in (self.meta.get("temoins") or [])]
+
+    @property
+    def severite(self) -> int:
+        return int(self.meta.get("severite", 4))
+
+    @property
+    def duree(self) -> int:
+        """Durée d'indisponibilité en minutes."""
+        return int(self.meta.get("duree", 0) or 0)
+
+    @property
+    def difficulte(self) -> int:
+        return int(self.meta.get("difficulte", 1))
+
+    @property
+    def indices(self) -> int:
+        """Nombre de sections « ## Indice » d'une enquête."""
+        return len(re.findall(r"^##[ 	]+indice", self.corps, re.IGNORECASE | re.MULTILINE))
+
+    @property
     def mots(self) -> int:
         return len(re.findall(r"\w+", self.corps))
 
     @property
     def url(self) -> str:
-        return f"{TYPES.get(self.type, 'articles')}/{self.slug}.html"
+        return f"{TYPES.get(self.type, 'autopsies')}/{self.slug}.html"
 
 
 @dataclass
@@ -88,6 +122,18 @@ def lire_contenu(chemin: Path) -> Contenu:
     if not isinstance(meta, dict):
         raise ErreurContenu(f"{chemin.name} : le front matter doit être un dictionnaire YAML")
     return Contenu(chemin=chemin, meta=meta, corps=m.group(2))
+
+
+def lire_front_matter(texte: str) -> dict:
+    """Front matter d'un texte (utile pour comparer deux versions d'un fichier)."""
+    m = FRONT_MATTER.match(texte)
+    if not m:
+        return {}
+    try:
+        meta = yaml.safe_load(m.group(1)) or {}
+    except yaml.YAMLError:
+        return {}
+    return meta if isinstance(meta, dict) else {}
 
 
 def fichiers_contenus(dossier: Path) -> list[Path]:

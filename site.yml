@@ -1,17 +1,30 @@
-# Configuration générale du site Aurdinater
+# Configuration générale du musée des pannes Aurdinater
 title: Aurdinater
-tagline: Le carnet de bord communautaire des pros de l'infra et du DevOps
+tagline: "Toutes les prods tombent. Ici, on raconte comment."
 description: >-
-  Retours d'expérience, tutoriels et fiches réflexes écrits par des praticiens,
-  relus par des pairs, publiés par intégration continue.
+  Le musée communautaire des pannes de prod : autopsies d'incidents réels,
+  anonymes et sans coupable, enquêtes à résoudre indice par indice et
+  baromètre des causes racines.
 repo: ArthurMages/Aurdinater
 branch: main
 url: https://arthurmages.github.io/Aurdinater/
-categories:
-  linux: Linux
-  cloud: Cloud
-  kubernetes: Kubernetes
+
+# Causes racines autorisées (clé du front matter : libellé affiché)
+causes:
+  dns: DNS
+  certificat: Certificat
+  stockage: Disque et stockage
+  configuration: Configuration
+  deploiement: Déploiement
+  dependance: Dépendance externe
+  capacite: Montée en charge
   reseau: Réseau
+  materiel: Matériel
   securite: Sécurité
-  observabilite: Observabilité
-  automatisation: Automatisation
+
+# Gravité des autopsies (champ severite)
+severites:
+  1: SEV-1 · critique
+  2: SEV-2 · majeure
+  3: SEV-3 · modérée
+  4: SEV-4 · mineure
