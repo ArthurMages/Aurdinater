@@ -1,0 +1,17 @@
+# Configuration générale du site Aurdinater
+title: Aurdinater
+tagline: Le carnet de bord communautaire des pros de l'infra et du DevOps
+description: >-
+  Retours d'expérience, tutoriels et fiches réflexes écrits par des praticiens,
+  relus par des pairs, publiés par intégration continue.
+repo: ArthurMages/Aurdinater
+branch: main
+url: https://arthurmages.github.io/Aurdinater/
+categories:
+  linux: Linux
+  cloud: Cloud
+  kubernetes: Kubernetes
+  reseau: Réseau
+  securite: Sécurité
+  observabilite: Observabilité
+  automatisation: Automatisation
