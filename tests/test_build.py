@@ -89,11 +89,52 @@ def test_construction_du_musee(contenu_dir, tmp_path):
 
     page_autopsie = (sortie / "autopsies" / "autopsie-de-test.html").read_text(encoding="utf-8")
     assert "@temoin-un" in page_autopsie and "J'ai vécu ça" in page_autopsie
-    assert "/edit/main/" in page_autopsie and 'href="../static/style.css"' in page_autopsie
+    assert "/edit/main/" in page_autopsie and 'href="../static/style.css?v=' in page_autopsie
     assert "enquetes/enquete-de-test.html" in page_autopsie  # lien vers l'enquête dérivée
 
     page_enquete = (sortie / "enquetes" / "enquete-de-test.html").read_text(encoding="utf-8")
     assert 'class="indice"' in page_enquete and "autopsies/autopsie-de-test.html" in page_enquete
+    assert '<textarea id="hypothese"' in page_enquete
+
+
+def test_seo_flux_et_plan_du_site(contenu_dir, tmp_path):
+    import xml.dom.minidom
+
+    sortie = tmp_path / "public"
+    build.construire(contenu_dir, sortie)
+    flux = xml.dom.minidom.parse(str(sortie / "feed.xml"))
+    titres = [e.firstChild.data for e in flux.getElementsByTagName("title")]
+    assert "Enquête : Une enquête de test" in titres
+    assert "dns" not in flux.getElementsByTagName("entry")[1].toxml()  # l'enquête ne révèle pas sa cause
+    plan = (sortie / "sitemap.xml").read_text(encoding="utf-8")
+    assert "<loc>https://arthurmages.github.io/Aurdinater/</loc>" in plan and "autopsies/autopsie-de-test.html" in plan
+    assert "sitemap.xml" in (sortie / "robots.txt").read_text(encoding="utf-8")
+    accueil = (sortie / "index.html").read_text(encoding="utf-8")
+    assert 'property="og:title"' in accueil and 'rel="canonical"' in accueil and "favicon.svg" in accueil
+
+
+def test_navigation_page_courante_et_filtres(contenu_dir, tmp_path):
+    sortie = tmp_path / "public"
+    build.construire(contenu_dir, sortie)
+    salle = (sortie / "autopsies" / "index.html").read_text(encoding="utf-8")
+    assert 'href="../autopsies/index.html" aria-current="page"' in salle
+    # Une seule autopsie : pas de barre de filtres inutile
+    assert 'id="outils"' not in salle
+
+
+def test_similaires_privilegie_la_meme_cause(contenu_dir):
+    a = autopsie(contenu_dir)
+    b = lire_contenu(contenu_dir / "autopsies" / "2026-12-01-autopsie-de-test.md")
+    c = lire_contenu(contenu_dir / "autopsies" / "2026-12-01-autopsie-de-test.md")
+    c.meta = dict(c.meta, cause="certificat")
+    assert build.similaires(a, [c, a, b]) == [b, c]
+
+
+def test_filtres_par_cause_et_difficulte(contenu_dir):
+    a = autopsie(contenu_dir)
+    e = lire_contenu(contenu_dir / "enquetes" / "enquete-de-test.md")
+    assert build.filtres_liste([a, a], "autopsies", {"dns": "DNS"}) == [("dns", "DNS", 2)]
+    assert build.filtres_liste([e], "enquetes", {}) == [("2", "🔍🔍", 1)]
 
 
 def test_les_pages_de_cause_ne_divulguent_pas_les_enquetes(contenu_dir, tmp_path):
