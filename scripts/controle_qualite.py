@@ -1,4 +1,4 @@
-"""Pré-traitements n°8 et n°9 : score de qualité indicatif et détection de doublons."""
+"""Pré-traitements n°10 et n°11 : score de qualité indicatif et détection de doublons."""
 from __future__ import annotations
 
 import difflib
