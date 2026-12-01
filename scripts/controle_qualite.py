@@ -34,7 +34,7 @@ def similarite_titres(a: str, b: str) -> float:
 def score_qualite(c: Contenu) -> int:
     """Score indicatif sur 100, fondé uniquement sur des critères objectifs."""
     score = 0
-    seuil_long = 600 if c.type == "article" else 150
+    seuil_long = 600 if c.type == "autopsie" else 250
     score += 20 if c.mots >= seuil_long else 10
     sections = len(re.findall(r"^##\s", c.corps, re.MULTILINE))
     score += 20 if sections >= 3 else 10 if sections else 0

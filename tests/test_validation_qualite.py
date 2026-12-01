@@ -23,15 +23,15 @@ def test_pas_de_doublon(contenu_dir):
 
 
 def test_slug_deja_utilise(contenu_dir):
-    copie = contenu_dir / "fiches" / "article-de-test.md"
-    shutil.copy(contenu_dir / "fiches" / "fiche-de-test.md", copie)
+    copie = contenu_dir / "enquetes" / "autopsie-de-test.md"
+    shutil.copy(contenu_dir / "enquetes" / "enquete-de-test.md", copie)
     erreurs = [p for p in controler(contenu_dir, copie) if p.niveau == ERREUR]
     assert len(erreurs) == 1 and "déjà utilisé" in erreurs[0].message
 
 
 def test_copie_quasi_identique(contenu_dir):
-    source = contenu_dir / "articles" / "2026-12-01-article-de-test.md"
-    copie = contenu_dir / "articles" / "2026-12-02-autre-article.md"
+    source = contenu_dir / "autopsies" / "2026-12-01-autopsie-de-test.md"
+    copie = contenu_dir / "autopsies" / "2026-12-02-autre-autopsie.md"
     copie.write_text(source.read_text(encoding="utf-8").replace("2026-12-01", "2026-12-02"), encoding="utf-8")
     pbs = controler(contenu_dir, copie)
     assert {p.niveau for p in pbs} == {AVERTISSEMENT}
@@ -44,12 +44,13 @@ def test_score_qualite_bornes():
 
 
 def test_score_recompense_la_structure(contenu_dir):
-    fiche = lire_contenu(contenu_dir / "fiches" / "fiche-de-test.md")
-    base = q.score_qualite(fiche)
-    fiche.corps += "\n## Diagnostic\n\n```bash\ndf -h\n```\n\n## Résolution\n\n- étape\n\n[doc](https://example.org)\n"
-    assert q.score_qualite(fiche) > base
+    e = lire_contenu(contenu_dir / "enquetes" / "enquete-de-test.md")
+    e.corps = "## Le dossier\n\nTexte court.\n"
+    base = q.score_qualite(e)
+    e.corps += "\n## Indice 1\n\n```bash\ndig\n```\n\n## Indice 2\n\n- étape\n\n[doc](https://example.org)\n\n## Solution\n\nX\n"
+    assert q.score_qualite(e) > base
 
 
 def test_scores_par_fichier(contenu_dir):
     scores = q.scores(list(contenu_dir.glob("*/*.md")), contenu_dir, contenu_dir.parent)
-    assert set(scores) == {"content/articles/2026-12-01-article-de-test.md", "content/fiches/fiche-de-test.md"}
+    assert set(scores) == {"content/autopsies/2026-12-01-autopsie-de-test.md", "content/enquetes/enquete-de-test.md"}
