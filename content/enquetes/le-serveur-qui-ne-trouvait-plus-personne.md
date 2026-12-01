@@ -6,6 +6,7 @@ date: 2026-12-01
 cause: dns
 difficulte: 2
 tags: [dns, linux, systemd-resolved]
+source: 2026-11-29-resolv-conf-ecrase
 summary: "Après un redémarrage, un serveur résout les noms publics mais plus aucun nom interne. Le réseau répond, le serveur DNS aussi. Que s'est-il passé ?"
 ---
 
