@@ -118,6 +118,42 @@ flowchart LR
 7. La **CI** valide automatiquement la contribution et poste un rapport ; un **modérateur** relit puis fusionne.
 8. À la fusion, le site est **régénéré et publié** automatiquement.
 
+### Processus 2 – Édition en ligne (corrections rapides)
+
+Pour corriger une coquille ou mettre à jour une commande obsolète, chaque page du site affiche un lien **« Proposer une modification »**. Il ouvre l'éditeur web de GitHub sur le fichier source : GitHub crée automatiquement le fork, la branche et la pull request. Aucun outil local n'est nécessaire. La PR suit ensuite le même circuit de validation que le processus 1.
+
+### Processus 3 – Proposition par issue (sans Git)
+
+Pour les contributeurs qui ne maîtrisent pas Git, un **formulaire d'issue** « Proposer un article » demande le titre, le type, la catégorie, les tags, le résumé et le contenu en Markdown.
+
+1. Le contributeur remplit le formulaire ; l'issue reçoit le label `article`.
+2. Un modérateur échange avec lui dans les commentaires pour affiner le contenu.
+3. Quand la proposition est prête, le modérateur tape la commande `/convertir` : un workflow transforme l'issue en fichier Markdown et ouvre automatiquement la pull request correspondante, en créditant l'auteur de l'issue.
+4. La PR suit le circuit habituel (validation CI, relecture, fusion).
+
+### Commandes GitOps
+
+La relecture est pilotée **depuis les commentaires** des pull requests et des issues, à la manière des bots Prow/Kubernetes. Un workflow GitHub Actions écoute les commentaires, vérifie que leur auteur est bien **modérateur** (liste dans `.github/MODERATEURS`) et exécute l'action :
+
+| Commande | Où | Effet |
+|---|---|---|
+| `/relire` | PR | S'assigne la relecture, ajoute le label `en-relecture` |
+| `/approuver` | PR | Approuve la contribution, ajoute le label `approuve` |
+| `/corriger <motif>` | PR | Demande des modifications, ajoute le label `a-corriger` et poste le motif |
+| `/publier` | PR | Fusionne la PR (*squash*) si la CI est verte et la PR approuvée → publication |
+| `/refuser <motif>` | PR / issue | Ferme avec un message de refus motivé (modèle de réponse) |
+| `/convertir` | Issue | Transforme une proposition d'issue en pull request (processus 3) |
+
+Les contributeurs disposent aussi de la commande `/aide`, qui répond avec le rappel des règles de contribution.
+
+### Règles de contribution
+
+- Contenus **originaux**, rédigés en **français**, sans données sensibles (adresses IP internes, noms de clients, secrets…).
+- Un contenu = une pull request.
+- Images dans `content/images/`, 500 Ko maximum chacune.
+- Les contenus sont publiés sous licence **CC BY-SA 4.0** ; en ouvrant une PR, l'auteur accepte cette licence.
+- Le détail figure dans [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Crédits
 
 Projet réalisé dans le cadre du module *TRDE512 – Intégration continue* (EPSI, 2026-2027) par :
