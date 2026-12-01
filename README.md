@@ -290,6 +290,40 @@ En cas d'afflux de contributions, la relecture humaine des conservateurs devient
 | 17 | Analyse et scoring par IA | ★★☆ | Faible |
 | 18 | Détection de plagiat | ★☆☆ | Faible |
 
+### Bilan de l'implémentation
+
+Les pré-traitements ont été intégrés **par ordre de priorité**. Ils sont exécutés par [`scripts/validate.py`](scripts/validate.py) dans le workflow [`validation.yml`](.github/workflows/validation.yml) sur chaque pull request, et avant chaque publication dans [`deploy.yml`](.github/workflows/deploy.yml).
+
+| # | Option | Statut | Implémentation |
+|---|---|---|---|
+| 1 | Format et métadonnées | ✅ Intégré | `controle_format.py` (bloquant) |
+| 2 | Secrets et données sensibles | ✅ Intégré | `controle_securite.py` : clés privées, jetons AWS/GitHub/Slack/Google, JWT, mots de passe, IP RFC 1918 (bloquant), e-mails (avertissement) |
+| 3 | Périmètre de la PR | ✅ Intégré | `--perimetre` pour les non-conservateurs ; liste des conservateurs lue sur `main`, jamais dans la PR |
+| 4 | Test de génération | ✅ Intégré | `build.py` exécuté sur chaque PR, aperçu du site conservé en artefact 7 jours |
+| 5 | Protection de branche | ✅ Intégré | `main` : pull request obligatoire, force-push et suppression interdits, `CODEOWNERS` |
+| 6 | Témoignages « J'ai vécu ça » | ✅ Intégré | `controle_temoins.py` : comparaison avec `main`, un seul identifiant, celui de l'auteur de la PR ; label `temoignage` |
+| 7 | Filtrage du contenu indésirable | ✅ Intégré | `mots_interdits.txt`, liens raccourcis (bloquant), affiliation et excès de liens (avertissement), images (format, poids, SVG) |
+| 8 | Récits accusateurs | ✅ Intégré | `controle_blameless.py` + `expressions_accusatrices.txt`, mentions `@login` (avertissement, hors blocs de code) |
+| 9 | Étiquetage automatique | ✅ Intégré | labels `autopsie`, `enquete`, `temoignage`, `site`, `ci-ok`/`ci-echec` calculés par `validate.py --labels` |
+| 10 | Rapport et score de qualité | ✅ Intégré | rapport Markdown commenté sur la PR par `rapport-pr.yml` (`workflow_run`), score /100 |
+| 11 | Doublons | ✅ Intégré | `controle_qualite.py` : slug (bloquant), titres `difflib` et textes Jaccard 5-grammes (avertissement) |
+| 12 | Commandes GitOps | ✅ Intégré | `gitops.yml` + `.github/scripts/gitops.js` : `/relire`, `/approuver`, `/corriger`, `/publier`, `/refuser`, `/convertir`, `/aide` |
+| 13 | Liens morts | ❌ Non intégré | voir ci-dessous |
+| 14 | Anti-spam | ⚠️ Partiel | voir ci-dessous |
+| 15 | Orthographe | ❌ Non intégré | voir ci-dessous |
+| 16 | Vote communautaire | ❌ Non intégré | voir ci-dessous |
+| 17 | Analyse par IA | ⚠️ Partiel | voir ci-dessous |
+| 18 | Plagiat | ❌ Non intégré | voir ci-dessous |
+
+**Pourquoi certaines options ne sont pas (ou pas entièrement) intégrées :**
+
+- **13. Liens morts** : la vérification dépend de sites tiers. Un site temporairement indisponible ferait échouer la PR d'un contributeur qui n'y est pour rien, et des tests non déterministes vont à l'encontre des bonnes pratiques du pipeline. Les récits contiennent aussi peu de liens. Piste retenue : un workflow planifié hebdomadaire et non bloquant (`lycheeverse/lychee-action`) qui ouvrirait une issue de maintenance.
+- **14. Anti-spam** : le contrôle du périmètre, le filtrage et la vérification des témoignages bloquent déjà les abus les plus probables. La limitation par compte demanderait des appels d'API supplémentaires et des seuils arbitraires, injustifiés au volume actuel. En cas de vague de spam, la **limitation des interactions** native de GitHub (comptes récents) s'active en un clic.
+- **15. Orthographe** : LanguageTool impose d'envoyer les récits à un service tiers (ou d'héberger un conteneur Java lourd dans chaque exécution de CI). Le vocabulaire technique (`kubelet`, `resolv.conf`, `mTLS`) produit de nombreux faux positifs. Le coût et le bruit dépassent le gain : la relecture humaine suffit.
+- **16. Vote communautaire** : sans back-office, un vote ne peut passer que par les réactions GitHub, faciles à manipuler et sans intérêt à faible audience. Les **témoins** jouent déjà le rôle d'un signal communautaire, vérifié et versionné.
+- **17. Analyse par IA** : un appel automatique à un LLM depuis la CI impose une clé d'API, que GitHub refuse à juste titre d'exposer aux PR issues de forks. Il ajoute aussi un coût par contribution, un risque d'**injection de prompt** cachée dans le récit et des résultats non déterministes. Nous fournissons à la place les **skills** du dossier `skills/`, que les conservateurs utilisent avec leur propre assistant pour une pré-relecture consultative.
+- **18. Plagiat** : les API de détection sont payantes et transmettent les contenus à un tiers. Les récits étant vécus et très contextualisés, le risque est faible ; la détection interne de doublons couvre le cas d'une copie d'un contenu déjà exposé.
+
 ### 1. Validation du format et des métadonnées
 
 - **Description** : vérifier que chaque fichier respecte les conventions : emplacement, nom en `kebab-case`, front matter YAML valide, champs obligatoires, **cause racine** connue, **gravité** (1 à 4) et **durée** cohérentes, **difficulté** (1 à 3), sections obligatoires (`Chronologie`, `Cause racine`, `Actions` pour une autopsie ; `Indice` et `Solution` pour une enquête), autopsie `source` existante, auteur existant, longueurs.
