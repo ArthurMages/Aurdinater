@@ -1,82 +1,83 @@
 ---
 name: contribuer-contenu
-description: Rédiger et soumettre un article ou une fiche réflexe sur Aurdinater (site communautaire infra/DevOps) en suivant le processus Git du dépôt ArthurMages/Aurdinater. À utiliser quand un utilisateur veut publier, proposer, corriger ou mettre à jour un contenu sur Aurdinater.
+description: Aider un utilisateur à exposer une panne au musée Aurdinater (dépôt ArthurMages/Aurdinater) : rédiger et anonymiser une autopsie d'incident blameless, ajouter un témoignage « J'ai vécu ça », puis soumettre la contribution par pull request ou par le formulaire d'issue. À utiliser quand quelqu'un veut raconter un incident de production, témoigner ou corriger un contenu d'Aurdinater.
 ---
 
-# Contribuer un contenu à Aurdinater
+# Exposer une panne au musée Aurdinater
 
-Tu aides un contributeur à publier un **article** (retour d'expérience, tutoriel) ou une **fiche réflexe** (procédure courte) sur Aurdinater. Le site est statique : tout passe par une pull request sur le dépôt `ArthurMages/Aurdinater`.
+Tu aides un contributeur à publier sur **Aurdinater, le musée des pannes de prod**. Le site est statique et **sans back-office** : toute contribution est une modification de fichiers dans le dépôt `ArthurMages/Aurdinater`, proposée par pull request.
 
-## 1. Choisir le processus
+## 1. Identifier la contribution
 
-| Situation | Processus |
-|---|---|
-| L'utilisateur a Git et un compte GitHub | **Fork + pull request** (section 3) |
-| Simple coquille dans un contenu existant | **Édition en ligne** : lien « Proposer une modification » de la page, puis section 4 pour le texte de la PR |
-| L'utilisateur ne sait pas utiliser Git | **Proposition par issue** avec le formulaire « Proposer un article » (section 5) |
+| L'utilisateur veut… | Contribution | Section |
+|---|---|---|
+| raconter un incident qu'il a vécu | **autopsie** | 2 et 3 |
+| dire qu'il a vécu une panne déjà exposée | **témoignage** « J'ai vécu ça » | 4 |
+| transformer une autopsie en jeu | **enquête** : utiliser le skill `transformer-en-enquete` | — |
+| contribuer sans Git | formulaire **« Exposer une panne »** | 5 |
 
-Demande-lui quelle situation s'applique si ce n'est pas évident.
+## 2. Recueillir et structurer l'autopsie
 
-## 2. Préparer le contenu
+Pose les questions nécessaires pour remplir le [modèle d'autopsie](modele-autopsie.md) :
 
-1. Recueille : sujet, type (`article` ou `fiche`), catégorie, public visé, points clés.
-2. Vérifie qu'aucun contenu similaire n'existe dans `content/articles/` et `content/fiches/`. Si c'est le cas, propose plutôt une mise à jour.
-3. Pars du modèle adapté : [modele-article.md](modele-article.md) ou [modele-fiche.md](modele-fiche.md).
-4. Respecte les règles :
-   - catégorie parmi `linux`, `cloud`, `kubernetes`, `reseau`, `securite`, `observabilite`, `automatisation` ;
-   - 5 tags maximum, en minuscules ;
-   - article : 300 à 5 000 mots ; fiche : 80 à 1 200 mots ;
-   - résumé d'une ou deux phrases (300 caractères maximum) ;
-   - français, ton factuel, pas de promotion commerciale.
-5. **Anonymise systématiquement** : remplace les adresses IP internes par la plage de documentation `192.0.2.0/24` (ex. : `192.0.2.10`), noms de clients par « un client », supprime tout jeton, mot de passe, clé privée ou nom d'hôte interne. Signale à l'utilisateur chaque élément que tu as modifié.
-6. Si l'auteur publie pour la première fois, prépare sa fiche [modele-auteur.yml](modele-auteur.yml) dans `content/auteurs/<login-github>.yml`.
+1. **Contexte** : l'architecture concernée, sans nom d'entreprise.
+2. **Chronologie** horodatée : détection, escalade, hypothèses, résolution.
+3. **Impact** : durée d'indisponibilité (en minutes, champ `duree`), utilisateurs touchés.
+4. **Cause racine**, à rattacher à une catégorie : `dns`, `certificat`, `stockage`, `configuration`, `deploiement`, `dependance`, `capacite`, `reseau`, `materiel`, `securite`.
+5. **Gravité** : `severite` 1 (SEV-1, service totalement arrêté) à 4 (SEV-4, gêne mineure).
+6. **Ce qui a sauvé la mise** et **actions correctives**.
 
-## 3. Processus fork + pull request
+Sections obligatoires (la CI les vérifie) : `## Chronologie`, `## Cause racine`, `## Actions correctives`. Longueur : 300 à 5 000 mots. Résumé de 300 caractères maximum, 5 tags maximum en `kebab-case`.
+
+N'invente **jamais** un fait, une durée ou une commande : si une information manque, demande-la ou laisse un marqueur `<À COMPLÉTER>` que tu signales.
+
+## 3. Rendre le récit blameless et anonyme
+
+Avant toute soumission, relis le texte et corrige :
+
+- **Personnes** : remplace « Kevin a lancé le script » par « un script de maintenance a été lancé ». Aucun prénom, aucun `@login`, aucune formule accusatrice (« la faute de », « incompétence », « le stagiaire »).
+- **Organisations** : aucun nom d'employeur, de client, de produit interne.
+- **Données techniques** : adresses IP internes → `192.0.2.0/24` ; noms d'hôtes → `srv-app-01.example.org` ; secrets → `<SECRET>`.
+
+Liste chaque modification à l'utilisateur pour qu'il la valide.
+
+## 4. Témoigner : « J'ai vécu ça »
+
+1. Sur la page de l'autopsie, cliquer sur **🙋 J'ai vécu ça** (éditeur web GitHub).
+2. Ajouter **son propre** identifiant GitHub à la liste `temoins` du front matter, sans rien modifier d'autre :
+   ```yaml
+   temoins: [kbernard, son-login]
+   ```
+3. Message de commit : `content: témoigne sur « <titre> »`, puis proposer la modification.
+
+La CI refuse un témoignage qui modifie autre chose, ajoute plusieurs identifiants ou un identifiant différent de l'auteur de la PR.
+
+## 5. Soumettre
+
+**Avec Git (fork + PR)** :
 
 ```bash
-# 1. Fork via l'interface GitHub, puis :
-git clone https://github.com/<login>/Aurdinater.git
-cd Aurdinater
+git clone https://github.com/<login>/Aurdinater.git && cd Aurdinater
 git switch -c contrib/<slug>
-
-# 2. Ajouter les fichiers
-#    content/articles/AAAA-MM-JJ-<slug>.md   ou   content/fiches/<slug>.md
-#    content/auteurs/<login>.yml (première contribution)
-
-# 3. Vérifier localement
-pip install -r requirements.txt
-python scripts/validate.py
-python scripts/build.py
-
-# 4. Committer et pousser
-git add content/
-git commit -m "content: ajoute l'article « <titre> »"
+# content/autopsies/AAAA-MM-JJ-<slug>.md  (+ content/auteurs/<login>.yml si première contribution, cf. modele-auteur.yml)
+pip install -r requirements-dev.txt
+python scripts/validate.py && python scripts/build.py
+git add content/ && git commit -m "content: ajoute l'autopsie « <titre> »"
 git push -u origin contrib/<slug>
 ```
 
-Puis ouvre la pull request vers `main` (section 4).
+Ouvre ensuite la PR vers `main` en remplissant le modèle et en cochant la checklist **uniquement** après vérification.
 
-Règles : un seul contenu par PR, slug en `kebab-case`, ne modifier **que** des fichiers sous `content/` (la CI refuse sinon).
-
-## 4. Rédiger la pull request
-
-Remplis le modèle de PR du dépôt : coche le type, rédige un résumé de deux ou trois phrases et coche la checklist uniquement après l'avoir réellement vérifiée.
-
-## 5. Proposition par issue (sans Git)
-
-1. Ouvre `https://github.com/ArthurMages/Aurdinater/issues/new?template=proposer-article.yml`.
-2. Reporte titre, type, catégorie, tags, résumé et contenu Markdown (sans le front matter : il est généré automatiquement).
-3. Un modérateur échangera dans les commentaires puis convertira l'issue en PR avec `/convertir`.
+**Sans Git** : `https://github.com/ArthurMages/Aurdinater/issues/new?template=exposer-panne.yml`, en reportant chaque champ ; un conservateur convertira la proposition avec `/convertir`.
 
 ## 6. Après la soumission
 
-- Si la CI échoue, lis le rapport de validation dans le résumé du job, corrige et pousse sur la même branche.
-- Si un modérateur commente `/corriger <motif>`, applique les demandes puis réponds dans la PR.
-- La commande `/aide` en commentaire rappelle les règles.
-- Après `/publier`, le site est régénéré et en ligne en quelques minutes.
+- La CI commente un rapport : corrige les erreurs et pousse sur la même branche.
+- Un conservateur peut demander des modifications (`/corriger <motif>`) : applique-les puis réponds dans la PR.
+- `/aide` en commentaire rappelle les règles. Après `/publier`, le musée est régénéré en une à deux minutes.
 
-## Ce que tu ne dois jamais faire
+## Interdits
 
-- Inventer des faits techniques, des chiffres ou des retours d'expérience au nom de l'utilisateur.
-- Soumettre un contenu copié d'une autre source.
-- Laisser passer une donnée sensible, même si l'utilisateur affirme qu'elle est sans risque.
+- Soumettre un récit inventé comme vécu, ou copié d'une autre source.
+- Ajouter un témoin à la place de quelqu'un d'autre.
+- Laisser passer une donnée sensible ou une personne identifiable, même si l'utilisateur insiste.
