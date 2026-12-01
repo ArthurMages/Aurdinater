@@ -41,7 +41,7 @@ code { font-size: .875em; background: var(--surface); padding: 1px 4px; overflow
 .entete nav a.cta { border: 1px solid var(--filet-fort); border-radius: 3px; padding: 5px 14px; font-weight: 600; }
 
 /* Accueil : présentation et dernières entrées */
-.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; padding-block: 40px 32px; border-bottom: 2px solid var(--filet-fort); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; padding-block: 40px 32px; background: linear-gradient(var(--filet-fort), var(--filet-fort)) center bottom / calc(100% - 2 * var(--marge)) 2px no-repeat; }
 .hero h1 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); line-height: 1.2; letter-spacing: -.02em; margin: 0 0 12px; max-width: 20ch; text-wrap: balance; }
 .surtitre { font: 600 .875rem var(--mono); color: var(--alerte); margin: 0; }
 .intro { color: var(--doux); font-size: 1.0625rem; max-width: 62ch; }
@@ -132,8 +132,8 @@ h2 { font-size: 1.125rem; font-weight: 600; margin: 32px 0 8px; }
 .texte th, .texte td { border: 1px solid var(--filet); padding: 6px 10px; }
 .texte img { max-width: 100%; height: auto; }
 /* Frise chronologique : la liste qui suit le titre « Chronologie » */
-#chronologie + ul { list-style: none; padding: 0; border-left: 2px solid var(--filet-fort); }
-#chronologie + ul li { padding: 4px 0 4px 16px; }
+#chronologie + ul, #frise { list-style: none; padding: 0; border-left: 2px solid var(--filet-fort); }
+#chronologie + ul li, #frise li { padding: 4px 0 4px 16px; }
 #chronologie + ul li > strong:first-child { font-family: var(--mono); font-size: .9375rem; }
 .encart-enquete { background: var(--surface); border-top: 0; border-left: 3px solid var(--filet-fort); padding: 12px 16px; margin-top: 20px; }
 .temoignages { margin-top: 44px; border-top: 2px solid var(--filet-fort); }
