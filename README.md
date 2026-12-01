@@ -38,17 +38,25 @@ Et une micro-contribution propre au site : **« J'ai vécu ça »**. Chaque auto
 
 ## Maquette
 
-Une maquette haute fidélité de la page d'accueil est disponible dans [`maquette/index.html`](maquette/index.html) (ouvrable directement dans un navigateur).
+La maquette haute fidélité est dans le dossier [`maquette/`](maquette/) : deux pages HTML statiques, ouvrables directement dans un navigateur.
+
+### Accueil du musée — [`maquette/index.html`](maquette/index.html)
 
 ![Maquette de la page d'accueil d'Aurdinater](maquette/accueil.png)
 
-Éléments clés de la maquette :
+- **Compteurs** (autopsies, heures d'indisponibilité, enquêtes, témoins) ;
+- **Panne de la semaine** mise en vitrine, avec sa frise chronologique ;
+- **Baromètre des causes** et son verdict ;
+- **Enquêtes ouvertes** classées par difficulté ;
+- **Appel à contribution** rappelant le parcours Git.
 
-- **En-tête** avec accès direct au bouton *Contribuer* ;
-- **Recherche** et **filtres par catégorie** ;
-- **Fil des dernières publications** distinguant articles et fiches réflexes ;
-- **Encart de contribution** rappelant le processus Git en 4 étapes ;
-- **Pied de page** indiquant les licences et la génération par CI.
+### Page d'enquête — [`maquette/enquete.html`](maquette/enquete.html)
+
+![Maquette d'une page d'enquête](maquette/enquete.png)
+
+Le lecteur lit le dossier, déplie les indices un à un, formule son hypothèse puis révèle la solution. L'interactivité repose uniquement sur l'élément HTML natif `<details>` : ni JavaScript obligatoire, ni serveur.
+
+> **Pas de back-office.** Chaque donnée affichée est calculée au moment de la génération à partir des fichiers du dépôt (front matter des autopsies, liste des témoins). Le site ne collecte rien sur ses lecteurs : pas de compteur de vues, pas de score de résolution.
 
 ## Processus de contribution
 
