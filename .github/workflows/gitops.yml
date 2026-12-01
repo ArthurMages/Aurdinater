@@ -95,6 +95,7 @@ jobs:
         env:
           BRANCHE: ${{ steps.conversion.outputs.branche }}
           TITRE: ${{ steps.conversion.outputs.titre }}
+          TYPE: ${{ steps.conversion.outputs.type }}
           CODE: ${{ steps.validation.outputs.code }}
         with:
           script: |
@@ -110,7 +111,7 @@ jobs:
             });
             // Une PR ouverte avec GITHUB_TOKEN ne déclenche pas validation.yml : on reporte le résultat ici.
             await github.rest.issues.addLabels({ owner, repo, issue_number: pr.number,
-              labels: [ok ? "ci-ok" : "ci-echec", issue.labels.some(l => l.name === "fiche") ? "fiche" : "article"] });
+              labels: [ok ? "ci-ok" : "ci-echec", process.env.TYPE === "enquete" ? "enquete" : "autopsie"] });
             await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
               body: `🔁 Proposition convertie en pull request : #${pr.number}. ${ok ? "La validation automatique est au vert ✅" : "La validation automatique a relevé des points à corriger ❌ (voir la PR)."}` });
 

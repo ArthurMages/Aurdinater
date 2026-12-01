@@ -14,7 +14,7 @@ const AIDE = `### Commandes Aurdinater
 | \`/convertir\` | Issue | Transforme une proposition en pull request |
 | \`/aide\` | partout | Affiche cette aide (ouverte à tous) |
 
-Les commandes de modération sont réservées aux comptes listés dans \`.github/MODERATEURS\`.
+Les commandes de modération sont réservées aux conservateurs listés dans \`.github/MODERATEURS\`.
 Guide de contribution : [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md).`;
 
 function moderateurs() {
@@ -118,8 +118,8 @@ module.exports = async ({ github, context, core }) => {
 
     case "convertir":
       if (estPR) return repondre("La commande `/convertir` s'utilise sur une issue de proposition.");
-      if (!issue.labels.some(l => l.name === "article")) {
-        return repondre("Seules les propositions créées avec le formulaire « Proposer un article » (label `article`) peuvent être converties.");
+      if (!issue.labels.some(l => l.name === "proposition")) {
+        return repondre("Seules les propositions créées avec le formulaire « Exposer une panne » (label `proposition`) peuvent être converties.");
       }
       // La conversion elle-même est réalisée par les étapes suivantes du workflow.
       core.setOutput("convertir", "true");

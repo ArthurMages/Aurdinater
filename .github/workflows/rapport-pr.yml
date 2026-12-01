@@ -37,7 +37,7 @@ jobs:
             const numero = Number(lire("numero"));
             if (!Number.isInteger(numero) || numero <= 0) throw new Error("Numéro de PR invalide");
             const statut = lire("statut") === "ok" ? "ok" : "echec";
-            const AUTORISES = ["article", "fiche", "site"];
+            const AUTORISES = ["autopsie", "enquete", "temoignage", "site"];
             const labels = lire("labels").split("\n").filter(l => AUTORISES.includes(l));
             const MARQUEUR = "<!-- rapport-aurdinater -->";
             const corps = `${MARQUEUR}\n${lire("rapport.md").slice(0, 60000)}`;

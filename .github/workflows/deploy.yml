@@ -52,6 +52,6 @@ jobs:
         run: |
           echo "### Site publié :rocket:" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Contenus : $(find content/articles content/fiches -name '*.md' | wc -l)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Contenus : $(find content/autopsies content/enquetes -name '*.md' | wc -l)" >> "$GITHUB_STEP_SUMMARY"
           echo "- Pages HTML : $(find public -name '*.html' | wc -l)" >> "$GITHUB_STEP_SUMMARY"
           echo "- URL : https://arthurmages.github.io/Aurdinater/" >> "$GITHUB_STEP_SUMMARY"

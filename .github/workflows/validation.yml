@@ -57,10 +57,13 @@ jobs:
 
       - name: Valider les contributions
         id: validation
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+          AUTEUR: ${{ github.event.pull_request.user.login }}
         run: |
           set +e
           mapfile -t fichiers < fichiers-modifies.txt
-          python scripts/validate.py ${{ steps.role.outputs.options }} --rapport rapport.md "${fichiers[@]}"
+          python scripts/validate.py ${{ steps.role.outputs.options }} --base "origin/$BASE" --auteur-pr "$AUTEUR" --rapport rapport.md --labels labels.txt "${fichiers[@]}"
           echo "code=$?" >> "$GITHUB_OUTPUT"
           cat rapport.md >> "$GITHUB_STEP_SUMMARY"
 
@@ -87,11 +90,7 @@ jobs:
           echo "$NUMERO" > resultat/numero
           [ "$CODE" = "0" ] && echo ok > resultat/statut || echo echec > resultat/statut
           cp rapport.md resultat/rapport.md 2>/dev/null || echo "Le rapport n'a pas pu être généré." > resultat/rapport.md
-          {
-            grep -q '^content/articles/' fichiers-modifies.txt && echo article
-            grep -q '^content/fiches/' fichiers-modifies.txt && echo fiche
-            grep -qv '^content/' fichiers-modifies.txt && echo site
-          } > resultat/labels || true
+          cp labels.txt resultat/labels 2>/dev/null || touch resultat/labels
 
       - name: Transmettre le résultat
         if: always()
