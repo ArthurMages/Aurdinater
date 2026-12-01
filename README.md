@@ -60,112 +60,141 @@ Le lecteur lit le dossier, déplie les indices un à un, formule son hypothèse 
 
 ## Processus de contribution
 
-Toutes les contributions passent par **Git** : il n'existe aucun back-office. Le dépôt est la seule source de vérité et le site est entièrement régénéré par l'intégration continue à chaque fusion sur `main`.
+Il n'existe **aucun back-office** : le dépôt Git est la seule source de vérité. Toute contribution, de l'autopsie complète au simple « j'ai vécu ça », est une modification de fichiers proposée par pull request, validée par la CI, relue par un pair puis publiée automatiquement à la fusion sur `main`.
 
 ### Organisation des contenus
 
 ```text
 content/
-├── articles/              # Retours d'expérience et tutoriels
-│   └── 2026-11-28-migrer-vmware-proxmox.md
-├── fiches/                # Fiches réflexes (runbooks courts)
-│   └── disque-plein-noeud-kubernetes.md
-└── auteurs/               # Un fichier YAML par contributeur
-    └── jdupont.yml
+├── autopsies/                         # Post-mortems d'incidents (salle 🩻)
+│   └── 2026-11-20-certificat-racine-expire.md
+├── enquetes/                          # Enquêtes à résoudre (salle 🕵️)
+│   └── cluster-redemarre-3h17.md
+├── auteurs/                           # Une fiche YAML par contributeur
+│   └── jdupont.yml
+└── images/                            # Schémas et captures (500 Ko max)
 ```
 
-Chaque contenu est un fichier **Markdown** précédé d'un en-tête **YAML** (*front matter*) :
+Une **autopsie** est un fichier Markdown précédé d'un en-tête YAML (*front matter*) :
 
 ```markdown
 ---
-title: "Migrer 200 VM de VMware vers Proxmox sans interruption"
-type: article                 # article | fiche
-author: jdupont               # identifiant = nom du fichier dans content/auteurs/
-date: 2026-11-28
-category: linux               # linux | cloud | kubernetes | reseau | securite | observabilite | automatisation
-tags: [proxmox, virtualisation, migration]
-summary: "Inventaire, conversion des disques, bascule réseau progressive."
+title: "Le 31 décembre à 23 h 58, le certificat racine a expiré"
+type: autopsie
+author: jdupont               # = nom du fichier dans content/auteurs/
+date: 2026-11-20              # date de publication
+cause: certificat             # cause racine, voir la liste dans site.yml
+severite: 1                   # 1 (SEV-1, critique) à 4 (SEV-4, mineure)
+duree: 252                    # minutes d'indisponibilité
+tags: [pki, mtls, kubernetes]
+summary: "Une PKI interne oubliée, 340 microservices en mTLS et un réveillon en salle de crise."
+temoins: [kbernard, lmartin]  # « J'ai vécu ça » (facultatif)
 ---
 
 ## Contexte
-...
+## Chronologie
+## Impact
+## Cause racine
+## Ce qui nous a sauvés
+## Actions correctives
 ```
 
-Et chaque auteur est décrit une seule fois :
+Une **enquête** suit le même principe ; le générateur transforme automatiquement chaque section `## Indice …` en bloc dépliable et cache la section `## Solution` :
 
-```yaml
-# content/auteurs/jdupont.yml
-name: Jeanne D.
-github: jdupont
-bio: "Ingénieure systèmes, 10 ans de prod Linux."
+```markdown
+---
+title: "Le cluster qui redémarrait à 3 h 17"
+type: enquete
+author: lmartin
+date: 2026-11-25
+cause: stockage
+difficulte: 3                 # 1 à 3 loupes
+tags: [kubernetes, cron]
+summary: "Chaque nuit à 3 h 17, les pods redémarrent en cascade. Pourquoi ?"
+source: 2026-11-20-evictions-nocturnes   # facultatif : autopsie d'origine
+---
+
+## Le dossier
+## Indice 1 – Les événements Kubernetes
+## Indice 2 – L'espace disque des nœuds
+## Solution
 ```
 
-### Processus 1 – Fork et pull request (processus principal)
+Les **causes racines** autorisées sont `dns`, `certificat`, `stockage`, `configuration`, `deploiement`, `dependance`, `capacite`, `reseau`, `materiel` et `securite`. Elles alimentent le baromètre.
 
-Inspiré de [Brown Bag Lunch](https://github.com/bbl/bbl.github.io), c'est le processus de référence pour toute nouvelle publication.
+### Processus 1 – Exposer une panne : fork et pull request
+
+Le parcours de référence pour une nouvelle autopsie ou une nouvelle enquête.
 
 ```mermaid
 flowchart LR
     A[Fork du dépôt] --> B[Branche contrib/slug]
-    B --> C[Ajout article + fiche auteur]
+    B --> C[Autopsie ou enquête + fiche auteur]
     C --> D[Pull request]
-    D --> E{CI : validation automatique}
+    D --> E{CI : anonymat, format, doublons}
     E -- échec --> C
-    E -- succès --> F[Relecture par un modérateur]
-    F -- modifications demandées --> C
-    F -- approuvé --> G[Fusion sur main]
-    G --> H[Génération + publication GitHub Pages]
+    E -- succès --> F[Relecture par un conservateur]
+    F -- /corriger --> C
+    F -- /approuver puis /publier --> G[Fusion sur main]
+    G --> H[Musée régénéré sur GitHub Pages]
 ```
 
-1. **Forker** le dépôt `ArthurMages/Aurdinater` sur son compte GitHub.
-2. Créer une branche nommée `contrib/<slug-du-contenu>` :
+1. **Forker** `ArthurMages/Aurdinater` puis créer une branche `contrib/<slug>` :
    ```bash
    git clone https://github.com/<votre-compte>/Aurdinater.git
    cd Aurdinater
-   git switch -c contrib/migrer-vmware-proxmox
+   git switch -c contrib/certificat-racine-expire
    ```
-3. Ajouter le fichier Markdown dans `content/articles/` (ou `content/fiches/`) en respectant le front matter, et, pour une première contribution, sa fiche `content/auteurs/<login>.yml`.
-4. Vérifier localement (optionnel mais recommandé) : `python scripts/validate.py` puis `python scripts/build.py`.
-5. Committer avec un message explicite (`content: ajoute l'article « Migrer 200 VM… »`) et pousser.
-6. Ouvrir une **pull request** vers `main` en remplissant le modèle proposé.
-7. La **CI** valide automatiquement la contribution et poste un rapport ; un **modérateur** relit puis fusionne.
-8. À la fusion, le site est **régénéré et publié** automatiquement.
+2. Ajouter le fichier dans `content/autopsies/AAAA-MM-JJ-<slug>.md` ou `content/enquetes/<slug>.md` et, pour une première contribution, sa fiche `content/auteurs/<login>.yml`. Des modèles sont fournis dans [`skills/contribuer-contenu/`](skills/contribuer-contenu/).
+3. Vérifier localement : `python scripts/validate.py` puis `python scripts/build.py`.
+4. Committer (`content: ajoute l'autopsie « … »`), pousser et ouvrir une **pull request** avec le modèle proposé.
+5. La CI publie son rapport en commentaire ; un **conservateur** (modérateur) relit et pilote la suite par commandes GitOps.
 
-### Processus 2 – Édition en ligne (corrections rapides)
+### Processus 2 – « J'ai vécu ça » : témoigner en une ligne
 
-Pour corriger une coquille ou mettre à jour une commande obsolète, chaque page du site affiche un lien **« Proposer une modification »**. Il ouvre l'éditeur web de GitHub sur le fichier source : GitHub crée automatiquement le fork, la branche et la pull request. Aucun outil local n'est nécessaire. La PR suit ensuite le même circuit de validation que le processus 1.
+La micro-contribution du musée, pensée comme une **première contribution open source** :
 
-### Processus 3 – Proposition par issue (sans Git)
+1. Sur une autopsie du site, cliquer sur **« 🙋 J'ai vécu ça »** : le lien ouvre l'éditeur web de GitHub sur le fichier source.
+2. Ajouter son identifiant GitHub dans la liste `temoins` du front matter.
+3. Valider : GitHub crée seul le fork, la branche et la pull request.
+4. La CI vérifie que la PR ne modifie que ce champ et que le témoin ajouté est bien l'auteur de la PR ; un conservateur fusionne. Le compteur de témoins et le total du site sont recalculés à la génération suivante.
 
-Pour les contributeurs qui ne maîtrisent pas Git, un **formulaire d'issue** « Proposer un article » demande le titre, le type, la catégorie, les tags, le résumé et le contenu en Markdown.
+Le même bouton d'édition, **« Proposer une modification »**, sert à corriger une coquille ou à compléter une autopsie.
 
-1. Le contributeur remplit le formulaire ; l'issue reçoit le label `article`.
-2. Un modérateur échange avec lui dans les commentaires pour affiner le contenu.
-3. Quand la proposition est prête, le modérateur tape la commande `/convertir` : un workflow transforme l'issue en fichier Markdown et ouvre automatiquement la pull request correspondante, en créditant l'auteur de l'issue.
-4. La PR suit le circuit habituel (validation CI, relecture, fusion).
+### Processus 3 – Transformer une autopsie en enquête
+
+Toute autopsie publiée peut devenir un jeu : un contributeur crée une enquête dont le champ `source` pointe vers l'autopsie d'origine. Il découpe le récit en dossier, indices et solution. Le site relie automatiquement les deux pages (« tirée de l'autopsie… » / « jouer l'enquête »). Ce processus permet à quelqu'un qui n'a pas vécu la panne de contribuer quand même, et à l'auteur original d'être crédité.
+
+### Processus 4 – Déposer une panne sans Git
+
+Pour qui ne pratique pas Git, le **formulaire d'issue « Exposer une panne »** demande le type (autopsie ou enquête), le titre, la cause, la gravité ou la difficulté, la durée, le résumé et le récit en Markdown.
+
+1. Le contributeur remplit le formulaire ; l'issue reçoit le label `proposition`.
+2. Un conservateur l'aide à anonymiser et structurer le récit dans les commentaires.
+3. Le conservateur tape `/convertir` : un workflow génère le fichier, le commite **au nom de l'auteur de l'issue** et ouvre la pull request.
+4. La PR suit le circuit habituel.
 
 ### Commandes GitOps
 
-La relecture est pilotée **depuis les commentaires** des pull requests et des issues, à la manière des bots Prow/Kubernetes. Un workflow GitHub Actions écoute les commentaires, vérifie que leur auteur est bien **modérateur** (liste dans `.github/MODERATEURS`) et exécute l'action :
+La relecture se pilote **depuis les commentaires** des pull requests et des issues. Un workflow GitHub Actions lit chaque commentaire, vérifie que son auteur figure dans `.github/MODERATEURS` (les conservateurs) et exécute l'action :
 
 | Commande | Où | Effet |
 |---|---|---|
-| `/relire` | PR | S'assigne la relecture, ajoute le label `en-relecture` |
-| `/approuver` | PR | Approuve la contribution, ajoute le label `approuve` |
-| `/corriger <motif>` | PR | Demande des modifications, ajoute le label `a-corriger` et poste le motif |
-| `/publier` | PR | Fusionne la PR (*squash*) si la CI est verte et la PR approuvée → publication |
-| `/refuser <motif>` | PR / issue | Ferme avec un message de refus motivé (modèle de réponse) |
-| `/convertir` | Issue | Transforme une proposition d'issue en pull request (processus 3) |
-
-Les contributeurs disposent aussi de la commande `/aide`, qui répond avec le rappel des règles de contribution.
+| `/relire` | PR | Le conservateur s'assigne la relecture (label `en-relecture`) |
+| `/approuver` | PR | Approuve la contribution (label `approuve`) |
+| `/corriger <motif>` | PR | Demande des modifications (label `a-corriger`) et poste le motif |
+| `/publier` | PR | Fusionne si la PR est approuvée et la CI verte, puis relance la publication |
+| `/refuser <motif>` | PR / issue | Ferme avec un refus motivé |
+| `/convertir` | Issue | Transforme une proposition (processus 4) en pull request |
+| `/aide` | partout | Rappelle les commandes et les règles (ouverte à tous) |
 
 ### Règles de contribution
 
-- Contenus **originaux**, rédigés en **français**, sans données sensibles (adresses IP internes, noms de clients, secrets…).
-- Un contenu = une pull request.
-- Images dans `content/images/`, 500 Ko maximum chacune.
-- Les contenus sont publiés sous licence **CC BY-SA 4.0** ; en ouvrant une PR, l'auteur accepte cette licence.
-- Le détail figure dans [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- **Blameless** : on décrit des systèmes et des décisions, jamais des personnes fautives. Aucun nom de collègue, de client ou d'entreprise.
+- **Anonymat technique** : ni secret, ni adresse IP interne (utiliser `192.0.2.0/24`), ni nom d'hôte réel.
+- Récit **vécu** ou scénario **plausible et vérifié** ; contenus originaux en français.
+- Une panne = une pull request.
+- Contenus publiés sous licence **CC BY-SA 4.0**. Détail dans [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Génération du site
 
