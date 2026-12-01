@@ -40,7 +40,7 @@ jobs:
             const AUTORISES = ["article", "fiche", "site"];
             const labels = lire("labels").split("\n").filter(l => AUTORISES.includes(l));
             const MARQUEUR = "<!-- rapport-aurdinater -->";
-            const corps = `${MARQUEUR}\n${lire("rapport").slice(0, 60000)}`;
+            const corps = `${MARQUEUR}\n${lire("rapport.md").slice(0, 60000)}`;
             const { owner, repo } = context.repo;
 
             // Un seul commentaire de rapport par PR, mis à jour à chaque push
