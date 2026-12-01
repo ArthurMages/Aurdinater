@@ -245,6 +245,19 @@ Les pages de cause ne listent que les autopsies : y afficher les enquêtes rév�
 
 > Les contenus initiaux du dépôt sont des **exemples rédigés par l'équipe** à partir de pannes classiques, pour illustrer les formats.
 
+### Expérience utilisateur, accessibilité et performance
+
+| Domaine | Choix |
+|---|---|
+| **Navigation** | Cartes entièrement cliquables, page courante signalée (`aria-current`), « Dans la même salle » en bas de chaque autopsie, liens croisés autopsie ↔ enquête |
+| **Salles** | Filtres par cause (autopsies) ou difficulté (enquêtes) et tri par date, gravité, durée ou témoins ; quelques lignes de JavaScript en amélioration progressive : sans JS, la liste complète reste affichée |
+| **Enquêtes** | Indices et solution en `<details>` natifs ; champ « Votre hypothèse » local, jamais envoyé ni enregistré |
+| **Mobile** | Mise en page fluide, en-tête compact et défilable, compteurs en 2 × 2, tableaux et blocs de code défilants |
+| **Accessibilité** | Lien d'évitement, focus clavier visible, contrastes ≥ 4,5:1 (WCAG AA) vérifiés, `lang="fr"`, tableaux avec légende et en-têtes, libellés ARIA sur les icônes, `prefers-reduced-motion` respecté |
+| **Performance** | Aucune police web, aucune image sur les pages, aucune bibliothèque : une feuille de style de quelques Ko, versionnée par empreinte (`style.css?v=…`) pour être rechargée dès qu'elle change |
+| **Référencement et partage** | Titres et descriptions par page, URL canonique, balises Open Graph, favicon SVG, `sitemap.xml`, `robots.txt` et flux **Atom** (`feed.xml`) des nouvelles pannes, qui ne révèle jamais la cause d'une enquête |
+| **Vie privée** | Aucun traceur, aucun cookie, aucune mesure d'audience : cohérent avec l'absence de back-office |
+
 ## Publication continue
 
 ```mermaid
