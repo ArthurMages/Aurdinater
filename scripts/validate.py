@@ -16,11 +16,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import controle_format  # noqa: E402
+import controle_qualite  # noqa: E402
 import controle_securite  # noqa: E402
 from contenus import RACINE, charger_config  # noqa: E402
 from rapport import ERREUR, rapport_markdown  # noqa: E402
 
-CONTROLES = [controle_format, controle_securite]
+CONTROLES = [controle_format, controle_securite, controle_qualite]
 
 
 def tous_les_fichiers(contenu_dir: Path) -> list[Path]:
@@ -59,8 +60,11 @@ def main(argv: list[str] | None = None) -> int:
     for p in problemes:
         print(p)
     noms = [f.relative_to(RACINE).as_posix() if f.is_relative_to(RACINE) else str(f) for f in fichiers]
+    scores = controle_qualite.scores(fichiers, contenu_dir, RACINE)
+    for nom, score in scores.items():
+        print(f"ℹ score de qualité {nom} : {score}/100")
     if args.rapport:
-        args.rapport.write_text(rapport_markdown(problemes, noms), encoding="utf-8")
+        args.rapport.write_text(rapport_markdown(problemes, noms, scores), encoding="utf-8")
 
     erreurs = sum(p.niveau == ERREUR for p in problemes)
     print(f"\n{len(fichiers)} fichier(s) analysé(s) : {erreurs} erreur(s), {len(problemes) - erreurs} avertissement(s).")
