@@ -3,20 +3,20 @@
   <div class="plaque">
     <span class="sev sev{{ c.severite }}" title="{{ site.severites[c.severite] }}">SEV-{{ c.severite }}</span>
     <span class="cause">{{ c.cause }}</span>
-    <span>⏱ {{ c.duree | duree }}</span>
+    <span>{{ c.duree | duree }} d'indisponibilité</span>
   </div>
   <h3><a class="lien-carte" href="{{ racine }}{{ c.url }}">{{ c.titre }}</a></h3>
   <p>{{ c.meta.summary }}</p>
   <div class="pied-carte">
     <span>par {{ auteurs[c.meta.author].nom }} · <time datetime="{{ c.date }}">{{ c.date | date_fr }}</time></span>
-    {% if c.temoins %}<span class="temoins">🙋 {{ c.temoins | length }} témoin{{ 's' if c.temoins | length > 1 }}</span>{% else %}<span class="sans-temoin">pas encore de témoin</span>{% endif %}
+    {% if c.temoins %}<span class="temoins">{{ c.temoins | length }} témoin{{ 's' if c.temoins | length > 1 }}</span>{% else %}<span>pas encore de témoin</span>{% endif %}
   </div>
 </article>
 {% else %}
 <article class="carte cliquable enquete" data-difficulte="{{ c.difficulte }}" data-date="{{ c.date }}">
   <div class="plaque">
-    <span class="difficulte" role="img" aria-label="Difficulté {{ c.difficulte }} sur 3">{{ '🔍' * c.difficulte }}</span>
-    <span class="cause" aria-label="Cause à découvrir">cause : ???</span>
+    <span class="difficulte">Difficulté {{ c.difficulte }}/3</span>
+    <span>cause à découvrir</span>
   </div>
   <h3><a class="lien-carte" href="{{ racine }}{{ c.url }}">{{ c.titre }}</a></h3>
   <p>{{ c.meta.summary }}</p>
