@@ -19,10 +19,13 @@ class Probleme:
         return f"{icone} [{self.controle}] {self.fichier} : {self.message}"
 
 
-def rapport_markdown(problemes: list[Probleme], fichiers: list[str], scores: dict[str, int] | None = None) -> str:
+def rapport_markdown(problemes: list[Probleme], fichiers: list[str], scores: dict[str, int] | None = None,
+                     temoignage: bool = False) -> str:
     erreurs = [p for p in problemes if p.niveau == ERREUR]
     avertissements = [p for p in problemes if p.niveau == AVERTISSEMENT]
     lignes = ["## Rapport de validation Aurdinater", ""]
+    if temoignage:
+        lignes += ["🙋 **Témoignage « J'ai vécu ça »** : seule la liste des témoins d'une autopsie est modifiée.", ""]
     if erreurs:
         lignes.append(f"❌ **{len(erreurs)} erreur(s) bloquante(s)**, {len(avertissements)} avertissement(s).")
     else:

@@ -1,0 +1,21 @@
+# Expressions qui désignent un coupable plutôt qu'un mécanisme (insensible à la casse).
+# Elles déclenchent un AVERTISSEMENT : le conservateur juge du contexte.
+# Les lignes vides et celles commençant par # sont ignorées.
+
+c'est la faute de
+c'est sa faute
+par sa faute
+la faute du stagiaire
+le stagiaire a
+la stagiaire a
+le junior a
+la junior a
+incompétence
+incompétent
+incompétente
+négligence
+il aurait dû
+elle aurait dû
+n'importe quoi
+boulette de
+a encore cassé
