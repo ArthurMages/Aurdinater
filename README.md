@@ -280,6 +280,7 @@ Pour faciliter la délégation des tâches de contribution et de modération à 
 | Skill | Rôle | Documents joints |
 |---|---|---|
 | [`contribuer-contenu`](skills/contribuer-contenu/skill.md) | Rédiger, anonymiser et soumettre un article ou une fiche réflexe | modèles d'article, de fiche et de fiche auteur |
+| [`moderer-contribution`](skills/moderer-contribution/skill.md) | Trier, évaluer et répondre à une contribution avec les commandes GitOps | grille d'évaluation, modèles de réponse |
 
 ## Crédits
 
