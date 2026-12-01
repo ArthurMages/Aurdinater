@@ -1,4 +1,4 @@
-# Modèles de réponse de modération
+# Modèles de réponse des conservateurs
 
 Remplacer les éléments entre `<>`. Toujours remercier, rester factuel et proposer une suite.
 
@@ -7,34 +7,41 @@ Remplacer les éléments entre `<>`. Toujours remercier, rester factuel et propo
 ```markdown
 /relire
 
-Bonjour @<auteur>, merci pour cette contribution ! Je m'occupe de sa relecture et reviens vers vous rapidement.
+Bonjour @<auteur>, merci d'exposer cette panne au musée ! Je m'occupe de la relecture et reviens vers vous rapidement.
+```
+
+## Témoignage accepté
+
+```markdown
+/approuver
+
+Merci @<auteur> ! Vous rejoignez les témoins de « <titre> ». Courage, vous n'étiez pas seul·e cette nuit-là.
+
+/publier
 ```
 
 ## Corrections automatiques (CI en échec)
 
 ```markdown
-Bonjour @<auteur>, merci pour votre proposition !
+Bonjour @<auteur>, merci pour votre contribution !
 
 La validation automatique a relevé quelques points à corriger avant la relecture :
 
-<liste des erreurs du rapport de validation>
+<liste des erreurs du rapport>
 
-Le détail du format attendu est dans [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md). Poussez simplement vos corrections sur la même branche : la validation se relancera automatiquement.
+Le format attendu est décrit dans [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md). Poussez vos corrections sur la même branche : la validation se relancera seule.
 ```
 
-## Demande de corrections sur le fond
+## Reformulation blameless
 
 ```markdown
-/corriger quelques précisions sont nécessaires avant publication
+/corriger reformulation blameless nécessaire
 
-Bonjour @<auteur>, merci pour ce retour d'expérience très intéressant !
+Bonjour @<auteur>, ce récit est passionnant, merci ! Quelques passages désignent une personne plutôt qu'un mécanisme :
 
-Avant publication, pourriez-vous :
+- « <citation> » → par exemple : « <proposition centrée sur le système> »
 
-1. <point précis et actionnable>
-2. <point précis et actionnable>
-
-N'hésitez pas à répondre ici si une demande ne vous semble pas pertinente.
+Le musée raconte des systèmes qui tombent, pas des personnes qui échouent : c'est ce qui permet à chacun d'oser raconter ses pannes.
 ```
 
 ## Donnée sensible détectée
@@ -42,51 +49,44 @@ N'hésitez pas à répondre ici si une demande ne vous semble pas pertinente.
 ```markdown
 /corriger donnée sensible détectée
 
-Bonjour @<auteur>, la validation a détecté ce qui ressemble à <un secret / une adresse IP interne / un nom de client> (<fichier>, ligne <n>).
+Bonjour @<auteur>, la validation a détecté ce qui ressemble à <un secret / une adresse IP interne / un nom d'hôte réel> (<fichier>, ligne <n>).
 
-⚠️ L'historique Git d'une pull request est public. Si ce secret est réel, **révoquez-le immédiatement**, même après correction du fichier.
+⚠️ L'historique Git d'une pull request est public. Si ce secret est réel, **révoquez-le immédiatement**, même après correction.
 
-Remplacez-le par une valeur fictive (par exemple `192.0.2.10` ou `<VOTRE_TOKEN>`) puis poussez la correction.
+Remplacez-le par une valeur fictive (`192.0.2.10`, `srv-app-01.example.org`, `<SECRET>`) puis poussez la correction.
 ```
 
-## Acceptation
+## Demande de compléments
 
 ```markdown
-/approuver
+/corriger quelques compléments avant exposition
 
-Merci @<auteur> pour cette excellente contribution ! Elle est validée et sera en ligne dans quelques minutes après fusion.
+Merci @<auteur> ! Pour que les visiteurs en tirent le maximum, pourriez-vous :
 
-/publier
+1. <préciser la chronologie entre HH:MM et HH:MM>
+2. <détailler ce qui a permis de trouver la cause>
 ```
 
-## Refus – hors sujet
+## Doublon : proposer un témoignage
 
 ```markdown
-/refuser contenu hors de la thématique du site
+/refuser cette panne est déjà exposée : <lien>
 
-Bonjour @<auteur>, merci pour le temps consacré à cette proposition. Aurdinater est consacré à l'infrastructure, au DevOps et au SRE, et ce sujet sort de ce périmètre. Nous ne pouvons donc pas le publier, mais il trouverait sans doute sa place sur <piste éventuelle>.
+Bonjour @<auteur>, merci ! Une autopsie très proche existe déjà : <lien>. Vous pouvez y ajouter votre nom avec le bouton « 🙋 J'ai vécu ça », ou la compléter par une PR si votre expérience apporte un éclairage différent.
 ```
 
-## Refus – promotion ou spam
+## Refus : hors sujet ou promotion
 
 ```markdown
-/refuser contenu promotionnel
+/refuser <hors sujet | contenu promotionnel>
 
-Cette contribution présente un caractère promotionnel contraire aux règles du site (voir [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md)). Elle est fermée.
+Merci @<auteur> pour le temps consacré à cette proposition. Elle ne correspond pas aux règles du musée (voir [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md)) et ne peut pas être exposée.
 ```
 
-## Refus – doublon
-
-```markdown
-/refuser doublon de <lien vers le contenu existant>
-
-Bonjour @<auteur>, merci ! Un contenu très proche existe déjà : <lien>. Si votre expérience apporte un éclairage différent, nous serions ravis que vous complétiez ce contenu existant par une nouvelle pull request.
-```
-
-## Conversion d'une issue en pull request
+## Conversion d'une proposition
 
 ```markdown
 /convertir
 
-Merci @<auteur> ! Votre proposition est prête : je la convertis en pull request. Vous serez crédité comme auteur et pourrez suivre la publication dans la PR liée.
+Merci @<auteur> ! Votre récit est prêt : je le convertis en pull request. Le commit sera à votre nom et vous pourrez suivre la publication dans la PR liée.
 ```

@@ -1,26 +1,30 @@
-# Grille d'évaluation des contributions
+# Grille d'évaluation des autopsies et des enquêtes
 
-Chaque critère est noté de 0 à 4. Total sur 20.
+Chaque critère est noté de 0 à 4 (1 et 3 sont des intermédiaires). Total sur 20.
+Les témoignages « J'ai vécu ça » ne sont pas évalués avec cette grille : la CI suffit.
 
 | Critère | 0 | 2 | 4 |
 |---|---|---|---|
-| **Pertinence** | Hors sujet (pas infra/DevOps) | Sujet pertinent mais très générique | Sujet concret, utile aux praticiens |
-| **Exactitude technique** | Erreurs dangereuses ou affirmations fausses | Imprécisions mineures, versions non précisées | Commandes et configurations exactes et contextualisées |
-| **Apport** | Paraphrase de la documentation officielle | Quelques éléments vécus | Vrai retour d'expérience : chiffres, échecs, leçons |
-| **Clarté** | Texte non structuré, difficile à suivre | Structure présente mais inégale | Sections claires, exemples, conclusion actionnable |
-| **Respect des règles** | Promotion, plagiat, données sensibles | Écarts mineurs (ton, tags) | Conforme à `CONTRIBUTING.md` |
+| **Authenticité et pertinence** | Incohérent, invraisemblable ou hors production informatique | Plausible mais générique | Panne concrète, crédible, utile aux praticiens |
+| **Exactitude technique** | Erreurs ou pratiques dangereuses présentées comme correctes | Imprécisions mineures, versions absentes | Mécanismes, commandes et configurations exacts |
+| **Valeur pédagogique** | Aucune leçon transposable | Leçons présentes mais superficielles | Fausses pistes, leçons et actions réutilisables ailleurs |
+| **Blameless et anonymat** | Personne accusée ou identifiable, organisation nommée | Formulations à adoucir | Récit centré sur le système et les décisions |
+| **Clarté et structure** | Récit confus, chronologie absente | Structure présente mais inégale | Chronologie nette, sections complètes |
 
-Les notes 1 et 3 sont des intermédiaires.
+## Spécificités des enquêtes
+
+Pour une enquête, le critère **Valeur pédagogique** évalue la **jouabilité** :
+
+- le dossier initial ne donne pas la réponse ;
+- chaque indice réduit le champ des hypothèses ;
+- la solution se déduit des indices, sans information cachée ;
+- la difficulté annoncée (1 à 3) est réaliste.
 
 ## Critères éliminatoires
 
-Indépendamment du total, une contribution est refusée si :
+Indépendamment du total :
 
-- elle est copiée d'une autre source sans autorisation ;
-- elle fait la promotion d'un produit ou service commercial ;
-- elle contient des propos offensants ou discriminants ;
-- une donnée sensible signalée n'a pas été retirée après une première demande.
-
-## Spécificités des fiches réflexes
-
-Pour une fiche, le critère **Apport** évalue le caractère actionnable : la procédure peut-elle être suivie pas à pas, en situation d'incident, sans autre source ?
+- récit inventé présenté comme vécu, ou copié ;
+- promotion d'un produit ou d'un service ;
+- moquerie envers une personne, une équipe ou une entreprise ;
+- donnée sensible non retirée après une première demande.
