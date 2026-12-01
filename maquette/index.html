@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aurdinater – Maquette page d'accueil</title>
+  <style>
+    :root {
+      --bg: #0f1419; --panel: #161d26; --border: #263241; --text: #d9e1ea;
+      --muted: #8a99ab; --accent: #3fb68b; --accent2: #f0a43a;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    a { color: inherit; text-decoration: none; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; border-bottom: 1px solid var(--border); }
+    .logo { font-family: Consolas, monospace; font-size: 22px; font-weight: 700; }
+    .logo span { color: var(--accent); }
+    nav a { margin-left: 28px; color: var(--muted); font-size: 15px; }
+    nav a.cta { color: var(--bg); background: var(--accent); padding: 8px 16px; border-radius: 6px; font-weight: 600; }
+    .hero { padding: 64px 48px 40px; max-width: 1100px; }
+    .hero h1 { font-size: 40px; margin: 0 0 12px; line-height: 1.15; }
+    .hero p { color: var(--muted); font-size: 18px; max-width: 640px; }
+    .prompt { font-family: Consolas, monospace; color: var(--accent); font-size: 15px; margin-bottom: 14px; }
+    .search { margin-top: 24px; display: flex; max-width: 560px; }
+    .search input { flex: 1; padding: 12px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 6px 0 0 6px; color: var(--text); font-size: 15px; }
+    .search button { padding: 0 20px; background: var(--accent2); border: 0; border-radius: 0 6px 6px 0; font-weight: 600; }
+    .cats { padding: 0 48px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .cat { font-family: Consolas, monospace; font-size: 13px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); }
+    .cat.active { border-color: var(--accent); color: var(--accent); }
+    main { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; padding: 32px 48px 48px; }
+    h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 14px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; margin-bottom: 16px; }
+    .card .meta { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .card h3 { margin: 0 0 8px; font-size: 20px; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.5; }
+    .tag { display: inline-block; font-family: Consolas, monospace; font-size: 12px; color: var(--accent); margin: 10px 8px 0 0; }
+    .badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #1f3a2f; color: var(--accent); margin-right: 6px; }
+    .badge.fiche { background: #3a2e1a; color: var(--accent2); }
+    .side .card h3 { font-size: 16px; }
+    .side ol { margin: 0; padding-left: 18px; color: var(--muted); line-height: 1.8; }
+    .contrib { border-color: var(--accent); }
+    .contrib code { font-family: Consolas, monospace; font-size: 13px; color: var(--accent2); }
+    footer { border-top: 1px solid var(--border); padding: 20px 48px; color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">aurdinater<span>_</span></div>
+    <nav>
+      <a href="#">Articles</a>
+      <a href="#">Fiches réflexes</a>
+      <a href="#">Auteurs</a>
+      <a href="#" class="cta">Contribuer</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="prompt">$ cat /var/log/retours-experience</div>
+    <h1>Le carnet de bord communautaire<br>des pros de l'infra et du DevOps</h1>
+    <p>Retours d'expérience, tutoriels et procédures d'urgence écrits par des praticiens, relus par des pairs, publiés par intégration continue.</p>
+    <div class="search"><input placeholder="Rechercher : kubernetes, ansible, incident…"><button>Chercher</button></div>
+  </section>
+
+  <div class="cats">
+    <span class="cat active">tout</span><span class="cat">linux</span><span class="cat">cloud</span>
+    <span class="cat">kubernetes</span><span class="cat">reseau</span><span class="cat">securite</span>
+    <span class="cat">observabilite</span><span class="cat">automatisation</span>
+  </div>
+
+  <main>
+    <section>
+      <h2>Dernières publications</h2>
+      <article class="card">
+        <div class="meta"><span class="badge">Article</span> par Jeanne D. · 28 novembre 2026 · 8 min</div>
+        <h3>Migrer 200 VM de VMware vers Proxmox sans interruption</h3>
+        <p>Inventaire, conversion des disques, bascule réseau progressive : notre méthode et les pièges rencontrés.</p>
+        <span class="tag">#proxmox</span><span class="tag">#virtualisation</span><span class="tag">#migration</span>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="badge fiche">Fiche réflexe</span> par Karim B. · 25 novembre 2026 · 3 min</div>
+        <h3>Disque plein sur un nœud Kubernetes : que faire ?</h3>
+        <p>Les 6 commandes à lancer dans l'ordre pour libérer de l'espace sans casser les pods en cours.</p>
+        <span class="tag">#kubernetes</span><span class="tag">#incident</span>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="badge">Article</span> par Léa M. · 20 novembre 2026 · 12 min</div>
+        <h3>Observabilité : passer de Nagios à Prometheus + Grafana</h3>
+        <p>Pourquoi nous avons changé, comment nous avons migré nos 1 500 checks et ce que nous regrettons.</p>
+        <span class="tag">#prometheus</span><span class="tag">#grafana</span>
+      </article>
+    </section>
+
+    <aside class="side">
+      <h2>Contribuer</h2>
+      <div class="card contrib">
+        <h3>Partagez votre expérience</h3>
+        <ol>
+          <li>Forkez le dépôt</li>
+          <li>Ajoutez <code>content/articles/mon-article.md</code></li>
+          <li>Ouvrez une pull request</li>
+          <li>La CI valide, un pair relit, c'est publié !</li>
+        </ol>
+      </div>
+      <h2>Top contributeurs</h2>
+      <div class="card">
+        <ol>
+          <li>Jeanne D. — 12 publications</li>
+          <li>Karim B. — 9 publications</li>
+          <li>Léa M. — 7 publications</li>
+        </ol>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <span>Contenus CC BY-SA 4.0 · Code MIT · Généré par GitHub Actions</span>
+    <span>Contribuer sur GitHub →</span>
+  </footer>
+</body>
+</html>
