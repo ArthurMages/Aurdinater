@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block contenu %}
+<main class="lecture">
+  <p class="fil"><a href="{{ racine }}index.html">Accueil</a></p>
+  <h1>{{ titre }}</h1>
+  {% if sous_titre %}<p class="chapo">{{ sous_titre }}</p>{% endif %}
+  {% for c in contenus %}{% include "_carte.html" %}{% else %}<p class="vide">Aucune publication pour le moment. <a href="https://github.com/{{ site.repo }}/blob/{{ site.branch }}/CONTRIBUTING.md">Soyez le premier à contribuer !</a></p>{% endfor %}
+</main>
+{% endblock %}

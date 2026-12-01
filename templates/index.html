@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block titre %}Accueil{% endblock %}
+{% block contenu %}
+<section class="hero">
+  <div class="prompt">$ cat /var/log/retours-experience</div>
+  <h1>{{ site.tagline }}</h1>
+  <p>{{ site.description }}</p>
+  <div class="recherche"><input id="recherche" type="search" placeholder="Rechercher : kubernetes, prometheus, incident…" aria-label="Rechercher"></div>
+</section>
+<div class="categories" id="filtres">
+  <button class="cat active" data-filtre="">tout</button>
+  {% for cle in site.categories %}<button class="cat" data-filtre="{{ cle }}">{{ cle }}</button>{% endfor %}
+</div>
+<main class="grille">
+  <section id="publications">
+    <h2>Dernières publications <small>({{ contenus | length }})</small></h2>
+    {% for c in contenus %}{% include "_carte.html" %}{% endfor %}
+    <p id="aucun" class="vide" hidden>Aucune publication ne correspond à votre recherche.</p>
+  </section>
+  <aside>
+    <h2>Contribuer</h2>
+    <div class="carte encart">
+      <h3>Partagez votre expérience</h3>
+      <ol>
+        <li>Forkez le dépôt</li>
+        <li>Ajoutez <code>content/articles/mon-article.md</code></li>
+        <li>Ouvrez une pull request</li>
+        <li>La CI valide, un pair relit, c'est publié !</li>
+      </ol>
+      <p>Pas à l'aise avec Git ? <a href="https://github.com/{{ site.repo }}/issues/new?template=proposer-article.yml">Proposez via le formulaire</a>.</p>
+    </div>
+    <h2>Top contributeurs</h2>
+    <div class="carte">
+      <ol>{% for a in top_auteurs %}<li><a href="{{ racine }}{{ a.url }}">{{ a.nom }}</a> — {{ a.contenus | length }} publication{{ 's' if a.contenus | length > 1 }}</li>{% endfor %}</ol>
+    </div>
+  </aside>
+</main>
+<script>
+  const champ = document.getElementById("recherche");
+  const boutons = document.querySelectorAll("#filtres .cat");
+  const cartes = document.querySelectorAll("#publications .carte");
+  let categorie = "";
+  function filtrer() {
+    const q = champ.value.trim().toLowerCase();
+    let visibles = 0;
+    cartes.forEach(c => {
+      const ok = (!categorie || c.dataset.categorie === categorie) && (!q || c.dataset.recherche.includes(q));
+      c.hidden = !ok;
+      if (ok) visibles++;
+    });
+    document.getElementById("aucun").hidden = visibles > 0;
+  }
+  champ.addEventListener("input", filtrer);
+  boutons.forEach(b => b.addEventListener("click", () => {
+    boutons.forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    categorie = b.dataset.filtre;
+    filtrer();
+  }));
+</script>
+{% endblock %}

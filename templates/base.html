@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}{{ site.title }}{% endblock %} · {{ site.title }}</title>
+  <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+  <link rel="stylesheet" href="{{ racine }}static/style.css">
+</head>
+<body>
+  <header class="entete">
+    <a class="logo" href="{{ racine }}index.html">aurdinater<span>_</span></a>
+    <nav>
+      <a href="{{ racine }}index.html#publications">Publications</a>
+      <a href="{{ racine }}auteurs/index.html">Auteurs</a>
+      <a class="cta" href="https://github.com/{{ site.repo }}/blob/{{ site.branch }}/CONTRIBUTING.md">Contribuer</a>
+    </nav>
+  </header>
+  {% block contenu %}{% endblock %}
+  <footer>
+    <span>Contenus CC BY-SA 4.0 · Code MIT · Généré le {{ genere_le | date_fr }} par GitHub Actions</span>
+    <a href="https://github.com/{{ site.repo }}">Contribuer sur GitHub →</a>
+  </footer>
+</body>
+</html>

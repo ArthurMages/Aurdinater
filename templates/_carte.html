@@ -1,0 +1,11 @@
+<article class="carte" data-categorie="{{ c.meta.category }}" data-recherche="{{ (c.titre ~ ' ' ~ c.meta.summary ~ ' ' ~ c.tags | join(' ')) | lower }}">
+  <div class="meta">
+    <span class="badge {{ c.type }}">{{ 'Fiche réflexe' if c.type == 'fiche' else 'Article' }}</span>
+    par <a href="{{ racine }}{{ auteurs[c.meta.author].url }}">{{ auteurs[c.meta.author].nom }}</a>
+    · {{ c.date | date_fr }} · {{ c | lecture }} min
+  </div>
+  <h3><a href="{{ racine }}{{ c.url }}">{{ c.titre }}</a></h3>
+  <p>{{ c.meta.summary }}</p>
+  <a class="categorie" href="{{ racine }}categories/{{ c.meta.category }}.html">{{ site.categories[c.meta.category] }}</a>
+  {% for t in c.tags %}<span class="tag">#{{ t }}</span>{% endfor %}
+</article>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titre %}Auteurs{% endblock %}
+{% block contenu %}
+<main class="lecture">
+  <p class="fil"><a href="{{ racine }}index.html">Accueil</a></p>
+  <h1>Auteurs</h1>
+  <p class="chapo">Les praticiens qui font vivre Aurdinater.</p>
+  {% for a in liste_auteurs %}
+  <div class="carte">
+    <h3><a href="{{ racine }}{{ a.url }}">{{ a.nom }}</a></h3>
+    <p>{{ a.meta.bio }}</p>
+    <div class="meta">{{ a.contenus | length }} publication{{ 's' if a.contenus | length > 1 }} · <a href="https://github.com/{{ a.meta.github }}">@{{ a.meta.github }}</a></div>
+  </div>
+  {% endfor %}
+</main>
+{% endblock %}

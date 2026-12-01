@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titre %}Page introuvable{% endblock %}
+{% block contenu %}
+<main class="lecture">
+  <div class="prompt">$ cat page.html<br>cat: page.html: No such file or directory</div>
+  <h1>Page introuvable</h1>
+  <p class="chapo">Cette page n'existe pas ou a été déplacée. <a href="{{ racine }}index.html">Retour à l'accueil</a>.</p>
+</main>
+{% endblock %}
