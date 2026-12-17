@@ -15,7 +15,7 @@ import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from contenus import RACINE, TYPES, TYPES_DATES  # noqa: E402
+from contenus import RACINE, TYPES, TYPES_DATES, sortie_utf8  # noqa: E402
 
 CHAMPS = {
     "Type": "type",
@@ -138,4 +138,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sortie_utf8()
     sys.exit(main())
