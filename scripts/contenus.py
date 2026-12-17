@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import datetime as dt
 import re
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -158,3 +159,10 @@ def charger_auteurs(dossier: Path) -> dict[str, Auteur]:
 
 def charger_config(racine: Path = RACINE) -> dict:
     return yaml.safe_load((racine / "site.yml").read_text(encoding="utf-8"))
+
+
+def sortie_utf8() -> None:
+    """Écrit la console en UTF-8, même sous Windows où elle est souvent en cp1252 (symboles ℹ, ✅…)."""
+    for flux in (sys.stdout, sys.stderr):
+        if hasattr(flux, "reconfigure"):
+            flux.reconfigure(encoding="utf-8")

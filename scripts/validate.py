@@ -22,7 +22,7 @@ import controle_format  # noqa: E402
 import controle_qualite  # noqa: E402
 import controle_securite  # noqa: E402
 import controle_temoins  # noqa: E402
-from contenus import RACINE, TYPES, charger_config  # noqa: E402
+from contenus import RACINE, TYPES, charger_config, sortie_utf8  # noqa: E402
 from rapport import ERREUR, rapport_markdown  # noqa: E402
 
 CONTROLES = [controle_format, controle_securite, controle_blameless, controle_qualite]
@@ -98,4 +98,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    sortie_utf8()
     sys.exit(main())

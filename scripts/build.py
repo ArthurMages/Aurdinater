@@ -23,7 +23,7 @@ from markupsafe import Markup, escape
 from xml.sax.saxutils import escape as xml_escape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from contenus import RACINE, charger_auteurs, charger_config, charger_contenus  # noqa: E402
+from contenus import RACINE, charger_auteurs, charger_config, charger_contenus, sortie_utf8  # noqa: E402
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
         "août", "septembre", "octobre", "novembre", "décembre"]
@@ -291,4 +291,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    sortie_utf8()
     sys.exit(main())
